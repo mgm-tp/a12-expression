@@ -1,0 +1,8 @@
+{
+	"exp": {
+		"StringField": "Test",
+		"NumberField": 12,
+		"BooleanField": true,
+		"ConfirmField": true
+	}
+}

@@ -1,0 +1,39 @@
+# Node
+node_modules
+.npm
+*.log
+npm-debug.log*
+
+# IDE (including symlinks)
+.vscode
+.idea
+.classpath
+.settings
+.metadata
+.gradle
+.project
+*.iml
+*.launch
+atlassian-ide-plugin.xml
+
+# Other
+.DS_Store
+.nvmrc
+.envrc
+
+# Legal files copied into packages by copyLegalFiles task
+*/LICENSE
+*/NOTICE
+*/THIRD_PARTY_NOTICES
+*/licenses
+
+# Build artifact
+com.mgmtp.a12-*.tgz
+cyclonedx.json
+generated
+build
+lib
+dist
+target
+*.tsbuildinfo
+showcase/resources/models/**/*.validation.js

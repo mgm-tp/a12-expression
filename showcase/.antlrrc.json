@@ -1,0 +1,6 @@
+{
+	"antlr-src": "./node_modules/@com.mgmtp.a12.expression/expression-core/src",
+	"language": "expression",
+	"target-dir": "src/generated",
+	"grammar-file": "Expression"
+}

@@ -1,0 +1,109 @@
+{
+	"header": {
+		"id": "NestedExp",
+		"modelType": "document",
+		"modelVersion": "28.4.0",
+		"locales": [
+			{
+				"code": "en"
+			}
+		],
+		"annotations": [
+			{
+				"name": "roles",
+				"value": "modeler"
+			}
+		],
+		"modelReferences": []
+	},
+	"content": {
+		"modelInfo": {
+			"name": "ExpTest_DM"
+		},
+		"modelConfig": {
+			"decimalSeparator": ".",
+			"timeZone": "UTC",
+			"conditionLanguage": {
+				"code": "en_US"
+			}
+		},
+		"modelRoot": {
+			"rootGroups": [
+				{
+					"type": "Group",
+					"id": "group_37a61",
+					"name": "exp",
+					"Group": {
+						"repeatability": 1,
+						"elements": [
+							{
+								"type": "Field",
+								"id": "field_6cc44",
+								"name": "StringField",
+								"Field": {
+									"fieldType": {
+										"type": "StringType"
+									},
+									"label": [
+										{
+											"locale": "en",
+											"text": "StringField"
+										}
+									]
+								}
+							},
+							{
+								"type": "Field",
+								"id": "field_2e767",
+								"name": "NumberField",
+								"Field": {
+									"fieldType": {
+										"type": "NumberType"
+									},
+									"label": [
+										{
+											"locale": "en",
+											"text": "NumberField"
+										}
+									]
+								}
+							},
+							{
+								"type": "Field",
+								"id": "field_39707",
+								"name": "BooleanField",
+								"Field": {
+									"fieldType": {
+										"type": "BooleanType"
+									},
+									"label": [
+										{
+											"locale": "en",
+											"text": "BooleanField"
+										}
+									]
+								}
+							},
+							{
+								"type": "Field",
+								"id": "field_2d0dc",
+								"name": "ConfirmField",
+								"Field": {
+									"fieldType": {
+										"type": "ConfirmType"
+									},
+									"label": [
+										{
+											"locale": "en",
+											"text": "ConfirmField"
+										}
+									]
+								}
+							}
+						]
+					}
+				}
+			]
+		}
+	}
+}

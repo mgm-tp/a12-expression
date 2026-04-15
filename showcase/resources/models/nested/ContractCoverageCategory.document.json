@@ -1,0 +1,71 @@
+{
+	"target": {
+		"CoverageCategory": {
+			"SmallFleetsProduct": false,
+			"SmallFleets": {
+				"SmallFleetsCategories": "1"
+			},
+			"Standard": {
+				"CoverageModule": {
+					"test": "2",
+					"Liability": {
+						"LiabilityIncluded": true,
+						"Limit": 100000000,
+						"Premium": {
+							"PremiumType": "PremiumPerInsuredObject",
+							"Premium": 100
+						}
+					},
+					"ComprehensiveAccident": {
+						"ComprehensiveAccidentIncluded": true,
+						"ComprehensiveAccidentDeductible": 2000,
+						"PartialAccidentDeductible": 1500,
+						"Premium": {
+							"PremiumType": "PremiumPerInsuredObject",
+							"Premium": 250
+						}
+					},
+					"Gap": {
+						"GapIncluded": true,
+						"Premium": {
+							"PremiumType": "NoPremium",
+							"Premium": null
+						}
+					},
+					"VehicleProtectionCertificate": {
+						"VehicleProtectionCertificateIncluded": true,
+						"Premium": {
+							"PremiumType": "NoPremium",
+							"Premium": null
+						}
+					}
+				},
+				"test": "1",
+				"Criterium": [
+					{
+						"TypeOfCriterium": "WKZ",
+						"maxPower": null,
+						"maxReplacementValue": null,
+						"maxPermWeight": null,
+						"UsageOfVehicle": null,
+						"minPower": null,
+						"minReplacementValue": null,
+						"minPermWeight": null,
+						"WKZ": "112",
+						"ValueOfCriterium": "WKZ: 112"
+					}
+				]
+			},
+			"CategoryPremium": {
+				"AmountOfVehicles": 0
+			}
+		}
+	},
+	"ContractCoverageCategory_relationship": {
+		"Contract": {
+			"ContractData": {
+				"InceptionYear": "x"
+			}
+		}
+	}
+}

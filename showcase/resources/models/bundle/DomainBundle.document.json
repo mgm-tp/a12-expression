@@ -1,0 +1,30 @@
+{
+	"bundle": {
+		"name": "Towels",
+		"price": 71,
+		"bundleDescription": "Boston's most advanced compression wear technology increases muscle oxygenation, stabilizes active muscles",
+		"inStock": true,
+		"FeatureList": [
+			{
+				"value": "feature1"
+			},
+			{
+				"value": "feature3"
+			},
+			{
+				"value": "feature4"
+			},
+			{
+				"value": "feature5"
+			},
+			{
+				"value": "feature6"
+			},
+			{
+				"value": "feature7"
+			}
+		],
+		"releaseDate": "2000-11-23T00:00:00.000Z",
+		"onSaleInterval": ["2000-01-06T00:00:00.000Z", "2000-01-12T00:00:00.000Z"]
+	}
+}

@@ -1,0 +1,670 @@
+diff --git a/src/antlr4/BufferedTokenStream.d.ts b/src/antlr4/BufferedTokenStream.d.ts
+index cf53eeee5d63410e9d8d9b207f7412b427264f99..335d71cdccf629e8ae28792a31bd1995e1ca2aa2 100644
+--- a/src/antlr4/BufferedTokenStream.d.ts
++++ b/src/antlr4/BufferedTokenStream.d.ts
+@@ -1,5 +1,5 @@
+-import { TokenStream } from './TokenStream';
+-import { Lexer } from "./Lexer";
++import { TokenStream } from './TokenStream.js';
++import { Lexer } from "./Lexer.js";
+ 
+ export declare class BufferedTokenStream extends TokenStream {
+ 
+diff --git a/src/antlr4/CharStreams.d.ts b/src/antlr4/CharStreams.d.ts
+index fa545b32a0f347a8061bf186897b0ca35ea0b40e..865ece68cde29defa089fc59c665a66e9defd72c 100644
+--- a/src/antlr4/CharStreams.d.ts
++++ b/src/antlr4/CharStreams.d.ts
+@@ -1,4 +1,4 @@
+-import {CharStream} from "./CharStream";
++import {CharStream} from "./CharStream.js";
+ 
+ export declare class CharStreams {
+     static fromString(data: string, decodeToUnicodeCodePoints?: boolean): CharStream;
+diff --git a/src/antlr4/CommonToken.d.ts b/src/antlr4/CommonToken.d.ts
+index 5384febbc92d81e89c3eca03b5a49b87ceab0872..1b79bc2cbcac380fc79e0c2faff8426276b3bd1a 100644
+--- a/src/antlr4/CommonToken.d.ts
++++ b/src/antlr4/CommonToken.d.ts
+@@ -1,6 +1,6 @@
+-import { Token } from "./Token";
+-import {InputStream} from "./InputStream";
+-import {TokenSource} from "./TokenSource";
++import { Token } from "./Token.js";
++import {InputStream} from "./InputStream.js";
++import {TokenSource} from "./TokenSource.js";
+ 
+ export declare class CommonToken extends Token {
+     constructor(source: [ TokenSource, InputStream ], type: number, channel: number, start: number, stop: number);
+diff --git a/src/antlr4/CommonTokenStream.d.ts b/src/antlr4/CommonTokenStream.d.ts
+index 0f76f32ec71e80b3c2c1b3168fa9696a517cbca9..30dddd206369985e07461b0f83aac5c4fcf0d48f 100644
+--- a/src/antlr4/CommonTokenStream.d.ts
++++ b/src/antlr4/CommonTokenStream.d.ts
+@@ -1,6 +1,6 @@
+-import {Lexer} from "./Lexer";
+-import {BufferedTokenStream} from "./BufferedTokenStream";
+-import {Token} from "./Token";
++import {Lexer} from "./Lexer.js";
++import {BufferedTokenStream} from "./BufferedTokenStream.js";
++import {Token} from "./Token.js";
+ 
+ export declare class CommonTokenStream extends BufferedTokenStream {
+     // properties
+diff --git a/src/antlr4/FileStream.d.ts b/src/antlr4/FileStream.d.ts
+index 204b09dcbfdcd13bf716f1d49084a90481e9e55e..f6ad290733346346830029ee8a82666c078e80bf 100644
+--- a/src/antlr4/FileStream.d.ts
++++ b/src/antlr4/FileStream.d.ts
+@@ -1,4 +1,4 @@
+-import {CharStream} from "./CharStream";
++import {CharStream} from "./CharStream.js";
+ 
+ export declare class FileStream extends CharStream {
+ 
+diff --git a/src/antlr4/Lexer.d.ts b/src/antlr4/Lexer.d.ts
+index 6429be3056fda30186a8cd4b1772995077a22789..ce96de03fa714550a9463dfa1223dac4892c15d3 100644
+--- a/src/antlr4/Lexer.d.ts
++++ b/src/antlr4/Lexer.d.ts
+@@ -1,7 +1,7 @@
+-import {Recognizer} from "./Recognizer";
+-import {LexerATNSimulator} from "./atn";
+-import {CharStream} from "./CharStream";
+-import {Token} from "./Token";
++import {Recognizer} from "./Recognizer.js";
++import {LexerATNSimulator} from "./atn/index.js";
++import {CharStream} from "./CharStream.js";
++import {Token} from "./Token.js";
+ 
+ export declare class Lexer extends Recognizer<number> {
+ 
+diff --git a/src/antlr4/Parser.d.ts b/src/antlr4/Parser.d.ts
+index 74b54420d5b014b1096bcc0803cd36f43998a969..3255bb7db3c663daf2cb24e078a043e43be9b477 100644
+--- a/src/antlr4/Parser.d.ts
++++ b/src/antlr4/Parser.d.ts
+@@ -1,12 +1,12 @@
+-import {TokenStream} from "./TokenStream";
+-import {Recognizer} from "./Recognizer";
+-import {ErrorStrategy, RecognitionException} from "./error";
+-import {IntervalSet} from "./misc";
+-import {ParserATNSimulator} from "./atn";
+-import {Token} from "./Token";
+-import {ParserRuleContext} from "./context";
+-import {Printer} from "./utils";
+-import {ParseTreeListener} from "./tree";
++import {TokenStream} from "./TokenStream.js";
++import {Recognizer} from "./Recognizer.js";
++import {ErrorStrategy, RecognitionException} from "./error/index.js";
++import {IntervalSet} from "./misc/index.js";
++import {ParserATNSimulator} from "./atn/index.js";
++import {Token} from "./Token.js";
++import {ParserRuleContext} from "./context/index.js";
++import {Printer} from "./utils/index.js";
++import {ParseTreeListener} from "./tree/index.js";
+ 
+ export declare class Parser extends Recognizer<Token> {
+ 
+diff --git a/src/antlr4/Recognizer.d.ts b/src/antlr4/Recognizer.d.ts
+index d3f4bae19edb8296450d838f1a9a8ba8f2829afd..468b2c833bedbddbe325abdaca5f2220e088e882 100644
+--- a/src/antlr4/Recognizer.d.ts
++++ b/src/antlr4/Recognizer.d.ts
+@@ -1,4 +1,4 @@
+-import {ErrorListener} from "./error";
++import {ErrorListener} from "./error/index.js";
+ 
+ export declare class Recognizer<TSymbol> {
+ 
+diff --git a/src/antlr4/Token.d.ts b/src/antlr4/Token.d.ts
+index 7a8e5b70a5f9e1edd9b7120ba00cf9d5f74b1dea..25a95c5866e3979effd9869a4962d9f5bbe75284 100644
+--- a/src/antlr4/Token.d.ts
++++ b/src/antlr4/Token.d.ts
+@@ -1,5 +1,5 @@
+-import { TokenSource } from "./TokenSource";
+-import { CharStream } from "./CharStream";
++import { TokenSource } from "./TokenSource.js";
++import { CharStream } from "./CharStream.js";
+ 
+ export declare class Token {
+ 
+diff --git a/src/antlr4/TokenStream.d.ts b/src/antlr4/TokenStream.d.ts
+index 8d5042dfc4259069288b6027be515be2272d356d..1f31d6ca06150450effbf32aa9fd2a59abcb6127 100644
+--- a/src/antlr4/TokenStream.d.ts
++++ b/src/antlr4/TokenStream.d.ts
+@@ -1,5 +1,5 @@
+-import {Interval} from "./misc";
+-import {Token} from "./Token";
++import {Interval} from "./misc/index.js";
++import {Token} from "./Token.js";
+ 
+ export declare class TokenStream {
+ 
+diff --git a/src/antlr4/TokenStreamRewriter.d.ts b/src/antlr4/TokenStreamRewriter.d.ts
+index 180365bba3bdcd0af7c086018c3341e68fedec63..09258f1644d47a835cd361ce29660a85826f3772 100644
+--- a/src/antlr4/TokenStreamRewriter.d.ts
++++ b/src/antlr4/TokenStreamRewriter.d.ts
+@@ -1,6 +1,6 @@
+-import { CommonTokenStream } from "./CommonTokenStream";
+-import { Token } from "./Token";
+-import { Interval } from "./misc/Interval";
++import { CommonTokenStream } from "./CommonTokenStream.js";
++import { Token } from "./Token.js";
++import { Interval } from "./misc/Interval.js";
+ 
+ type Rewrites = Array<RewriteOperation | undefined>;
+ type Text = unknown;
+diff --git a/src/antlr4/atn/ATN.d.ts b/src/antlr4/atn/ATN.d.ts
+index 6140d0a7ed28602c4a8b3e47d71e648cefbd5c34..745c317009b8e2aebdff404ab15e2875448b6b90 100644
+--- a/src/antlr4/atn/ATN.d.ts
++++ b/src/antlr4/atn/ATN.d.ts
+@@ -1,6 +1,6 @@
+-import {IntervalSet} from "../misc";
+-import {RuleContext} from "../context";
+-import {ATNState, DecisionState, RuleStartState, RuleStopState} from "../state";
++import {IntervalSet} from "../misc/index.js";
++import {RuleContext} from "../context/index.js";
++import {ATNState, DecisionState, RuleStartState, RuleStopState} from "../state/index.js";
+ 
+ export declare class ATN {
+ 
+diff --git a/src/antlr4/atn/ATNConfig.d.ts b/src/antlr4/atn/ATNConfig.d.ts
+index 71029bb8775fb4e26379c70df7ee9d14d778bd7a..1bc4738daf6942d326bdc7dae7ee43b8e494c149 100644
+--- a/src/antlr4/atn/ATNConfig.d.ts
++++ b/src/antlr4/atn/ATNConfig.d.ts
+@@ -1,4 +1,4 @@
+-import { ATNState } from "../state";
++import { ATNState } from "../state/index.js";
+ 
+ export declare class ATNConfig {
+     state: ATNState;
+diff --git a/src/antlr4/atn/ATNConfigSet.d.ts b/src/antlr4/atn/ATNConfigSet.d.ts
+index 03a8d7c42b09bb8f30ad3940bce640e2011fced6..9f39d096087f34fb6178a4b8764d19490efbead7 100644
+--- a/src/antlr4/atn/ATNConfigSet.d.ts
++++ b/src/antlr4/atn/ATNConfigSet.d.ts
+@@ -1,4 +1,4 @@
+-import {ATNConfig} from "./ATNConfig";
++import {ATNConfig} from "./ATNConfig.js";
+ 
+ export declare class ATNConfigSet {
+     configs: ATNConfig[];
+diff --git a/src/antlr4/atn/ATNDeserializer.d.ts b/src/antlr4/atn/ATNDeserializer.d.ts
+index 92085d4cd97b48d14b7c7f6331cd10f37745c893..07f77034effe9137be8a28372b75472ced164b7e 100644
+--- a/src/antlr4/atn/ATNDeserializer.d.ts
++++ b/src/antlr4/atn/ATNDeserializer.d.ts
+@@ -1,5 +1,5 @@
+-import {ATNDeserializationOptions} from "./ATNDeserializationOptions";
+-import {ATN} from "./ATN";
++import {ATNDeserializationOptions} from "./ATNDeserializationOptions.js";
++import {ATN} from "./ATN.js";
+ 
+ export declare class ATNDeserializer {
+     constructor(options?: ATNDeserializationOptions);
+diff --git a/src/antlr4/atn/LexerATNSimulator.d.ts b/src/antlr4/atn/LexerATNSimulator.d.ts
+index df2254d9a6a7db5a2206fd1004714c06cf69e119..6563e745ec155b8d4cc7e7ceab1a6793d0ab6fae 100644
+--- a/src/antlr4/atn/LexerATNSimulator.d.ts
++++ b/src/antlr4/atn/LexerATNSimulator.d.ts
+@@ -1,9 +1,9 @@
+-import {Recognizer} from "../Recognizer";
+-import {ATNSimulator} from "./ATNSimulator";
+-import {ATN} from "./ATN";
+-import {PredictionContextCache} from "./PredictionContextCache";
+-import {DFA} from "../dfa";
+-import {CharStream} from "../CharStream";
++import {Recognizer} from "../Recognizer.js";
++import {ATNSimulator} from "./ATNSimulator.js";
++import {ATN} from "./ATN.js";
++import {PredictionContextCache} from "./PredictionContextCache.js";
++import {DFA} from "../dfa/index.js";
++import {CharStream} from "../CharStream.js";
+ 
+ export declare class LexerATNSimulator implements ATNSimulator {
+ 
+diff --git a/src/antlr4/atn/ParserATNSimulator.d.ts b/src/antlr4/atn/ParserATNSimulator.d.ts
+index 78a1feb847ad044fbbcd6712fdc1413fcf9167ab..be6b66d6d8b0d99a06dc098601ce2cb1f9fafb81 100644
+--- a/src/antlr4/atn/ParserATNSimulator.d.ts
++++ b/src/antlr4/atn/ParserATNSimulator.d.ts
+@@ -1,12 +1,12 @@
+-import {ATNSimulator} from "./ATNSimulator";
+-import {ParserRuleContext} from "../context";
+-import {TokenStream} from "../TokenStream";
+-import {Recognizer} from "../Recognizer";
+-import {ATN} from "./ATN";
+-import {PredictionContextCache} from "./PredictionContextCache";
+-import {DFA} from "../dfa";
+-import {PredictionMode} from "./PredictionMode";
+-import {Token} from "../Token";
++import {ATNSimulator} from "./ATNSimulator.js";
++import {ParserRuleContext} from "../context/index.js";
++import {TokenStream} from "../TokenStream.js";
++import {Recognizer} from "../Recognizer.js";
++import {ATN} from "./ATN.js";
++import {PredictionContextCache} from "./PredictionContextCache.js";
++import {DFA} from "../dfa/index.js";
++import {PredictionMode} from "./PredictionMode.js";
++import {Token} from "../Token.js";
+ 
+ export declare class ParserATNSimulator extends ATNSimulator {
+ 
+diff --git a/src/antlr4/atn/index.d.ts b/src/antlr4/atn/index.d.ts
+index d17c1f3f9516d2c9910c0fb63628fc5431ad6026..8f3288dc3d9eb5d05812f950ac10ee5f6e4df0b3 100644
+--- a/src/antlr4/atn/index.d.ts
++++ b/src/antlr4/atn/index.d.ts
+@@ -1,9 +1,9 @@
+-export * from './ATN';
+-export * from './ATNConfig';
+-export * from './ATNConfigSet';
+-export * from './ATNDeserializer';
+-export * from './LexerATNSimulator';
+-export * from './ParserATNSimulator';
+-export * from './PredictionMode';
+-export * from './PredictionContextCache';
++export * from './ATN.js';
++export * from './ATNConfig.js';
++export * from './ATNConfigSet.js';
++export * from './ATNDeserializer.js';
++export * from './LexerATNSimulator.js';
++export * from './ParserATNSimulator.js';
++export * from './PredictionMode.js';
++export * from './PredictionContextCache.js';
+ 
+diff --git a/src/antlr4/context/ParserRuleContext.d.ts b/src/antlr4/context/ParserRuleContext.d.ts
+index 36353be16f496e8b91230b1d84c592421b4b9281..70000017e49a86373b36843203f73421d5bb0aa7 100644
+--- a/src/antlr4/context/ParserRuleContext.d.ts
++++ b/src/antlr4/context/ParserRuleContext.d.ts
+@@ -1,8 +1,8 @@
+-import {RuleContext} from "./RuleContext";
+-import {ParseTree, TerminalNode} from "../tree";
+-import {RecognitionException} from "../error";
+-import {Token} from "../Token";
+-import {Parser} from "../Parser";
++import {RuleContext} from "./RuleContext.js";
++import {ParseTree, TerminalNode} from "../tree/index.js";
++import {RecognitionException} from "../error/index.js";
++import {Token} from "../Token.js";
++import {Parser} from "../Parser.js";
+ 
+ export declare class ParserRuleContext extends RuleContext {
+     start: Token;
+diff --git a/src/antlr4/context/RuleContext.d.ts b/src/antlr4/context/RuleContext.d.ts
+index 03a1e82fe0a83ebd2dbf08f09b1cae5690019029..fb09973719b61c2e5dc61606dc6f5b7d720d608e 100644
+--- a/src/antlr4/context/RuleContext.d.ts
++++ b/src/antlr4/context/RuleContext.d.ts
+@@ -1,5 +1,5 @@
+-import {RuleNode} from "../tree";
+-import {Parser} from "../Parser";
++import {RuleNode} from "../tree/index.js";
++import {Parser} from "../Parser.js";
+ 
+ export declare class RuleContext extends RuleNode {
+     parentCtx: RuleContext | undefined;
+diff --git a/src/antlr4/context/index.d.ts b/src/antlr4/context/index.d.ts
+index e0e941d81693d62ea335c60f0e822862229de654..ccdd4c6c04f0775bb213370bc2679862a21fb915 100644
+--- a/src/antlr4/context/index.d.ts
++++ b/src/antlr4/context/index.d.ts
+@@ -1,3 +1,3 @@
+-export * from './RuleContext';
+-export * from './ParserRuleContext';
++export * from './RuleContext.js';
++export * from './ParserRuleContext.js';
+ 
+diff --git a/src/antlr4/dfa/index.d.ts b/src/antlr4/dfa/index.d.ts
+index f18e75bfdf7faa5fde9ce4d57c3fbdd32869a408..d9ae63c61f8af3e396cd5d2da230771f12dccebc 100644
+--- a/src/antlr4/dfa/index.d.ts
++++ b/src/antlr4/dfa/index.d.ts
+@@ -1,2 +1,2 @@
+-export * from './DFA';
++export * from './DFA.js';
+ 
+diff --git a/src/antlr4/error/BailErrorStrategy.d.ts b/src/antlr4/error/BailErrorStrategy.d.ts
+index c5683f65850a7a8c1dc561f11e5d4d10d3fdde7a..16f4e86d60f4c949c5ffa4c5eb4045ca18a1051a 100644
+--- a/src/antlr4/error/BailErrorStrategy.d.ts
++++ b/src/antlr4/error/BailErrorStrategy.d.ts
+@@ -1,4 +1,4 @@
+-import {DefaultErrorStrategy} from "./DefaultErrorStrategy";
++import {DefaultErrorStrategy} from "./DefaultErrorStrategy.js";
+ 
+ export declare class BailErrorStrategy extends DefaultErrorStrategy {
+ 
+diff --git a/src/antlr4/error/DefaultErrorStrategy.d.ts b/src/antlr4/error/DefaultErrorStrategy.d.ts
+index a67795bc121bfa1e9c7912c81b52e5b46324ea1c..e45a3f4c66d4cf7dac2b66b61cefaa1e3001d82a 100644
+--- a/src/antlr4/error/DefaultErrorStrategy.d.ts
++++ b/src/antlr4/error/DefaultErrorStrategy.d.ts
+@@ -1,7 +1,7 @@
+-import {ErrorStrategy} from "./ErrorStrategy";
+-import {RecognitionException} from "./RecognitionException";
+-import {Parser} from "../Parser";
+-import {Token} from "../Token";
++import {ErrorStrategy} from "./ErrorStrategy.js";
++import {RecognitionException} from "./RecognitionException.js";
++import {Parser} from "../Parser.js";
++import {Token} from "../Token.js";
+ 
+ export declare class DefaultErrorStrategy implements ErrorStrategy {
+     recover(recognizer: Parser, e: RecognitionException): void;
+diff --git a/src/antlr4/error/DiagnosticErrorListener.d.ts b/src/antlr4/error/DiagnosticErrorListener.d.ts
+index b88fe668443a1b930b537214d0a397fb9ed4dd35..124601a29e230e8494fc29e117a9ee1228eb61a9 100644
+--- a/src/antlr4/error/DiagnosticErrorListener.d.ts
++++ b/src/antlr4/error/DiagnosticErrorListener.d.ts
+@@ -1,6 +1,6 @@
+-import {ErrorListener} from "./ErrorListener";
+-import {Recognizer} from "../Recognizer";
+-import {RecognitionException} from "./RecognitionException";
++import {ErrorListener} from "./ErrorListener.js";
++import {Recognizer} from "../Recognizer.js";
++import {RecognitionException} from "./RecognitionException.js";
+ 
+ export declare class DiagnosticErrorListener<TSymbol> implements ErrorListener<TSymbol> {
+ 
+diff --git a/src/antlr4/error/ErrorListener.d.ts b/src/antlr4/error/ErrorListener.d.ts
+index 4b61236410cfc3d58adf67701e4bf031607cfcc5..4ff1ae9587bd77e592f96fd89ce345f66d01b9e8 100644
+--- a/src/antlr4/error/ErrorListener.d.ts
++++ b/src/antlr4/error/ErrorListener.d.ts
+@@ -1,5 +1,5 @@
+-import {Recognizer} from "../Recognizer";
+-import {RecognitionException} from "./RecognitionException";
++import {Recognizer} from "../Recognizer.js";
++import {RecognitionException} from "./RecognitionException.js";
+ 
+ export declare class ErrorListener<TSymbol> {
+     syntaxError(recognizer: Recognizer<TSymbol>, offendingSymbol: TSymbol, line: number, column: number, msg: string, e: RecognitionException | undefined): void;
+diff --git a/src/antlr4/error/ErrorStrategy.d.ts b/src/antlr4/error/ErrorStrategy.d.ts
+index 3539bf6cfeec8a0f85d02d705675af2c51042afe..c4422700bbc7030977591bbcda55b9effffc5e45 100644
+--- a/src/antlr4/error/ErrorStrategy.d.ts
++++ b/src/antlr4/error/ErrorStrategy.d.ts
+@@ -1,6 +1,6 @@
+-import {RecognitionException} from "./RecognitionException";
+-import {Parser} from "../Parser";
+-import {Token} from "../Token";
++import {RecognitionException} from "./RecognitionException.js";
++import {Parser} from "../Parser.js";
++import {Token} from "../Token.js";
+ 
+ export declare class ErrorStrategy {
+     reset(recognizer: Parser): void;
+diff --git a/src/antlr4/error/FailedPredicateException.d.ts b/src/antlr4/error/FailedPredicateException.d.ts
+index c6e6cb667d0050fea38ecc09dcd2816817769ef4..74d1809019f1764103e94f6a662bc02dfd89f93f 100644
+--- a/src/antlr4/error/FailedPredicateException.d.ts
++++ b/src/antlr4/error/FailedPredicateException.d.ts
+@@ -1,5 +1,5 @@
+-import {RecognitionException} from "./RecognitionException";
+-import {Parser} from "../Parser";
++import {RecognitionException} from "./RecognitionException.js";
++import {Parser} from "../Parser.js";
+ 
+ export declare class FailedPredicateException extends RecognitionException {
+ 
+diff --git a/src/antlr4/error/InputMismatchException.d.ts b/src/antlr4/error/InputMismatchException.d.ts
+index 181941fb265a7ed242d544dff16195983465361d..71e49a696fff56da0005e1fd909b75eda464a086 100644
+--- a/src/antlr4/error/InputMismatchException.d.ts
++++ b/src/antlr4/error/InputMismatchException.d.ts
+@@ -1,5 +1,5 @@
+-import {RecognitionException} from "./RecognitionException";
+-import {Parser} from "../Parser";
++import {RecognitionException} from "./RecognitionException.js";
++import {Parser} from "../Parser.js";
+ 
+ export declare class InputMismatchException extends RecognitionException {
+     constructor(recognizer: Parser);
+diff --git a/src/antlr4/error/NoViableAltException.d.ts b/src/antlr4/error/NoViableAltException.d.ts
+index b612aab23ff8400456462661462b6f8e9646ff80..72c0788ab802723c32dcfcaebf17c11a9cd140b7 100644
+--- a/src/antlr4/error/NoViableAltException.d.ts
++++ b/src/antlr4/error/NoViableAltException.d.ts
+@@ -1,7 +1,7 @@
+-import {ATNConfigSet} from "../atn";
+-import {Recognizer} from "../Recognizer";
+-import { Token } from "../Token";
+-import {RecognitionException} from "./RecognitionException";
++import {ATNConfigSet} from "../atn/index.js";
++import {Recognizer} from "../Recognizer.js";
++import { Token } from "../Token.js";
++import {RecognitionException} from "./RecognitionException.js";
+ 
+ export declare class NoViableAltException extends RecognitionException {
+ 
+diff --git a/src/antlr4/error/RecognitionException.d.ts b/src/antlr4/error/RecognitionException.d.ts
+index 7e3b75672f5ea58c7aa7f50a994e0a13a60bdf05..b8a8f32a7b1bf82c6ac36c745eb495a1b408ae48 100644
+--- a/src/antlr4/error/RecognitionException.d.ts
++++ b/src/antlr4/error/RecognitionException.d.ts
+@@ -1,8 +1,8 @@
+-import {ParserRuleContext, RuleContext} from "../context";
+-import {TokenStream} from "../TokenStream";
+-import {Recognizer} from "../Recognizer";
+-import {CharStream} from "../CharStream";
+-import {Token} from "../Token";
++import {ParserRuleContext, RuleContext} from "../context/index.js";
++import {TokenStream} from "../TokenStream.js";
++import {Recognizer} from "../Recognizer.js";
++import {CharStream} from "../CharStream.js";
++import {Token} from "../Token.js";
+ 
+ export interface ExceptionParams {
+     message: string;
+diff --git a/src/antlr4/error/index.d.ts b/src/antlr4/error/index.d.ts
+index 2af8a0c5f1fba86b0df3b0d109fe2e65d43cebac..b7fb8e7b7d72b61b991f608df61fb34fb52a1e1b 100644
+--- a/src/antlr4/error/index.d.ts
++++ b/src/antlr4/error/index.d.ts
+@@ -1,9 +1,9 @@
+-export * from './RecognitionException';
+-export * from './NoViableAltException';
+-export * from './FailedPredicateException';
+-export * from './InputMismatchException';
+-export * from './ErrorStrategy';
+-export * from './BailErrorStrategy';
+-export * from './DefaultErrorStrategy';
+-export * from './ErrorListener';
+-export * from './DiagnosticErrorListener';
++export * from './RecognitionException.js';
++export * from './NoViableAltException.js';
++export * from './FailedPredicateException.js';
++export * from './InputMismatchException.js';
++export * from './ErrorStrategy.js';
++export * from './BailErrorStrategy.js';
++export * from './DefaultErrorStrategy.js';
++export * from './ErrorListener.js';
++export * from './DiagnosticErrorListener.js';
+diff --git a/src/antlr4/misc/Interval.d.ts b/src/antlr4/misc/Interval.d.ts
+index 05d54d84509189c9d757f60b322554632a33b403..8cdeec5dad22a2e8aec7fa70636df564d1d51265 100644
+--- a/src/antlr4/misc/Interval.d.ts
++++ b/src/antlr4/misc/Interval.d.ts
+@@ -1,4 +1,4 @@
+-import {Token} from "../Token";
++import {Token} from "../Token.js";
+ 
+ export declare class Interval {
+ 
+diff --git a/src/antlr4/misc/IntervalSet.d.ts b/src/antlr4/misc/IntervalSet.d.ts
+index f9782f77123b459e7c03f06e9d454a28dae1cfd3..10735213b9c9bfe3a77cc9f530a1c75f20af7d7c 100644
+--- a/src/antlr4/misc/IntervalSet.d.ts
++++ b/src/antlr4/misc/IntervalSet.d.ts
+@@ -1,4 +1,4 @@
+-import {Interval} from "./Interval";
++import {Interval} from "./Interval.js";
+ 
+ export declare class IntervalSet {
+ 
+diff --git a/src/antlr4/misc/index.d.ts b/src/antlr4/misc/index.d.ts
+index c9d606a1a2f1580d4117eb33f60de0bc722e64a4..a79b1b8847326e036d0418986d7d004ef52d6943 100644
+--- a/src/antlr4/misc/index.d.ts
++++ b/src/antlr4/misc/index.d.ts
+@@ -1,3 +1,3 @@
+-export * from './Interval'
+-export * from './IntervalSet';
++export * from './Interval.js'
++export * from './IntervalSet.js';
+ 
+diff --git a/src/antlr4/state/ATNState.d.ts b/src/antlr4/state/ATNState.d.ts
+index 3e2cab95872fa4db542fa0deb4c25467bfde2983..cc9e2eabd57f21b861462d4b9118e26c7f673dae 100644
+--- a/src/antlr4/state/ATNState.d.ts
++++ b/src/antlr4/state/ATNState.d.ts
+@@ -1,4 +1,4 @@
+-import {ATN} from "../atn";
++import {ATN} from "../atn/index.js";
+ 
+ export declare class ATNState {
+     atn: ATN;
+diff --git a/src/antlr4/state/DecisionState.d.ts b/src/antlr4/state/DecisionState.d.ts
+index 127c67f86c942c8481af66a6abac9da027c3c2ad..c0ad7d7366a5a15076ef3ac7d6e9d331d02df873 100644
+--- a/src/antlr4/state/DecisionState.d.ts
++++ b/src/antlr4/state/DecisionState.d.ts
+@@ -1,4 +1,4 @@
+-import {ATNState} from "./index";
++import {ATNState} from "./index.js";
+ 
+ export declare class DecisionState extends ATNState {
+     decision: number;
+diff --git a/src/antlr4/state/RuleStartState.d.ts b/src/antlr4/state/RuleStartState.d.ts
+index ef69ebbb491889bcdbb8536a241ba54d6e9f1279..edf16e6ebd36b84c0b843b08853994cbdba915cc 100644
+--- a/src/antlr4/state/RuleStartState.d.ts
++++ b/src/antlr4/state/RuleStartState.d.ts
+@@ -1,4 +1,4 @@
+-import {ATNState, RuleStopState} from "./index";
++import {ATNState, RuleStopState} from "./index.js";
+ 
+ export declare class RuleStartState extends ATNState {
+     stopState: RuleStopState;
+diff --git a/src/antlr4/state/RuleStopState.d.ts b/src/antlr4/state/RuleStopState.d.ts
+index 89283a3fa721dbf27895cfa971af14b2c73f6553..b4abe57182ea66241bed833e9d3cd364f8a42f79 100644
+--- a/src/antlr4/state/RuleStopState.d.ts
++++ b/src/antlr4/state/RuleStopState.d.ts
+@@ -1,4 +1,4 @@
+-import {ATNState} from "./index";
++import {ATNState} from "./index.js";
+ 
+ export declare class RuleStopState extends ATNState {
+ 
+diff --git a/src/antlr4/state/index.d.ts b/src/antlr4/state/index.d.ts
+index bff003e497af6a094eba154a75b50b68552a261c..b271f032805baa77c19552c04fe03c8bdb95e5ee 100644
+--- a/src/antlr4/state/index.d.ts
++++ b/src/antlr4/state/index.d.ts
+@@ -1,5 +1,5 @@
+-export * from './ATNState';
+-export * from './DecisionState';
+-export * from './RuleStartState';
+-export * from './RuleStopState';
++export * from './ATNState.js';
++export * from './DecisionState.js';
++export * from './RuleStartState.js';
++export * from './RuleStopState.js';
+ 
+diff --git a/src/antlr4/tree/ErrorNode.d.ts b/src/antlr4/tree/ErrorNode.d.ts
+index b93cd50fe21ea112bcc43bc6ececf2a268dc5a1d..40debb1d4b0e386c6be5ee5a1c6d905f293dd23e 100644
+--- a/src/antlr4/tree/ErrorNode.d.ts
++++ b/src/antlr4/tree/ErrorNode.d.ts
+@@ -1,4 +1,4 @@
+-import {TerminalNode} from "./TerminalNode";
++import {TerminalNode} from "./TerminalNode.js";
+ 
+ export declare class ErrorNode extends TerminalNode {
+ 
+diff --git a/src/antlr4/tree/ParseTree.d.ts b/src/antlr4/tree/ParseTree.d.ts
+index bbf86c705c42b9cc3be592b8319369fdffb10032..2a8e3c75dbc4cdd96972700ac151ea5a9abab68f 100644
+--- a/src/antlr4/tree/ParseTree.d.ts
++++ b/src/antlr4/tree/ParseTree.d.ts
+@@ -1,4 +1,4 @@
+-import {SyntaxTree} from "./SyntaxTree";
++import {SyntaxTree} from "./SyntaxTree.js";
+ 
+ export declare class ParseTree extends SyntaxTree {
+     getText(): string;
+diff --git a/src/antlr4/tree/ParseTreeListener.d.ts b/src/antlr4/tree/ParseTreeListener.d.ts
+index af2ecc974de10b8d522e2c1cb67025ce9f79ea7f..24c077d4c83f866e0219f8a8bcfe057437b25b5b 100644
+--- a/src/antlr4/tree/ParseTreeListener.d.ts
++++ b/src/antlr4/tree/ParseTreeListener.d.ts
+@@ -1,6 +1,6 @@
+-import {ParserRuleContext} from "../context";
+-import {ErrorNode} from "./ErrorNode";
+-import {TerminalNode} from "./TerminalNode";
++import {ParserRuleContext} from "../context/index.js";
++import {ErrorNode} from "./ErrorNode.js";
++import {TerminalNode} from "./TerminalNode.js";
+ 
+ export declare abstract class ParseTreeListener {
+     visitTerminal(node: TerminalNode) : void;
+diff --git a/src/antlr4/tree/ParseTreeVisitor.d.ts b/src/antlr4/tree/ParseTreeVisitor.d.ts
+index 9329b4913ec8bab47c2c2dec99b625fc1b79a7e8..cf3c6b2f4baad0b43727341b907fe2b9be4a3feb 100644
+--- a/src/antlr4/tree/ParseTreeVisitor.d.ts
++++ b/src/antlr4/tree/ParseTreeVisitor.d.ts
+@@ -1,7 +1,7 @@
+-import {RuleNode} from "./RuleNode";
+-import {ErrorNode} from "./ErrorNode";
+-import {TerminalNode} from "./TerminalNode";
+-import {ParseTree} from "./ParseTree";
++import {RuleNode} from "./RuleNode.js";
++import {ErrorNode} from "./ErrorNode.js";
++import {TerminalNode} from "./TerminalNode.js";
++import {ParseTree} from "./ParseTree.js";
+ 
+ export declare class ParseTreeVisitor<Result> {
+ 
+diff --git a/src/antlr4/tree/ParseTreeWalker.d.ts b/src/antlr4/tree/ParseTreeWalker.d.ts
+index 988dd541c5f1cb4b34829e7ee188e13cb0a0edc4..c85de7f8309e4c622561ae171d9fe87e483461dc 100644
+--- a/src/antlr4/tree/ParseTreeWalker.d.ts
++++ b/src/antlr4/tree/ParseTreeWalker.d.ts
+@@ -1,5 +1,5 @@
+-import {ParseTreeListener} from "./ParseTreeListener";
+-import {ParseTree} from "./ParseTree";
++import {ParseTreeListener} from "./ParseTreeListener.js";
++import {ParseTree} from "./ParseTree.js";
+ 
+ export declare class ParseTreeWalker {
+     static DEFAULT: ParseTreeWalker;
+diff --git a/src/antlr4/tree/RuleNode.d.ts b/src/antlr4/tree/RuleNode.d.ts
+index 06a5e0b5ece96c9e262dffef57253c27d2eb5c9f..37175502b250a0f89c8401ef8926579dd8d4a12b 100644
+--- a/src/antlr4/tree/RuleNode.d.ts
++++ b/src/antlr4/tree/RuleNode.d.ts
+@@ -1,4 +1,4 @@
+-import {ParseTree} from "./ParseTree";
++import {ParseTree} from "./ParseTree.js";
+ 
+ export declare abstract class RuleNode extends ParseTree {
+ 
+diff --git a/src/antlr4/tree/SyntaxTree.d.ts b/src/antlr4/tree/SyntaxTree.d.ts
+index 8ca90b7ae8750a7e8c5cff8de97348dd9c468922..5275a2e739f73b73deae5cf1d86e01abde6f423e 100644
+--- a/src/antlr4/tree/SyntaxTree.d.ts
++++ b/src/antlr4/tree/SyntaxTree.d.ts
+@@ -1,3 +1,3 @@
+-import {Tree} from "./Tree";
++import {Tree} from "./Tree.js";
+ 
+ export declare class SyntaxTree extends Tree {}
+diff --git a/src/antlr4/tree/TerminalNode.d.ts b/src/antlr4/tree/TerminalNode.d.ts
+index 568aea4d06c6bde9ecc9876a508690099f1652c0..d20bab2d59501b87bbff8ca873e876167e094f31 100644
+--- a/src/antlr4/tree/TerminalNode.d.ts
++++ b/src/antlr4/tree/TerminalNode.d.ts
+@@ -1,6 +1,6 @@
+-import {ParserRuleContext} from "../context";
+-import {ParseTree} from "./ParseTree";
+-import {Token} from "../Token";
++import {ParserRuleContext} from "../context/index.js";
++import {ParseTree} from "./ParseTree.js";
++import {Token} from "../Token.js";
+ 
+ export declare class TerminalNode extends ParseTree {
+     symbol: Token;
+diff --git a/src/antlr4/tree/index.d.ts b/src/antlr4/tree/index.d.ts
+index 1fde81f5367fd7d7294fdb6350ae317b5cdf1f0c..262f33799f775d89274492aea84316e5402b4da8 100644
+--- a/src/antlr4/tree/index.d.ts
++++ b/src/antlr4/tree/index.d.ts
+@@ -1,8 +1,8 @@
+-export * from './RuleNode';
+-export * from './ErrorNode';
+-export * from './TerminalNode';
+-export * from './ParseTree';
+-export * from './ParseTreeListener';
+-export * from './ParseTreeVisitor';
+-export * from './ParseTreeWalker';
++export * from './RuleNode.js';
++export * from './ErrorNode.js';
++export * from './TerminalNode.js';
++export * from './ParseTree.js';
++export * from './ParseTreeListener.js';
++export * from './ParseTreeVisitor.js';
++export * from './ParseTreeWalker.js';
+ 
+diff --git a/src/antlr4/utils/index.d.ts b/src/antlr4/utils/index.d.ts
+index 46511572cab03a6d687a4a5bdf750b4aef6dc729..c918bc15f4b576ec68029232ca1eed80760c53c8 100644
+--- a/src/antlr4/utils/index.d.ts
++++ b/src/antlr4/utils/index.d.ts
+@@ -1,4 +1,4 @@
+-export * from "./stringToCharArray";
+-export * from "./arrayToString";
+-export * from "./Printer";
++export * from "./stringToCharArray.js";
++export * from "./arrayToString.js";
++export * from "./Printer.js";
+ 

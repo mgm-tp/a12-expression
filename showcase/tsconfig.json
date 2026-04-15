@@ -1,0 +1,9 @@
+{
+	"extends": "../tsconfig.json",
+	"include": ["src", "rsbuild.config.ts"],
+	"compilerOptions": {
+		"types": ["@com.mgmtp.a12.widgets/widgets-core/lib/@types/styled-components"],
+		"noEmit": true,
+		"skipLibCheck": true
+	}
+}

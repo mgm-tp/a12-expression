@@ -1,0 +1,35 @@
+{
+	"name": "@com.mgmtp.a12.expression/expression-docs",
+	"version": "2.0.6",
+	"type": "module",
+	"description": "Expression documentation",
+	"author": "mgm technology partners",
+	"license": "(EUPL-1.2 OR LicenseRef-commercial)",
+	"scripts": {
+		"clean": "rimraf build/** ./src/**/generated/**",
+		"compile": "pnpm --sequential \"/compile:/\"",
+		"compile:typedoc": "pnpm --filter \"expression-core\" exec typedoc",
+		"compile:doc": "node scripts/compile.js",
+		"start": "nodemon scripts/compile.js"
+	},
+	"files": [
+		"dist",
+		"LICENSE",
+		"NOTICE",
+		"THIRD_PARTY_NOTICES",
+		"licenses"
+	],
+	"devDependencies": {
+		"@com.mgmtp.a12.base/base-model-api": "catalog:a12Libs",
+		"@com.mgmtp.a12.expression/expression-core": "workspace:^",
+		"@com.mgmtp.a12.kernel/kernel-md-facade": "catalog:a12Libs",
+		"@com.mgmtp.a12.utils/utils-localization": "catalog:a12Libs",
+		"asciidoctor": "^3.0.4",
+		"asciidoctor-highlight.js": "0.4.0",
+		"highlight.js": "^11.11.1",
+		"nodemon": "^3.1.0",
+		"rimraf": "^5.0.5",
+		"ts-morph": "^19.0.0",
+		"typescript": "5.8.2"
+	}
+}

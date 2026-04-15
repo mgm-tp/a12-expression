@@ -1,0 +1,13 @@
+{
+	"files": [],
+	"references": [{ "path": "./tsconfig.src.json" }, { "path": "./tsconfig.dev.json" }],
+	"compilerOptions": {
+		"noEmit": true
+	},
+	"typedocOptions": {
+		"name": "Expression API Documentation",
+		"out": "../documentation/src/assets/generated/typedoc",
+		"theme": "default",
+		"entryPoints": ["./src"]
+	}
+}

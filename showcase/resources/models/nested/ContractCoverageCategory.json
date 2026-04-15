@@ -1,0 +1,2340 @@
+{
+	"header": {
+		"id": "ContractCoverageCategory",
+		"modelType": "document",
+		"modelVersion": "27.1.0",
+		"locales": [
+			{
+				"code": "de"
+			},
+			{
+				"code": "en"
+			}
+		],
+		"labels": [],
+		"annotations": [
+			{
+				"name": "roles",
+				"value": "systemAdmin,admin,broker,underwriter,modelUpdater"
+			}
+		],
+		"modelReferences": [
+			{
+				"alias": "MobilityTD",
+				"modelType": "document",
+				"purpose": "typeDefinitions",
+				"reference": "MobilityTD"
+			},
+			{
+				"alias": "Premium",
+				"modelType": "document",
+				"purpose": "include",
+				"reference": "Premium"
+			}
+		]
+	},
+	"content": {
+		"modelInfo": {
+			"name": "CoverageCategory",
+			"immutable": false
+		},
+		"modelConfig": {
+			"decimalSeparator": ".",
+			"timeZone": "UTC",
+			"conditionLanguage": {
+				"code": "en_US"
+			}
+		},
+		"modelRoot": {
+			"rootGroups": [
+				{
+					"type": "Group",
+					"id": "group_12345",
+					"name": "target",
+					"Group": {
+						"label": [],
+						"repeatability": 1,
+						"elements": [
+							{
+								"type": "Group",
+								"id": "group_8e5f2",
+								"name": "CoverageCategory",
+								"Group": {
+									"label": [
+										{
+											"locale": "en",
+											"text": "Coverage Category"
+										},
+										{
+											"locale": "de",
+											"text": "Deckungskategorie"
+										}
+									],
+									"repeatability": 1,
+									"elements": [
+										{
+											"type": "Field",
+											"id": "field_587f6",
+											"name": "SmallFleetsProduct",
+											"Field": {
+												"fieldType": {
+													"type": "BooleanType"
+												},
+												"label": [
+													{
+														"locale": "en",
+														"text": "Small Fleets Product"
+													},
+													{
+														"locale": "de",
+														"text": "Kleinflottenprodukt"
+													}
+												]
+											}
+										},
+										{
+											"type": "Group",
+											"id": "group_95d6f",
+											"name": "SmallFleets",
+											"Group": {
+												"repeatability": 1,
+												"elements": [
+													{
+														"type": "Field",
+														"id": "field_77dfd",
+														"name": "SmallFleetsCategories",
+														"Field": {
+															"fieldType": {
+																"type": "EnumerationType",
+																"EnumerationType": {
+																	"values": [
+																		{
+																			"value": "1",
+																			"label": [
+																				{
+																					"locale": "en",
+																					"text": "WKZ 112, Power (kW): <= 66"
+																				},
+																				{
+																					"locale": "de",
+																					"text": "WKZ 112, Stärke (kW): <= 66"
+																				}
+																			]
+																		},
+																		{
+																			"value": "2",
+																			"label": [
+																				{
+																					"locale": "en",
+																					"text": "WKZ 112, Power (kW): 67 - 110"
+																				},
+																				{
+																					"locale": "de",
+																					"text": "WKZ 112, Stärke (kW): 67 - 110"
+																				}
+																			]
+																		},
+																		{
+																			"value": "3",
+																			"label": [
+																				{
+																					"locale": "en",
+																					"text": "WKZ 112, Power (kW): 111 - 160"
+																				},
+																				{
+																					"locale": "de",
+																					"text": "WKZ 112, Stärke (kW): 111 - 160"
+																				}
+																			]
+																		},
+																		{
+																			"value": "4",
+																			"label": [
+																				{
+																					"locale": "en",
+																					"text": "WKZ 112, Power (kW): 161 - 250"
+																				},
+																				{
+																					"locale": "de",
+																					"text": "WKZ 112, Stärke (kW): 161 - 250"
+																				}
+																			]
+																		},
+																		{
+																			"value": "5",
+																			"label": [
+																				{
+																					"locale": "en",
+																					"text": "WKZ 112, Power (kW): > 250"
+																				},
+																				{
+																					"locale": "de",
+																					"text": "WKZ 112, Stärke (kW): > 250"
+																				}
+																			]
+																		},
+																		{
+																			"value": "6",
+																			"label": [
+																				{
+																					"locale": "en",
+																					"text": "WKZ 251, Permissible weight (t): <= 3,5t, Factory traffic"
+																				},
+																				{
+																					"locale": "de",
+																					"text": "WKZ 251, Zulässiges Gesamtgewicht (t): <= 3,5t, Werkverkehr"
+																				}
+																			]
+																		},
+																		{
+																			"value": "7",
+																			"label": [
+																				{
+																					"locale": "en",
+																					"text": "WKZ 251, Permissible weight (t): 3,5t - 12t, Factory traffic"
+																				},
+																				{
+																					"locale": "de",
+																					"text": "WKZ 251, Zulässiges Gesamtgewicht (t): 3,5t - 12t, Werkverkehr"
+																				}
+																			]
+																		},
+																		{
+																			"value": "8",
+																			"label": [
+																				{
+																					"locale": "en",
+																					"text": "WKZ 581, Permissible weight (t): <= 3,5t"
+																				},
+																				{
+																					"locale": "de",
+																					"text": "WKZ 581, Zulässiges Gesamtgewicht (t): <= 3,5t"
+																				}
+																			]
+																		}
+																	]
+																}
+															},
+															"label": [
+																{
+																	"locale": "en",
+																	"text": "Category"
+																},
+																{
+																	"locale": "de",
+																	"text": "Kategorie"
+																}
+															]
+														}
+													},
+													{
+														"type": "Group",
+														"id": "group_47d41",
+														"name": "SmallFleetsCoverageModules",
+														"Group": {
+															"repeatability": 1,
+															"elements": [
+																{
+																	"type": "Group",
+																	"id": "group_eff9e",
+																	"name": "Liability",
+																	"Group": {
+																		"repeatability": 1,
+																		"elements": [
+																			{
+																				"type": "Field",
+																				"id": "field_48b63",
+																				"name": "LiabilityIncluded",
+																				"Field": {
+																					"fieldType": {
+																						"type": "BooleanType"
+																					},
+																					"label": [
+																						{
+																							"locale": "en",
+																							"text": "Liability"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Haftplicht"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Group",
+																				"id": "group_32500",
+																				"name": "Limit",
+																				"Group": {
+																					"label": [
+																						{
+																							"locale": "en",
+																							"text": "Liability"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Haftpflicht"
+																						}
+																					],
+																					"repeatability": 1,
+																					"elements": [
+																						{
+																							"type": "Field",
+																							"id": "field_6fe07",
+																							"name": "Limit",
+																							"Field": {
+																								"fieldType": {
+																									"type": "NumberType",
+																									"NumberType": {
+																										"trait": "amount"
+																									}
+																								},
+																								"label": [
+																									{
+																										"locale": "en",
+																										"text": "Limit"
+																									},
+																									{
+																										"locale": "de",
+																										"text": "Deckungssumme"
+																									}
+																								]
+																							}
+																						},
+																						{
+																							"type": "Field",
+																							"id": "field_43c97",
+																							"name": "Sublimit",
+																							"Field": {
+																								"fieldType": {
+																									"type": "NumberType",
+																									"NumberType": {
+																										"trait": "amount"
+																									}
+																								},
+																								"label": [
+																									{
+																										"locale": "en",
+																										"text": "Sublimit per injured person"
+																									},
+																									{
+																										"locale": "de",
+																										"text": "Deckungssumme je geschädigte Person"
+																									}
+																								]
+																							}
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Group",
+																				"id": "group_8ca6c",
+																				"name": "Premium",
+																				"Group": {
+																					"repeatability": 1,
+																					"elements": [
+																						{
+																							"type": "Field",
+																							"id": "field_874f8",
+																							"name": "Premium",
+																							"Field": {
+																								"fieldType": {
+																									"type": "NumberType",
+																									"NumberType": {
+																										"minFractionalDigits": 2,
+																										"maxFractionalDigits": 2,
+																										"trait": "amount"
+																									}
+																								},
+																								"label": [
+																									{
+																										"locale": "en",
+																										"text": "Premium"
+																									},
+																									{
+																										"locale": "de",
+																										"text": "Prämie"
+																									}
+																								]
+																							}
+																						}
+																					]
+																				}
+																			}
+																		]
+																	}
+																},
+																{
+																	"type": "Group",
+																	"id": "group_b3519",
+																	"name": "ComprehensiveAccident",
+																	"Group": {
+																		"repeatability": 1,
+																		"elements": [
+																			{
+																				"type": "Field",
+																				"id": "field_72ce7",
+																				"name": "ComprehensiveAccidentIncluded",
+																				"Field": {
+																					"fieldType": {
+																						"type": "BooleanType"
+																					},
+																					"label": [
+																						{
+																							"locale": "en",
+																							"text": "Comprehensive Accident"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Vollkasko"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Group",
+																				"id": "group_cbb24",
+																				"name": "Limit",
+																				"Group": {
+																					"label": [
+																						{
+																							"locale": "en",
+																							"text": "Liability"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Haftpflicht"
+																						}
+																					],
+																					"repeatability": 1,
+																					"elements": [
+																						{
+																							"type": "Field",
+																							"id": "field_71522",
+																							"name": "Limit",
+																							"Field": {
+																								"fieldType": {
+																									"type": "NumberType",
+																									"NumberType": {
+																										"trait": "amount"
+																									}
+																								},
+																								"label": [
+																									{
+																										"locale": "en",
+																										"text": "Limit"
+																									},
+																									{
+																										"locale": "de",
+																										"text": "Deckungssumme"
+																									}
+																								]
+																							}
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Group",
+																				"id": "group_39ccd",
+																				"name": "Premium",
+																				"Group": {
+																					"repeatability": 1,
+																					"elements": [
+																						{
+																							"type": "Field",
+																							"id": "field_1dafc",
+																							"name": "Premium",
+																							"Field": {
+																								"fieldType": {
+																									"type": "NumberType",
+																									"NumberType": {
+																										"minFractionalDigits": 2,
+																										"maxFractionalDigits": 2,
+																										"trait": "amount"
+																									}
+																								},
+																								"label": [
+																									{
+																										"locale": "en",
+																										"text": "Premium"
+																									},
+																									{
+																										"locale": "de",
+																										"text": "Prämie"
+																									}
+																								]
+																							}
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Group",
+																				"id": "group_63d45",
+																				"name": "Deductible",
+																				"Group": {
+																					"repeatability": 1,
+																					"elements": [
+																						{
+																							"type": "Field",
+																							"id": "field_abdb4",
+																							"name": "ComprehensiveAccidentDeductible",
+																							"Field": {
+																								"fieldType": {
+																									"type": "NumberType",
+																									"NumberType": {
+																										"trait": "amount"
+																									}
+																								},
+																								"label": [
+																									{
+																										"locale": "en",
+																										"text": "Comprehensive Accident Deductible"
+																									},
+																									{
+																										"locale": "de",
+																										"text": "Selbstbehalt Vollkasko"
+																									}
+																								]
+																							}
+																						},
+																						{
+																							"type": "Field",
+																							"id": "field_c3f94",
+																							"name": "PartialAccidentDeductible",
+																							"Field": {
+																								"fieldType": {
+																									"type": "NumberType",
+																									"NumberType": {
+																										"trait": "amount"
+																									}
+																								},
+																								"label": [
+																									{
+																										"locale": "en",
+																										"text": "Partial Accident Deductible"
+																									},
+																									{
+																										"locale": "de",
+																										"text": "Selbstbehalt Teilkasko"
+																									}
+																								]
+																							}
+																						}
+																					]
+																				}
+																			}
+																		]
+																	}
+																},
+																{
+																	"type": "Group",
+																	"id": "group_7fe66",
+																	"name": "GAP",
+																	"Group": {
+																		"repeatability": 1,
+																		"elements": [
+																			{
+																				"type": "Field",
+																				"id": "field_f5837",
+																				"name": "GAPIncluded",
+																				"Field": {
+																					"fieldType": {
+																						"type": "BooleanType"
+																					},
+																					"label": [
+																						{
+																							"locale": "en",
+																							"text": "GAP"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "GAP"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Group",
+																				"id": "group_0a7ea",
+																				"name": "Premium",
+																				"Group": {
+																					"repeatability": 1,
+																					"elements": [
+																						{
+																							"type": "Field",
+																							"id": "field_5d3e8",
+																							"name": "Premium",
+																							"Field": {
+																								"fieldType": {
+																									"type": "NumberType",
+																									"NumberType": {
+																										"minFractionalDigits": 2,
+																										"maxFractionalDigits": 2,
+																										"trait": "amount"
+																									}
+																								},
+																								"label": [
+																									{
+																										"locale": "en",
+																										"text": "Premium"
+																									},
+																									{
+																										"locale": "de",
+																										"text": "Prämie"
+																									}
+																								]
+																							}
+																						}
+																					]
+																				}
+																			}
+																		]
+																	}
+																},
+																{
+																	"type": "Group",
+																	"id": "group_0fbcd",
+																	"name": "VehicleProtectionCertificate",
+																	"Group": {
+																		"repeatability": 1,
+																		"elements": [
+																			{
+																				"type": "Field",
+																				"id": "field_19564",
+																				"name": "VehicleProtectionCertificateIncluded",
+																				"Field": {
+																					"fieldType": {
+																						"type": "BooleanType"
+																					},
+																					"label": [
+																						{
+																							"locale": "en",
+																							"text": "Vehicle Protection Certificate"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Schutzbrief"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Group",
+																				"id": "group_c16df",
+																				"name": "Premium",
+																				"Group": {
+																					"repeatability": 1,
+																					"elements": [
+																						{
+																							"type": "Field",
+																							"id": "field_5b7c7",
+																							"name": "Premium",
+																							"Field": {
+																								"fieldType": {
+																									"type": "NumberType",
+																									"NumberType": {
+																										"minFractionalDigits": 2,
+																										"maxFractionalDigits": 2,
+																										"trait": "amount"
+																									}
+																								},
+																								"label": [
+																									{
+																										"locale": "en",
+																										"text": "Premium"
+																									},
+																									{
+																										"locale": "de",
+																										"text": "Prämie"
+																									}
+																								]
+																							}
+																						}
+																					]
+																				}
+																			}
+																		]
+																	}
+																}
+															]
+														}
+													}
+												]
+											}
+										},
+										{
+											"type": "Group",
+											"id": "group_9c102",
+											"name": "Standard",
+											"Group": {
+												"repeatability": 1,
+												"elements": [
+													{
+														"type": "Field",
+														"id": "field_2b87d",
+														"name": "test",
+														"Field": {
+															"fieldType": {
+																"type": "EnumerationType",
+																"EnumerationType": {
+																	"values": [
+																		{
+																			"value": "1",
+																			"label": [
+																				{
+																					"locale": "en",
+																					"text": "1"
+																				},
+																				{
+																					"locale": "de",
+																					"text": "1"
+																				}
+																			]
+																		},
+																		{
+																			"value": "2",
+																			"label": [
+																				{
+																					"locale": "en",
+																					"text": "2"
+																				},
+																				{
+																					"locale": "de",
+																					"text": "2"
+																				}
+																			]
+																		}
+																	]
+																}
+															},
+															"label": [
+																{
+																	"locale": "en",
+																	"text": "test"
+																},
+																{
+																	"locale": "de",
+																	"text": "test"
+																}
+															]
+														}
+													},
+													{
+														"type": "Group",
+														"id": "group_f690b",
+														"name": "Criterium",
+														"Group": {
+															"repeatability": 5,
+															"elements": [
+																{
+																	"type": "Field",
+																	"id": "field_b51ac",
+																	"name": "TypeOfCriterium",
+																	"Field": {
+																		"fieldType": {
+																			"type": "EnumerationType",
+																			"EnumerationType": {
+																				"values": [
+																					{
+																						"value": "WKZ",
+																						"label": [
+																							{
+																								"locale": "en",
+																								"text": "WKZ"
+																							},
+																							{
+																								"locale": "de",
+																								"text": "WKZ"
+																							}
+																						]
+																					},
+																					{
+																						"value": "Power",
+																						"label": [
+																							{
+																								"locale": "en",
+																								"text": "Power (kW)"
+																							},
+																							{
+																								"locale": "de",
+																								"text": "Stärke (kW)"
+																							}
+																						]
+																					},
+																					{
+																						"value": "ReplacementValue",
+																						"label": [
+																							{
+																								"locale": "en",
+																								"text": "Replacement Value"
+																							},
+																							{
+																								"locale": "de",
+																								"text": "Neuwert"
+																							}
+																						]
+																					},
+																					{
+																						"value": "PermWeight",
+																						"label": [
+																							{
+																								"locale": "en",
+																								"text": "Permissible weight (t)"
+																							},
+																							{
+																								"locale": "de",
+																								"text": "Zulässiges Gesamtgewicht (t)"
+																							}
+																						]
+																					},
+																					{
+																						"value": "UsageOfVehicle",
+																						"label": [
+																							{
+																								"locale": "en",
+																								"text": "Usage of Vehicle"
+																							},
+																							{
+																								"locale": "de",
+																								"text": "Verwendungsart"
+																							}
+																						]
+																					}
+																				]
+																			}
+																		},
+																		"label": [
+																			{
+																				"locale": "en",
+																				"text": "Type of Criterium"
+																			},
+																			{
+																				"locale": "de",
+																				"text": "Art des Kriteriums"
+																			}
+																		]
+																	}
+																},
+																{
+																	"type": "Field",
+																	"id": "field_4189e",
+																	"name": "ValueOfCriterium",
+																	"Field": {
+																		"fieldType": {
+																			"type": "StringType"
+																		},
+																		"label": [
+																			{
+																				"locale": "en",
+																				"text": "Value"
+																			},
+																			{
+																				"locale": "de",
+																				"text": "Wert"
+																			}
+																		]
+																	}
+																},
+																{
+																	"type": "Field",
+																	"id": "field_5bc07",
+																	"name": "minPower",
+																	"Field": {
+																		"fieldType": {
+																			"type": "NumberType"
+																		},
+																		"label": [
+																			{
+																				"locale": "en",
+																				"text": "Power (kW) from"
+																			},
+																			{
+																				"locale": "de",
+																				"text": "Stärke (kW) von"
+																			}
+																		]
+																	}
+																},
+																{
+																	"type": "Field",
+																	"id": "field_ea50f",
+																	"name": "maxPower",
+																	"Field": {
+																		"fieldType": {
+																			"type": "NumberType"
+																		},
+																		"label": [
+																			{
+																				"locale": "en",
+																				"text": "Power (kW) until"
+																			},
+																			{
+																				"locale": "de",
+																				"text": "Stärke (kW) bis"
+																			}
+																		]
+																	}
+																},
+																{
+																	"type": "Field",
+																	"id": "field_34fb5",
+																	"name": "minReplacementValue",
+																	"Field": {
+																		"fieldType": {
+																			"type": "NumberType",
+																			"NumberType": {
+																				"trait": "amount"
+																			}
+																		},
+																		"label": [
+																			{
+																				"locale": "en",
+																				"text": "Replacement Value from"
+																			},
+																			{
+																				"locale": "de",
+																				"text": "Neuwert von"
+																			}
+																		]
+																	}
+																},
+																{
+																	"type": "Field",
+																	"id": "field_bbf9d",
+																	"name": "maxReplacementValue",
+																	"Field": {
+																		"fieldType": {
+																			"type": "NumberType",
+																			"NumberType": {
+																				"trait": "amount"
+																			}
+																		},
+																		"label": [
+																			{
+																				"locale": "en",
+																				"text": "Replacement Value until"
+																			},
+																			{
+																				"locale": "de",
+																				"text": "Neuwert bis"
+																			}
+																		]
+																	}
+																},
+																{
+																	"type": "Field",
+																	"id": "field_6d7cf",
+																	"name": "minPermWeight",
+																	"Field": {
+																		"fieldType": {
+																			"type": "NumberType",
+																			"NumberType": {
+																				"maxFractionalDigits": 2
+																			}
+																		},
+																		"label": [
+																			{
+																				"locale": "en",
+																				"text": "Permissible weight (t) from"
+																			},
+																			{
+																				"locale": "de",
+																				"text": "Zulässiges Gesamtgewicht (t) von"
+																			}
+																		]
+																	}
+																},
+																{
+																	"type": "Field",
+																	"id": "field_1b661",
+																	"name": "maxPermWeight",
+																	"Field": {
+																		"fieldType": {
+																			"type": "NumberType",
+																			"NumberType": {
+																				"maxFractionalDigits": 2
+																			}
+																		},
+																		"label": [
+																			{
+																				"locale": "en",
+																				"text": "Permissible weight (t) until"
+																			},
+																			{
+																				"locale": "de",
+																				"text": "Zulässiges Gesamtgewicht (t) bis"
+																			}
+																		]
+																	}
+																},
+																{
+																	"type": "Computation",
+																	"id": "computation_1221c",
+																	"name": "Comp_ValueOfCriterium",
+																	"Computation": {
+																		"computedFieldId": "field_4189e",
+																		"computationAlternatives": [
+																			{
+																				"operation": "\"WKZ: \" + [WKZ -> code]",
+																				"precondition": "FieldFilled(WKZ)"
+																			},
+																			{
+																				"operation": "\"> \" + FieldValueAsString(minPower) + \" kW\"",
+																				"precondition": "FieldFilled(minPower) AND FieldNotFilled(maxPower)"
+																			},
+																			{
+																				"operation": "\"<= \" + FieldValueAsString(maxPower) + \" kW\"",
+																				"precondition": "FieldFilled(maxPower) AND FieldNotFilled(minPower)"
+																			},
+																			{
+																				"operation": "FieldValueAsString(minPower) + \" - \" + FieldValueAsString(maxPower) + \" kW\"",
+																				"precondition": "AllFieldsFilled(minPower,maxPower)"
+																			},
+																			{
+																				"operation": "\"> \" + FieldValueAsString(minReplacementValue) + \" €\"",
+																				"precondition": "FieldFilled(minReplacementValue) AND FieldNotFilled(maxReplacementValue)"
+																			},
+																			{
+																				"operation": "\"<= \" + FieldValueAsString(maxReplacementValue) + \" €\"",
+																				"precondition": "FieldFilled(maxReplacementValue) AND FieldNotFilled(minReplacementValue)"
+																			},
+																			{
+																				"operation": "FieldValueAsString(minReplacementValue) + \" - \" + FieldValueAsString(maxReplacementValue) + \" €\"",
+																				"precondition": "AllFieldsFilled(minReplacementValue,maxReplacementValue)"
+																			},
+																			{
+																				"operation": "\"> \" + FieldValueAsString(minPermWeight) + \" t\"",
+																				"precondition": "FieldFilled(minPermWeight) AND FieldNotFilled(maxPermWeight)"
+																			},
+																			{
+																				"operation": "\"<= \" + FieldValueAsString(maxPermWeight) + \" t\"",
+																				"precondition": "FieldFilled(maxPermWeight) AND FieldNotFilled(minPermWeight)"
+																			},
+																			{
+																				"operation": "FieldValueAsString(minPermWeight) + \" - \" + FieldValueAsString(maxPermWeight) + \" t\"",
+																				"precondition": "AllFieldsFilled(minPermWeight,maxPermWeight)"
+																			},
+																			{
+																				"operation": "[UsageOfVehicle -> code]",
+																				"precondition": "FieldFilled(UsageOfVehicle)"
+																			}
+																		],
+																		"errorMessage": [
+																			{
+																				"locale": "en",
+																				"text": "error text for computation of Comp_ValueOfCriterium"
+																			},
+																			{
+																				"locale": "de",
+																				"text": "error text for computation of Comp_ValueOfCriterium"
+																			}
+																		]
+																	}
+																},
+																{
+																	"type": "Rule",
+																	"id": "rule_9db7d",
+																	"name": "Val_minPowerSmallerThanmaxPower",
+																	"Rule": {
+																		"errorEntityId": "field_5bc07",
+																		"errorCode": "Error rule_9db7d",
+																		"errorCondition": "AllFieldsFilled(minPower,maxPower) AND ([minPower] >= [maxPower])",
+																		"severity": "ERROR",
+																		"errorMessage": [
+																			{
+																				"locale": "en",
+																				"text": "The minimum value needs to be lower than the maximum value!"
+																			},
+																			{
+																				"locale": "de",
+																				"text": "Der Wert für die Untergrenze muss unter dem der Obergrenze liegen!"
+																			}
+																		]
+																	}
+																},
+																{
+																	"type": "Rule",
+																	"id": "rule_57891",
+																	"name": "Val_minReplacementValueSmallerThanmaxReplacementValue",
+																	"Rule": {
+																		"errorEntityId": "field_34fb5",
+																		"errorCode": "Error rule_57891",
+																		"errorCondition": "AllFieldsFilled(minReplacementValue,maxReplacementValue) AND ([minReplacementValue] >= [maxReplacementValue])",
+																		"severity": "ERROR",
+																		"errorMessage": [
+																			{
+																				"locale": "en",
+																				"text": "The minimum value needs to be lower than the maximum value!"
+																			},
+																			{
+																				"locale": "de",
+																				"text": "Der Wert für die Untergrenze muss unter dem der Obergrenze liegen!"
+																			}
+																		]
+																	}
+																},
+																{
+																	"type": "Rule",
+																	"id": "rule_5cade",
+																	"name": "Val_minPermWeightThanmaxPermWeight",
+																	"Rule": {
+																		"errorEntityId": "field_6d7cf",
+																		"errorCode": "Error rule_5cade",
+																		"errorCondition": "AllFieldsFilled(minPermWeight,maxPermWeight) AND ([minPermWeight] >= [maxPermWeight])",
+																		"severity": "ERROR",
+																		"errorMessage": [
+																			{
+																				"locale": "en",
+																				"text": "The minimum value needs to be lower than the maximum value!"
+																			},
+																			{
+																				"locale": "de",
+																				"text": "Der Wert für die Untergrenze muss unter dem der Obergrenze liegen!"
+																			}
+																		]
+																	}
+																}
+															]
+														}
+													},
+													{
+														"type": "Group",
+														"id": "group_aaeda",
+														"name": "CoverageModule",
+														"Group": {
+															"label": [
+																{
+																	"locale": "en",
+																	"text": "Coverage Module"
+																},
+																{
+																	"locale": "de",
+																	"text": "Deckungsbaustein"
+																}
+															],
+															"repeatability": 1,
+															"elements": [
+																{
+																	"type": "Group",
+																	"id": "group_1a94e",
+																	"name": "Liability",
+																	"Group": {
+																		"label": [
+																			{
+																				"locale": "en",
+																				"text": "Liability"
+																			},
+																			{
+																				"locale": "de",
+																				"text": "Haftpflicht"
+																			}
+																		],
+																		"repeatability": 1,
+																		"elements": [
+																			{
+																				"type": "Field",
+																				"id": "field_c3bf4",
+																				"name": "LiabilityIncluded",
+																				"Field": {
+																					"fieldType": {
+																						"type": "BooleanType"
+																					},
+																					"label": [
+																						{
+																							"locale": "en",
+																							"text": "Liability"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Haftpflicht"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Field",
+																				"id": "field_794fd",
+																				"name": "Limit",
+																				"Field": {
+																					"fieldType": {
+																						"type": "NumberType",
+																						"NumberType": {
+																							"trait": "amount"
+																						}
+																					},
+																					"label": [
+																						{
+																							"locale": "en",
+																							"text": "Limit"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Deckungssumme"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Field",
+																				"id": "field_3a34c",
+																				"name": "Sublimit",
+																				"Field": {
+																					"fieldType": {
+																						"type": "NumberType",
+																						"NumberType": {
+																							"trait": "amount"
+																						}
+																					},
+																					"label": [
+																						{
+																							"locale": "en",
+																							"text": "Sublimit per injured person"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Deckungssumme je geschädigte Person"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Field",
+																				"id": "field_ab242",
+																				"name": "Deductible",
+																				"Field": {
+																					"fieldType": {
+																						"type": "NumberType",
+																						"NumberType": {
+																							"trait": "amount"
+																						}
+																					},
+																					"label": [
+																						{
+																							"locale": "en",
+																							"text": "Deductible"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Selbstbehalt"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Rule",
+																				"id": "rule_1f2cc",
+																				"name": "Val_LimitRequired",
+																				"Rule": {
+																					"errorEntityId": "field_794fd",
+																					"errorCode": "Error rule_1f2cc",
+																					"errorCondition": "[LiabilityIncluded] == True AND FieldNotFilled(Limit)",
+																					"severity": "ERROR",
+																					"errorMessage": [
+																						{
+																							"locale": "en",
+																							"text": "This field is required!"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Dies ist ein Pflichtfeld!"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Rule",
+																				"id": "rule_cbc45",
+																				"name": "Val_PremiumTypeRequired",
+																				"Rule": {
+																					"errorEntityId": "include_a041a_field_c1cfb",
+																					"errorCode": "Error rule_cbc45",
+																					"errorCondition": "[LiabilityIncluded] == True AND FieldNotFilled(Premium/PremiumType)",
+																					"severity": "ERROR",
+																					"errorMessage": [
+																						{
+																							"locale": "en",
+																							"text": "This field is required!"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Dies ist ein Pflichtfeld!"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Group",
+																				"id": "include_a041a",
+																				"name": "Premium",
+																				"Group": {
+																					"repeatability": 1,
+																					"modelAlias": "Premium"
+																				}
+																			}
+																		]
+																	}
+																},
+																{
+																	"type": "Group",
+																	"id": "group_82e37",
+																	"name": "ComprehensiveAccident",
+																	"Group": {
+																		"label": [
+																			{
+																				"locale": "en",
+																				"text": "Comprehensive Accidental Damage"
+																			},
+																			{
+																				"locale": "de",
+																				"text": "Vollkasko"
+																			}
+																		],
+																		"repeatability": 1,
+																		"elements": [
+																			{
+																				"type": "Field",
+																				"id": "field_afc31",
+																				"name": "ComprehensiveAccidentIncluded",
+																				"Field": {
+																					"fieldType": {
+																						"type": "BooleanType"
+																					},
+																					"label": [
+																						{
+																							"locale": "en",
+																							"text": "Comprehensive Accidental Damage"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Vollkasko"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Field",
+																				"id": "field_f7cf8",
+																				"name": "ComprehensiveAccidentDeductible",
+																				"Field": {
+																					"fieldType": {
+																						"type": "NumberType",
+																						"NumberType": {
+																							"trait": "amount"
+																						}
+																					},
+																					"label": [
+																						{
+																							"locale": "en",
+																							"text": "Comprehensive Accident Deductible"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Selbstbehalt Vollkasko"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Field",
+																				"id": "field_0fabe",
+																				"name": "PartialAccidentDeductible",
+																				"Field": {
+																					"fieldType": {
+																						"type": "NumberType",
+																						"NumberType": {
+																							"trait": "amount"
+																						}
+																					},
+																					"label": [
+																						{
+																							"locale": "en",
+																							"text": "Partial Accident Deductible"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Selbstbehalt Teilkasko"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Rule",
+																				"id": "rule_4fa4a",
+																				"name": "Val_ComprehensiveAccidentDeductibleRequired",
+																				"Rule": {
+																					"errorEntityId": "field_f7cf8",
+																					"errorCode": "Error rule_4fa4a",
+																					"errorCondition": "[ComprehensiveAccidentIncluded] == True AND FieldNotFilled(ComprehensiveAccidentDeductible)",
+																					"severity": "ERROR",
+																					"errorMessage": [
+																						{
+																							"locale": "en",
+																							"text": "This field is required!"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Dies ist ein Pflichtfeld!"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Rule",
+																				"id": "rule_03caa",
+																				"name": "Val_PartialAccidentDeductibleRequired",
+																				"Rule": {
+																					"errorEntityId": "field_0fabe",
+																					"errorCode": "Error rule_03caa",
+																					"errorCondition": "[ComprehensiveAccidentIncluded] == True AND FieldNotFilled(PartialAccidentDeductible)",
+																					"severity": "ERROR",
+																					"errorMessage": [
+																						{
+																							"locale": "en",
+																							"text": "This field is required!"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Dies ist ein Pflichtfeld!"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Rule",
+																				"id": "rule_82ee6",
+																				"name": "Val_PremiumTypeRequired",
+																				"Rule": {
+																					"errorEntityId": "include_8b989_field_c1cfb",
+																					"errorCode": "Error rule_82ee6",
+																					"errorCondition": "[ComprehensiveAccidentIncluded] == True AND FieldNotFilled(Premium/PremiumType)",
+																					"severity": "ERROR",
+																					"errorMessage": [
+																						{
+																							"locale": "en",
+																							"text": "This field is required!"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Dies ist ein Pflichtfeld!"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Group",
+																				"id": "include_8b989",
+																				"name": "Premium",
+																				"Group": {
+																					"repeatability": 1,
+																					"modelAlias": "Premium"
+																				}
+																			}
+																		]
+																	}
+																},
+																{
+																	"type": "Group",
+																	"id": "group_f9eca",
+																	"name": "PartialAccident",
+																	"Group": {
+																		"label": [
+																			{
+																				"locale": "en",
+																				"text": "Partial Accidental Damage"
+																			},
+																			{
+																				"locale": "de",
+																				"text": "Teilkasko"
+																			}
+																		],
+																		"repeatability": 1,
+																		"elements": [
+																			{
+																				"type": "Field",
+																				"id": "field_29b55",
+																				"name": "PartialAccidentIncluded",
+																				"Field": {
+																					"fieldType": {
+																						"type": "BooleanType"
+																					},
+																					"label": [
+																						{
+																							"locale": "en",
+																							"text": "Partial Accidental Damage"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Teilkasko"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Field",
+																				"id": "field_3e735",
+																				"name": "Deductible",
+																				"Field": {
+																					"fieldType": {
+																						"type": "NumberType",
+																						"NumberType": {
+																							"trait": "amount"
+																						}
+																					},
+																					"label": [
+																						{
+																							"locale": "en",
+																							"text": "Deductible"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Selbstbehalt"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Rule",
+																				"id": "rule_c6f1c",
+																				"name": "Val_DeductibleRequired",
+																				"Rule": {
+																					"errorEntityId": "field_3e735",
+																					"errorCode": "Error rule_c6f1c",
+																					"errorCondition": "[PartialAccidentIncluded] == True AND FieldNotFilled(Deductible)",
+																					"severity": "ERROR",
+																					"errorMessage": [
+																						{
+																							"locale": "en",
+																							"text": "This field is required!"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Dies ist ein Pflichtfeld!"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Rule",
+																				"id": "rule_b4a14",
+																				"name": "Val_PremiumTypeRequired",
+																				"Rule": {
+																					"errorEntityId": "include_78d69_field_c1cfb",
+																					"errorCode": "Error rule_b4a14",
+																					"errorCondition": "[PartialAccidentIncluded] == True AND FieldNotFilled(Premium/PremiumType)",
+																					"severity": "ERROR",
+																					"errorMessage": [
+																						{
+																							"locale": "en",
+																							"text": "This field is required!"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Dies ist ein Pflichtfeld!"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Group",
+																				"id": "include_78d69",
+																				"name": "Premium",
+																				"Group": {
+																					"repeatability": 1,
+																					"modelAlias": "Premium"
+																				}
+																			}
+																		]
+																	}
+																},
+																{
+																	"type": "Group",
+																	"id": "group_56985",
+																	"name": "Gap",
+																	"Group": {
+																		"label": [
+																			{
+																				"locale": "en",
+																				"text": "GAP"
+																			},
+																			{
+																				"locale": "de",
+																				"text": "GAP"
+																			}
+																		],
+																		"repeatability": 1,
+																		"elements": [
+																			{
+																				"type": "Field",
+																				"id": "field_f376a",
+																				"name": "GapIncluded",
+																				"Field": {
+																					"fieldType": {
+																						"type": "BooleanType"
+																					},
+																					"label": [
+																						{
+																							"locale": "en",
+																							"text": "GAP"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "GAP"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Rule",
+																				"id": "rule_a72d2",
+																				"name": "Val_PremiumTypeRequired",
+																				"Rule": {
+																					"errorEntityId": "include_153be_field_c1cfb",
+																					"errorCode": "Error rule_a72d2",
+																					"errorCondition": "[GapIncluded] == True AND FieldNotFilled(Premium/PremiumType)",
+																					"severity": "ERROR",
+																					"errorMessage": [
+																						{
+																							"locale": "en",
+																							"text": "This field is required!"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Dies ist ein Pflichtfeld!"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Group",
+																				"id": "include_153be",
+																				"name": "Premium",
+																				"Group": {
+																					"repeatability": 1,
+																					"modelAlias": "Premium"
+																				}
+																			}
+																		]
+																	}
+																},
+																{
+																	"type": "Group",
+																	"id": "group_21ba1",
+																	"name": "VehicleProtectionCertificate",
+																	"Group": {
+																		"label": [
+																			{
+																				"locale": "en",
+																				"text": "Vehicle Protection Certificate"
+																			},
+																			{
+																				"locale": "de",
+																				"text": "Schutzbrief"
+																			}
+																		],
+																		"repeatability": 1,
+																		"elements": [
+																			{
+																				"type": "Field",
+																				"id": "field_b9c74",
+																				"name": "VehicleProtectionCertificateIncluded",
+																				"Field": {
+																					"fieldType": {
+																						"type": "BooleanType"
+																					},
+																					"label": [
+																						{
+																							"locale": "en",
+																							"text": "Vehicle Protection Certificate"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Schutzbrief"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Rule",
+																				"id": "rule_ba353",
+																				"name": "Val_PremiumTypeRequired",
+																				"Rule": {
+																					"errorEntityId": "include_63b09_field_c1cfb",
+																					"errorCode": "Error rule_ba353",
+																					"errorCondition": "[VehicleProtectionCertificateIncluded] == True AND FieldNotFilled(Premium/PremiumType)",
+																					"severity": "ERROR",
+																					"errorMessage": [
+																						{
+																							"locale": "en",
+																							"text": "This field is required!"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Dies ist ein Pflichtfeld!"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Group",
+																				"id": "include_63b09",
+																				"name": "Premium",
+																				"Group": {
+																					"repeatability": 1,
+																					"modelAlias": "Premium"
+																				}
+																			}
+																		]
+																	}
+																},
+																{
+																	"type": "Group",
+																	"id": "group_d48a5",
+																	"name": "BodilyInjury",
+																	"Group": {
+																		"label": [
+																			{
+																				"locale": "en",
+																				"text": "Bodily Injury"
+																			},
+																			{
+																				"locale": "de",
+																				"text": "Insassenunfall"
+																			}
+																		],
+																		"repeatability": 1,
+																		"elements": [
+																			{
+																				"type": "Field",
+																				"id": "field_1cdab",
+																				"name": "BodilyInjuryIncluded",
+																				"Field": {
+																					"fieldType": {
+																						"type": "BooleanType"
+																					},
+																					"label": [
+																						{
+																							"locale": "en",
+																							"text": "Bodily Injury"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Insassenunfall"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Field",
+																				"id": "field_a53ce",
+																				"name": "LimitTypes",
+																				"Field": {
+																					"fieldType": {
+																						"type": "EnumerationType",
+																						"EnumerationType": {
+																							"values": [
+																								{
+																									"value": "flat",
+																									"label": [
+																										{
+																											"locale": "en",
+																											"text": "Flat limits"
+																										},
+																										{
+																											"locale": "de",
+																											"text": "Pauschalsystem"
+																										}
+																									]
+																								},
+																								{
+																									"value": "per seat",
+																									"label": [
+																										{
+																											"locale": "en",
+																											"text": "Limits per seat"
+																										},
+																										{
+																											"locale": "de",
+																											"text": "Platzsystem"
+																										}
+																									]
+																								}
+																							]
+																						}
+																					},
+																					"label": [
+																						{
+																							"locale": "en",
+																							"text": "Types of Limits"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Art der Deckungssummen"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Field",
+																				"id": "field_dcfa1",
+																				"name": "LimitDailyAllowance",
+																				"Field": {
+																					"fieldType": {
+																						"type": "NumberType",
+																						"NumberType": {
+																							"trait": "amount"
+																						}
+																					},
+																					"label": [
+																						{
+																							"locale": "en",
+																							"text": "Daily Allowance"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Tagegeld"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Field",
+																				"id": "field_f8fe9",
+																				"name": "LimitHospitalAllowance",
+																				"Field": {
+																					"fieldType": {
+																						"type": "NumberType",
+																						"NumberType": {
+																							"trait": "amount"
+																						}
+																					},
+																					"label": [
+																						{
+																							"locale": "en",
+																							"text": "Hospital Daily Allowance"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Krankenhaustagegeld"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Field",
+																				"id": "field_b4f08",
+																				"name": "LimitDisability",
+																				"Field": {
+																					"fieldType": {
+																						"type": "NumberType",
+																						"NumberType": {
+																							"trait": "amount"
+																						}
+																					},
+																					"label": [
+																						{
+																							"locale": "en",
+																							"text": "Disability"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Invalidität"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Field",
+																				"id": "field_7abf2",
+																				"name": "LimitDeath",
+																				"Field": {
+																					"fieldType": {
+																						"type": "NumberType",
+																						"NumberType": {
+																							"trait": "amount"
+																						}
+																					},
+																					"label": [
+																						{
+																							"locale": "en",
+																							"text": "Death"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Todesfall"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Rule",
+																				"id": "rule_1ddc9",
+																				"name": "Val_PremiumTypeRequired",
+																				"Rule": {
+																					"errorEntityId": "include_6b805_field_c1cfb",
+																					"errorCode": "Error rule_1ddc9",
+																					"errorCondition": "[BodilyInjuryIncluded] == True AND FieldNotFilled(Premium/PremiumType)",
+																					"severity": "ERROR",
+																					"errorMessage": [
+																						{
+																							"locale": "en",
+																							"text": "This field is required!"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Dies ist ein Pflichtfeld!"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Rule",
+																				"id": "rule_1bb4e",
+																				"name": "Val_LimitTypesRequired",
+																				"Rule": {
+																					"errorEntityId": "field_a53ce",
+																					"errorCode": "Error rule_1bb4e",
+																					"errorCondition": "[BodilyInjuryIncluded] == True AND FieldNotFilled(LimitTypes)",
+																					"severity": "ERROR",
+																					"errorMessage": [
+																						{
+																							"locale": "en",
+																							"text": "This field is required!"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Dies ist ein Pflichtfeld!"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Rule",
+																				"id": "rule_f9728",
+																				"name": "Val_AtLeastOneLimitRequired",
+																				"Rule": {
+																					"errorEntityId": "field_dcfa1",
+																					"errorCode": "Error rule_f9728",
+																					"errorCondition": "[BodilyInjuryIncluded] == True AND NoFieldFilled(LimitDailyAllowance,LimitHospitalAllowance,LimitDisability,LimitDeath)",
+																					"severity": "ERROR",
+																					"errorMessage": [
+																						{
+																							"locale": "en",
+																							"text": "At least one limit needs to be specified!"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Es muss mindestens eine Deckungssumme angegeben werden!"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Group",
+																				"id": "include_6b805",
+																				"name": "Premium",
+																				"Group": {
+																					"repeatability": 1,
+																					"modelAlias": "Premium"
+																				}
+																			}
+																		]
+																	}
+																},
+																{
+																	"type": "Group",
+																	"id": "group_eee9d",
+																	"name": "BrakeBreakageOperationalDamage",
+																	"Group": {
+																		"label": [
+																			{
+																				"locale": "en",
+																				"text": "Brake, breakage and operational damage"
+																			},
+																			{
+																				"locale": "de",
+																				"text": "Brems-, Bruch- und Betriebsschäden"
+																			}
+																		],
+																		"repeatability": 1,
+																		"elements": [
+																			{
+																				"type": "Field",
+																				"id": "field_d3a67",
+																				"name": "BrakeBreakageOperationalDamageIncluded",
+																				"Field": {
+																					"fieldType": {
+																						"type": "BooleanType"
+																					},
+																					"label": [
+																						{
+																							"locale": "en",
+																							"text": "Brake, breakage and operational damage"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Brems-, Bruch- und Betriebsschäden"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Field",
+																				"id": "field_0f1f8",
+																				"name": "Limit",
+																				"Field": {
+																					"fieldType": {
+																						"type": "NumberType",
+																						"NumberType": {
+																							"trait": "amount"
+																						}
+																					},
+																					"label": [
+																						{
+																							"locale": "en",
+																							"text": "Limit"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Deckungssumme"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Field",
+																				"id": "field_d1529",
+																				"name": "Deductible",
+																				"Field": {
+																					"fieldType": {
+																						"type": "NumberType",
+																						"NumberType": {
+																							"trait": "amount"
+																						}
+																					},
+																					"label": [
+																						{
+																							"locale": "en",
+																							"text": "Deductible"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Selbstbehalt"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Rule",
+																				"id": "rule_26073",
+																				"name": "Val_PremiumTypeRequired",
+																				"Rule": {
+																					"errorEntityId": "include_339fb_field_c1cfb",
+																					"errorCode": "Error rule_26073",
+																					"errorCondition": "[BrakeBreakageOperationalDamageIncluded] == True AND FieldNotFilled(Premium/PremiumType)",
+																					"severity": "ERROR",
+																					"errorMessage": [
+																						{
+																							"locale": "en",
+																							"text": "This field is required!"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Dies ist ein Pflichtfeld!"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Rule",
+																				"id": "rule_c6a02",
+																				"name": "Val_LimitRequired",
+																				"Rule": {
+																					"errorEntityId": "field_0f1f8",
+																					"errorCode": "Error rule_c6a02",
+																					"errorCondition": "[BrakeBreakageOperationalDamageIncluded] == True AND FieldNotFilled(Limit)",
+																					"severity": "ERROR",
+																					"errorMessage": [
+																						{
+																							"locale": "en",
+																							"text": "This field is required!"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Dies ist ein Pflichtfeld!"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Group",
+																				"id": "include_339fb",
+																				"name": "Premium",
+																				"Group": {
+																					"repeatability": 1,
+																					"modelAlias": "Premium"
+																				}
+																			}
+																		]
+																	}
+																},
+																{
+																	"type": "Group",
+																	"id": "group_00129",
+																	"name": "DriverProtection",
+																	"Group": {
+																		"label": [
+																			{
+																				"locale": "en",
+																				"text": "Driver Protection"
+																			},
+																			{
+																				"locale": "de",
+																				"text": "Fahrerschutz"
+																			}
+																		],
+																		"repeatability": 1,
+																		"elements": [
+																			{
+																				"type": "Field",
+																				"id": "field_52943",
+																				"name": "DriverProtectionIncluded",
+																				"Field": {
+																					"fieldType": {
+																						"type": "BooleanType"
+																					},
+																					"label": [
+																						{
+																							"locale": "en",
+																							"text": "Driver Protection"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Fahrerschutz"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Rule",
+																				"id": "rule_fb2c5",
+																				"name": "Val_PremiumTypeRequired",
+																				"Rule": {
+																					"errorEntityId": "include_0abf6_field_c1cfb",
+																					"errorCode": "Error rule_fb2c5",
+																					"errorCondition": "[DriverProtectionIncluded] == True AND FieldNotFilled(Premium/PremiumType)",
+																					"severity": "ERROR",
+																					"errorMessage": [
+																						{
+																							"locale": "en",
+																							"text": "This field is required!"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Dies ist ein Pflichtfeld!"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Group",
+																				"id": "include_0abf6",
+																				"name": "Premium",
+																				"Group": {
+																					"repeatability": 1,
+																					"modelAlias": "Premium"
+																				}
+																			}
+																		]
+																	}
+																},
+																{
+																	"type": "Group",
+																	"id": "group_04ee7",
+																	"name": "LegalProtectionFleetManagers",
+																	"Group": {
+																		"label": [
+																			{
+																				"locale": "en",
+																				"text": "Legal protection for fleet managers"
+																			},
+																			{
+																				"locale": "de",
+																				"text": "Fuhrparkleiterrechtsschutz"
+																			}
+																		],
+																		"repeatability": 1,
+																		"elements": [
+																			{
+																				"type": "Field",
+																				"id": "field_4b6f4",
+																				"name": "LegalProtectionFleetManagersIncluded",
+																				"Field": {
+																					"fieldType": {
+																						"type": "BooleanType"
+																					},
+																					"label": [
+																						{
+																							"locale": "en",
+																							"text": "Legal protection for fleet managers"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Fuhrparkleiterrechtsschutz"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Field",
+																				"id": "field_283db",
+																				"name": "Limit",
+																				"Field": {
+																					"fieldType": {
+																						"type": "NumberType",
+																						"NumberType": {
+																							"trait": "amount"
+																						}
+																					},
+																					"label": [
+																						{
+																							"locale": "en",
+																							"text": "Limit"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Deckungssumme"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Field",
+																				"id": "field_d99da",
+																				"name": "Deductible",
+																				"Field": {
+																					"fieldType": {
+																						"type": "NumberType",
+																						"NumberType": {
+																							"trait": "amount"
+																						}
+																					},
+																					"label": [
+																						{
+																							"locale": "en",
+																							"text": "Deductible"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Selbstbehalt"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Rule",
+																				"id": "rule_d5140",
+																				"name": "Val_PremiumTypeRequired",
+																				"Rule": {
+																					"errorEntityId": "include_887ab_field_c1cfb",
+																					"errorCode": "Error rule_d5140",
+																					"errorCondition": "[LegalProtectionFleetManagersIncluded] == True AND FieldNotFilled(Premium/PremiumType)",
+																					"severity": "ERROR",
+																					"errorMessage": [
+																						{
+																							"locale": "en",
+																							"text": "This field is required!"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Dies ist ein Pflichtfeld!"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Rule",
+																				"id": "rule_8505a",
+																				"name": "Val_LimitRequired",
+																				"Rule": {
+																					"errorEntityId": "field_283db",
+																					"errorCode": "Error rule_8505a",
+																					"errorCondition": "[LegalProtectionFleetManagersIncluded] == True AND FieldNotFilled(Limit)",
+																					"severity": "ERROR",
+																					"errorMessage": [
+																						{
+																							"locale": "en",
+																							"text": "This field is required!"
+																						},
+																						{
+																							"locale": "de",
+																							"text": "Dies ist ein Pflichtfeld!"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"type": "Group",
+																				"id": "include_887ab",
+																				"name": "Premium",
+																				"Group": {
+																					"repeatability": 1,
+																					"modelAlias": "Premium"
+																				}
+																			}
+																		]
+																	}
+																}
+															]
+														}
+													}
+												]
+											}
+										},
+										{
+											"type": "Group",
+											"id": "group_e5c3d",
+											"name": "CategoryPremium",
+											"Group": {
+												"repeatability": 1,
+												"elements": [
+													{
+														"type": "Field",
+														"id": "field_41e39",
+														"name": "AmountOfVehicles",
+														"Field": {
+															"fieldType": {
+																"type": "NumberType"
+															}
+														}
+													},
+													{
+														"type": "Field",
+														"id": "field_cbc34",
+														"name": "CategoryPremium",
+														"Field": {
+															"fieldType": {
+																"type": "NumberType",
+																"NumberType": {
+																	"minFractionalDigits": 2,
+																	"maxFractionalDigits": 2,
+																	"trait": "amount"
+																}
+															}
+														}
+													}
+												]
+											}
+										}
+									]
+								}
+							}
+						]
+					}
+				}
+			]
+		}
+	}
+}

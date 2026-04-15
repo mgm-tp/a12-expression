@@ -1,0 +1,72 @@
+{
+	"name": "@com.mgmtp.a12.expression/expression-core",
+	"version": "2.0.6",
+	"description": "Expression core",
+	"author": "mgm technology partners",
+	"license": "(EUPL-1.2 OR LicenseRef-commercial)",
+	"main": "lib/index.js",
+	"types": "lib/index.d.ts",
+	"type": "module",
+	"files": [
+		"dist",
+		"patches",
+		"lib",
+		"src",
+		"cyclonedx.json",
+		"!*.tsbuildinfo",
+		"LICENSE",
+		"NOTICE",
+		"THIRD_PARTY_NOTICES",
+		"licenses"
+	],
+	"scripts": {
+		"clean": "rimraf -g .antlr/** lib/** target/** dist/** src/**/generated/**",
+		"compile": "pnpm --sequential \"/compile:/\"",
+		"compile:patch-antlr": "node scripts/patch-antlr-types.js node_modules",
+		"compile:expression": "node scripts/compile-expression.js",
+		"compile:typescript": "tsc -b",
+		"compile:webpack": "webpack",
+		"start": "tsc -b --watch",
+		"test": "vitest run"
+	},
+	"dependencies": {
+		"antlr4": "4.13.2",
+		"dompurify": "^3.2.6",
+		"marked": "^4.3.0"
+	},
+	"devDependencies": {
+		"@babel/core": "^7.24.5",
+		"@babel/preset-env": "^7.24.5",
+		"@com.mgmtp.a12.base/base-model-api": "catalog:a12Libs",
+		"@com.mgmtp.a12.kernel/kernel-md-facade": "catalog:a12Libs",
+		"@com.mgmtp.a12.utils/utils-collections": "catalog:a12Libs",
+		"@com.mgmtp.a12.utils/utils-localization": "catalog:a12Libs",
+		"@com.mgmtp.a12.utils/utils-logging": "catalog:a12Libs",
+		"@types/marked": "^4.3.1",
+		"@types/node": "^22.18.0",
+		"@types/react": "^19.2.6",
+		"@types/react-dom": "^19.2.3",
+		"@types/sinon": "^17.0.3",
+		"@vitest/coverage-v8": "^4.0.0",
+		"@vitest/ui": "^4.0.0",
+		"babel-loader": "^9.1.3",
+		"react": "^19.2.0",
+		"react-dom": "^19.2.0",
+		"rimraf": "^5.0.5",
+		"sinon": "^17.0.1",
+		"ts-morph": "^19.0.0",
+		"typedoc": "^0.28.2",
+		"typemoq": "^2.1.0",
+		"typescript": "5.8.2",
+		"vitest": "^4.0.0",
+		"webpack": "^5.91.0",
+		"webpack-cli": "^5.1.4"
+	},
+	"peerDependencies": {
+		"@com.mgmtp.a12.base/base-model-api": "^29.2.0",
+		"@com.mgmtp.a12.kernel/kernel-md-facade": "^30.7.0",
+		"@com.mgmtp.a12.utils/utils-localization": "^7.1.0",
+		"react": "^19.0.0",
+		"react-dom": "^19.2.0"
+	}
+}

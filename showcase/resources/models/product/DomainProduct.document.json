@@ -1,0 +1,67 @@
+{
+	"product": {
+		"number": 139,
+		"name": "Snowboardschuh F200",
+		"dateTimeField": "2018-03-17T20:20:00",
+		"dateField": "2018-03-07",
+		"timeField": "06:20:00",
+		"description": "The Nagasaki Lander is the trademarked name of several series of Nagasaki sport bikes, that started with the 1984 ABC800J",
+		"meta": [
+			{
+				"value": "1"
+			},
+			{
+				"value": "2"
+			},
+			{
+				"value": "3"
+			}
+		],
+		"brandRef": {
+			"_ref": ""
+		},
+		"searchKeywords": {
+			"searchKeyword": ""
+		},
+		"mediaFiles": [
+			{
+				"mediaFile": {
+					"type": "image",
+					"mimeType": "image/jpg",
+					"url": "C:\\MOSData\\shoppictures\\1\\15017.jpg"
+				}
+			},
+			{
+				"mediaFile": {
+					"type": "image2",
+					"mimeType": "image2/jpg",
+					"url": "C:\\MOSData\\shoppictures\\1\\15018.jpg"
+				}
+			}
+		],
+		"logistics": {
+			"weight": {
+				"weightValue": 1.5,
+				"weightUnit": "kg"
+			}
+		},
+		"packaging": {
+			"packagingMultiplicator": 1,
+			"packagingAmount": 1,
+			"packagingUnit": "Stück"
+		},
+		"targetGroup": "men",
+		"inStock": false,
+		"limitedOffer": true,
+		"image": {
+			"internal_filename": null,
+			"original_filename": null,
+			"mime_type": null,
+			"category": null,
+			"description": null,
+			"attachment_id": null,
+			"content": null,
+			"size": null
+		}
+	}
+}

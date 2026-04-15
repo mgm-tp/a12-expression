@@ -1,0 +1,7 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Start All" type="CompoundRunConfigurationType">
+    <toRun name="Core - Start" type="js.build_tools.npm" />
+    <toRun name="Showcase - Start" type="js.build_tools.npm" />
+    <method v="2" />
+  </configuration>
+</component>

@@ -1,0 +1,253 @@
+//// 
+SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+Copyright (c) 2012-2026 mgm technology partners GmbH
+Dual License
+This source file is part of the mgm A12 Platform and available under a choice of two different licenses:
+1. Open-Source License – EUPL v1.2
+You may redistribute and/or modify this file under the terms of the European Union Public License, version 1.2 - see https://eupl.eu/.
+2. Commercial License
+Alternatively, you may obtain a commercial license from mgm technology partners GmbH, that permits use of this software under different terms (including support and maintenance services).
+
+Please contact a12-license@mgm-tp.com for more information.
+    
+You must select and comply with exactly one of the above license options.
+
+Warranty Disclaimer (applies to either option)
+THIS SOFTWARE IS PROVIDED “AS IS” AND WITHOUT WARRANTY OF ANY KIND, WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS. 
+////
+[#language]
+== Language
+
+An expression can be considered as a list of `elements`, each of them can be a `Token`, `Value` or `Operation` element.
+
+=== Token
+
+A `Token` can be:
+
+- `NewLine`: represent by two newline characters (`\n\n`), uses to break the current text flow.
+- `NewParagraph`: represent by three newline characters `(\n\n\n`), similar to the `NewLine` token but gives more spaces.
+
+=== Value
+
+The `Value` element can be belong to one of the following types:
+
+[%header,cols="3,4,5"]
+|===
+|Value type
+|Syntax
+|Description
+
+|`StringValue`
+a|`"<string_value>"`
+
+[.underline]#E.g.# `"Fullname:"`
+|The string value is surrounded by the *double quotes*
+
+|`FieldValue`
+a|`[<FieldName>]`
+
+[.underline]#E.g.# `[FirstName]`
+|The field name is surrounded by *square brackets* and no quotes.
+
+`FieldValue` is only available inside the `GroupOperation` context,
+and the referencing FieldName should be the name of a directed field inside the corresponding Document Model Group.
+This syntax will be resolved by the actual field value by *ExpressionInterpreter's fieldFormatter* parameter.
+
+
+|`MultilingualTextValue`
+a|`(<locale_1>:"<text_1>",<locale_2>:"<text_2>",...)`
+
+[.underline]#E.g.# `(en: "women", de: "frauen", fr: "femmes")`
+
+|A *comma*-separated list of the localized pairs separated by *colons* is surrounded by *parentheses*.
+Each pair contains a locale identifier and its corresponding localized text.
+
+The final value is resolved by converting the list into Localizables and then passing it to *ExpressionInterpreter's localizer* parameter.
+
+
+|===
+
+=== Operation
+
+==== GroupOperation
+
+`GroupOperation` is the way to access nested Document Model Element in Expression language.
+
+*Syntax:*
+[source,bash,options="nowrap"]
+--
+kontext ( <group_name> [, delimiter = <delimiter_string>] ) { <list_of_elements> }
+--
+
+Any kind of `element` can be put inside the curly brackets even other GroupOperations as long as they are followed by the document model structure.
+
+*Example:*
+
+Given the below simplified document model structure:
+
+[source,bash,options="nowrap"]
+--
+├ RootGroup
+└─┬ PersonalInfo
+  ├── FirstName  ("John")
+  ├── LastName   ("Doe")
+  ├── IsMale     (true)
+  ├── BirthYear  (1950)
+  └─┬ Address
+    └─┬ Country  ("USA")
+      └ City     ("New York")
+--
+
+Then a small personal description `John Doe from New York, USA` can be shown with:
+
+[source]
+--
+kontext (PersonalInfo) {
+  [FirstName] " " [LastName]
+  " from "
+  kontext (Address) {
+   [City] ", "[Country]
+  }
+}
+--
+
+*Group delimiter*
+
+By default, the result of a group operation for repeatable groups will be concatenated together without any delimiter.
+However, an customized delimiter can be useful in some cases, e.g, extend the above example so a person can have multiple addresses:
+
+[source,bash,options="nowrap"]
+--
+├ RootGroup
+└─┬ PersonalInfo
+  ...
+  └─┬ Address[5]
+    └─┬ (Country, City)  ("USA", "New York")
+      └ (Country, City)  ("Germany", "Berlin")
+--
+
+So to represent multiple addresses, instead of the default behavior `New York (USA)Berlin (Germany)`, the users can use delimiter option
+to create a better result `New York (USA), Berlin (Germany)` with this expression:
+
+[source]
+--
+kontext (PersonalInfo) {
+  kontext (Address, delimiter = ", ") {
+   [City] " (" [Country] ")"
+  }
+}
+--
+
+==== CaseOperation
+
+`CaseOperation` basically is branching statements in Expression language.
+
+*Syntax:*
+[source,bash,options="nowrap"]
+--
+case [<field_name>] <operator> <string_value> { <list_of_elements> }
+--
+
+- `<field_name>` is the name of a valid field in the current scope, wrapped in square brackets.
+- `<operator>` currently only supports equality operator `"="` or `"!="`.
+- `<string_value>` is the string representation of comparing value. The actual value is parsed based on the corresponding type of
+`<field_name>` field via <<_expressionbuilder,`ExpressionBuilder.Context.valueParser`>> before the comparison.
+By default, if not provided `*valueParser*`, only raw string value will be used to compare so it may not work properly
+with some kinds of DocumentModel's FieldType, e.g. `*DateType*`, `*DateTimeType*`, `*DateRangeType*`, etc.
+- `<list_of_elements>`, like `GroupOperation` can be any kind of Expression `Element`.
+
+The below table shows the default format of some FieldTypes used by Overview and Form Engine concerning English- and German-based locale:
+
+[%header,cols="3,4,5"]
+|===
+|FieldType
+|English-based locale
+|German-based locale
+
+|`*NumberType*`
+a|`"3,141.59"`
+a|`"3.141,59"`
+
+|`*TimeType*`
+a|`"09:15 PM"`
+a|`"21:15"`
+
+|`*DateType*`
+a|`"05/20/2020"`
+a|`"20.05.2020"`
+
+|`*DateTimeType*`
+a|`"05/20/2020 09:15 PM"`
+a|`"20.05.2020 21:15"`
+
+|`*BooleanType*`
+2+|`"true"` or `"false"`
+
+|`*ConfirmType*`
+2+|`"true"` or `""`
+
+|`*EnumerationType*`
+2+|The string value from `*fieldType*` field of corresponding Document Model
+
+|===
+
+WARNING: `*DateRangeType*` field comparisons are not supported yet.
+
+*Example:*
+
+Re-using the document model in `GroupOperation` section, the below expression shows how to add a title before the
+last name:
+
+[source]
+--
+kontext (PersonalInfo) {
+  case [IsMale] = "true"  { "Mr." }
+  case [IsMale] != "true" { "Mrs." }
+  [LastName]
+}
+--
+
+=== Markdown support
+
+Internally, the link:https://www.npmjs.com/package/marked[marked] library is used to parse the Markdown string into
+raw HTML string (before sanitizing) so an expression can be markdown-compatible by wrapping Markdown-specific characters
+under double quotes as <<Value,StringValue>>.
+
+*Example:*
+
+[source]
+--
+"**Bold Text**"
+"*Italic Text*"
+"~~StrikeThrough~~"
+"My name is: **" [FirstName] "**" " " "*" [LastName] "*"
+--
+
+will be rendered:
+
+****
+*Bold Text*
+
+_Italic Text_
+
+[.line-through]#StrikeThrough#
+
+My name is: *John* _Doe_
+****
+
+[NOTE]
+
+For a complete overview of Markdown’s syntax, see link:https://daringfireball.net/projects/markdown/syntax[here].
+
+
+WARNING: Only Markdown is interpreted inside of Expressions. HTML is and was never supported.
+
+=== Grammar
+
+To sum up, the whole grammar of Expression language is written in link:https://www.antlr.org/[ANTLR] format as below
+(actually the Expression lexer and parser are created by the ANTLR library based on this declaration):
+
+[source,g4,title="Grammar.g4"]
+--
+include::assets/generated/Expression.g4[]
+--

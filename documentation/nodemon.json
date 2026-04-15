@@ -1,0 +1,5 @@
+{
+	"ext": "ts adoc",
+	"watch": ["src"],
+	"ignore": ["src/assets/generated/**"]
+}

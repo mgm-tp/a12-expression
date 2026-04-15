@@ -1,0 +1,113 @@
+//// 
+SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+Copyright (c) 2012-2026 mgm technology partners GmbH
+Dual License
+This source file is part of the mgm A12 Platform and available under a choice of two different licenses:
+1. Open-Source License – EUPL v1.2
+You may redistribute and/or modify this file under the terms of the European Union Public License, version 1.2 - see https://eupl.eu/.
+2. Commercial License
+Alternatively, you may obtain a commercial license from mgm technology partners GmbH, that permits use of this software under different terms (including support and maintenance services).
+
+Please contact a12-license@mgm-tp.com for more information.
+    
+You must select and comply with exactly one of the above license options.
+
+Warranty Disclaimer (applies to either option)
+THIS SOFTWARE IS PROVIDED “AS IS” AND WITHOUT WARRANTY OF ANY KIND, WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS. 
+////
+== Modules
+
+There are three main public modules: `*ExpressionBuilder*`, `*ExpressionInterpreter*`, and `*ExpressionOutput*`.
+
+WARNING: Since the Expression package is still in development phase with version under 1.0.0, therefore the following APIs
+are not stable and can be changed anytime even in minor/patch versions.
+
+=== ExpressionBuilder
+
+Expression package exposes `*ExpressionBuilder.build*` function for building the link:https://en.wikipedia.org/wiki/Abstract_syntax_tree[abstract syntax tree] (AST)
+from the raw string which could be useful in some customization cases. It receives two following parameters:
+
+* `*expression*`: the string needs to be parsed
+* `*context*` _(optional)_: contains additional information for the builder.
+
+[source,typescript,title="ExpressionBuilder API"]
+--
+include::assets/typescript/builder.ts[tags=main]
+--
+
+*Example:*
+The expression
+
+[source]
+--
+kontext(PersonalInfo) {
+    [ LastName ] " " [FirstName]
+}
+--
+
+will be transformed into the following AST:
+
+[source,json]
+--
+{
+  "type": "root",
+  "children": [
+    {
+      "type": "group",
+      "name": "PersonalInfo",
+      "children": [
+        {
+          "type": "field",
+          "name": "LastName"
+        },
+        {
+          "type": "string",
+          "content": " "
+        },
+        {
+          "type": "field",
+          "name": "FirstName"
+        }
+      ]
+    }
+  ]
+}
+--
+
+=== ExpressionInterpreter
+
+`*ExpressionInterpreter*` is the primary module where the expression AST (usually comes from the `*ExpressionBuilder*`)
+is transformed into the HTML string format.
+It receives an object with the following interface as the only parameter:
+
+[source,typescript,title="ExpressionInterpreter parameters"]
+--
+include::assets/generated/interpreter.ts[]
+--
+
+*Example:*
+With the above AST and suitable parameter, here is the output of `*ExpressionInterpreter.format*` function:
+
+[source,html]
+--
+<div>
+    <p>John Doe</p>
+</div>
+--
+
+=== ExpressionOutput
+
+`*ExpressionOutput*` is a React component wrapping the `*ExpressionInterpreter*` which recommends for Expression users
+when integrating HTML output to applications, to avoid using
+link:https://reactjs.org/docs/dom-elements.html#dangerouslysetinnerhtml[React's dangerouslySetInnerHTML] property.
+
+Besides the `*ExpressionInterpreter.Parameters*`, `*ExpressionOutput*` component can receive two optional properties:
+
+* `*asSpan*`: wrap the output by a `span` instead of the `div` as default.
+* `*className*`: the additional CSS class name.
+
+WARNING: Using formatted Expressions for any titles and/or labels will break link:/docs/PLASMA/accessibility/index.html[accessibility]!
+
+[NOTE]
+The Expression team also has the plan to use a better third-party library to render React components for this security reason
+even though the HTML is already sanitized by link:https://www.npmjs.com/package/dompurify[dompurify] library.
