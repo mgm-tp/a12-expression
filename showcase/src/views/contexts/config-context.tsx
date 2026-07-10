@@ -8,7 +8,7 @@
  * This source file is part of the mgm A12 Platform and available under
  * a choice of two different licenses:
  *
- * 1. Open-Source License – EUPL v1.2
+ * 1. Open-Source License - EUPL v1.2
  *    You may redistribute and/or modify this file under the terms of the
  *    European Union Public License, version 1.2 - see https://eupl.eu/.
  *
@@ -23,7 +23,7 @@
  *
  * Warranty Disclaimer (applies to either option)
  * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED “AS IS” AND WITHOUT WARRANTY OF ANY KIND,
+ * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
  * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
  * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
  * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
@@ -34,8 +34,14 @@ import * as React from "react";
 import { useRouteMatch } from "react-router-dom";
 import { StyleSheetManager, ThemeProvider } from "styled-components";
 
-import { LocalizerContext } from "@com.mgmtp.a12.utils/utils-localization-react";
-import { noop, WidgetsRoot, GlobalStyles, Container, shouldForwardProp } from "@com.mgmtp.a12.widgets/widgets-core";
+import { LocalizerContext, type LocalizerContextProps } from "@com.mgmtp.a12.utils/utils-localization-react";
+import {
+	noop,
+	WidgetsRoot,
+	GlobalStyles,
+	type Container,
+	shouldForwardProp
+} from "@com.mgmtp.a12.widgets/widgets-core";
 import {
 	type Locale,
 	defaultDataFormats,
@@ -71,17 +77,13 @@ export const ConfigContextProvider: React.FC<Container> = ({ children }) => {
 	const [theme, setTheme] = useLocalStorage(THEME_KEY, "Default");
 
 	const match = useRouteMatch<{ name: string }>({ path: "/:name" });
-	const pageConfig = React.useMemo(
-		// eslint-disable-next-line react-hooks/preserve-manual-memoization
-		() => PAGE_CONFIGS.find(({ name }) => name === match?.params.name),
-		[match?.params.name]
-	);
+	const pageConfig = React.useMemo(() => PAGE_CONFIGS.find(({ name }) => name === match?.params.name), [match?.params]);
 
 	const configContextValue: ConfigContext.Type = React.useMemo(() => {
 		return { theme, setTheme, locale, setLocale, pageConfig };
 	}, [locale, pageConfig, setLocale, setTheme, theme]);
 
-	const localizerContextValue: LocalizerContext.Type = React.useMemo(() => {
+	const localizerContextValue: LocalizerContextProps = React.useMemo(() => {
 		const dataFormats = defaultDataFormats(locale);
 
 		return {

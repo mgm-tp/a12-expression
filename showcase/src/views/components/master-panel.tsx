@@ -8,7 +8,7 @@
  * This source file is part of the mgm A12 Platform and available under
  * a choice of two different licenses:
  *
- * 1. Open-Source License – EUPL v1.2
+ * 1. Open-Source License - EUPL v1.2
  *    You may redistribute and/or modify this file under the terms of the
  *    European Union Public License, version 1.2 - see https://eupl.eu/.
  *
@@ -23,7 +23,7 @@
  *
  * Warranty Disclaimer (applies to either option)
  * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED “AS IS” AND WITHOUT WARRANTY OF ANY KIND,
+ * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
  * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
  * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
  * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
@@ -35,13 +35,7 @@ import { styled, css, useTheme } from "styled-components";
 
 import { LocalizerContext } from "@com.mgmtp.a12.utils/utils-localization-react";
 import { ExpressionInterpreter, ExpressionOutput } from "@com.mgmtp.a12.expression/expression-core";
-import {
-	Typography,
-	LayoutGrid,
-	ContentBoxElements,
-	ActionContentbox,
-	type DefaultThemeType
-} from "@com.mgmtp.a12.widgets/widgets-core";
+import { Typography, LayoutGrid, ContentBoxElements, ActionContentbox } from "@com.mgmtp.a12.widgets/widgets-core";
 
 import { HtmlViewer } from "./html-viewer.js";
 import { type ModelData } from "../hooks/index.js";
@@ -60,7 +54,7 @@ export const MasterPanel: React.FC<MasterPanelProps> = (props) => {
 	const { pageConfig, locale } = React.useContext(ConfigContext);
 	const { expression, onExpressionChanged, documentModel, document } = props;
 	const { localizer, conversion } = React.useContext(LocalizerContext);
-	const theme = useTheme() as DefaultThemeType;
+	const theme = useTheme();
 
 	const expressionOutputProps: ExpressionOutput.Props = React.useMemo(() => {
 		const params = { expression, documentModel, document, locale, localizer, theme, conversion };

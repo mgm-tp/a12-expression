@@ -1,7 +1,7 @@
 {
 	"name": "@com.mgmtp.a12.expression/expression-showcase",
 	"private": true,
-	"version": "2.0.6",
+	"version": "3.0.0",
 	"type": "module",
 	"description": "Expression showcase",
 	"scripts": {
@@ -30,9 +30,9 @@
 		"monaco-editor": "0.50.0",
 		"object-hash": "^3.0.0",
 		"prettier": "^3.2.5",
-		"react": "^19.2.0",
+		"react": "^19.2.6",
 		"react-dnd": "^16.0.1",
-		"react-dom": "^19.2.0",
+		"react-dom": "^19.2.6",
 		"react-router-dom": "^5.3.0",
 		"react-syntax-highlighter": "^15.5.0",
 		"styled-components": "^6.1.18"
@@ -49,6 +49,6 @@
 		"@types/react-router-dom": "^5.3.3",
 		"@types/react-syntax-highlighter": "15.5.13",
 		"rimraf": "^5.0.5",
-		"typescript": "5.8.2"
+		"typescript": "catalog:devLibs"
 	}
 }

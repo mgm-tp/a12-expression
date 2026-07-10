@@ -3,7 +3,7 @@
 	"type": "module",
 	"private": true,
 	"author": "mgm technology partners",
-	"a12Version": "2025.06-ext5",
+	"a12Version": "2026.06-ext0",
 	"scripts": {
 		"clean": "pnpm --parallel clean",
 		"compile": "pnpm -r --sequential compile",
@@ -44,16 +44,16 @@
 		]
 	},
 	"devDependencies": {
-		"@com.mgmtp.a12.devtools/build-tools": "^1.1.0",
-		"@com.mgmtp.a12.devtools/eslint-config": "^3.1.0",
-		"@com.mgmtp.a12.devtools/prettier-config": "^1.1.0",
-		"@com.mgmtp.a12.devtools/tsconfig": "^1.1.0",
+		"@com.mgmtp.a12.devtools/build-tools": "catalog:devLibs",
+		"@com.mgmtp.a12.devtools/eslint-config": "catalog:devLibs",
+		"@com.mgmtp.a12.devtools/prettier-config": "catalog:devLibs",
+		"@com.mgmtp.a12.devtools/tsconfig": "catalog:devLibs",
 		"eslint": "^9.37.0",
 		"eslint-plugin-notice": "^1.0.0",
-		"eslint-plugin-perfectionist": "^4.15.1",
+		"eslint-plugin-perfectionist": "^5.8.0",
 		"eslint-plugin-unused-imports": "^4.2.0",
 		"prettier": "^3.6.2",
-		"typescript": "5.8.2"
+		"typescript": "catalog:devLibs"
 	},
 	"packageManager": "pnpm@10.20.0+sha512.cf9998222162dd85864d0a8102e7892e7ba4ceadebbf5a31f9c2fce48dfce317a9c53b9f6464d1ef9042cba2e02ae02a9f7c143a2b438cd93c91840f0192b9dd"
 }

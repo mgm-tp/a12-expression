@@ -1,7 +1,7 @@
 THIRD_PARTY_NOTICES
 
 Component: A12 Expressions
-Generated: 2026-03-15 for mgm A12 Platform 2025.06-ext5
+Generated: 2026-05-06 for mgm A12 Platform 2026.06
 
 The mgm A12 Platform is developed by mgm technology partners GmbH.
 
@@ -15,7 +15,6 @@ Component Overview
 -------------------
 
 The following third-party components are included in this distribution:
-
 
 
 - antlr4 4.13.2, licensed under BSD-3-Clause
@@ -36,40 +35,43 @@ The following third-party components are included in this distribution:
 - @babel/preset-env 7.28.5, licensed under MIT
 	Copyright (c) 2014-present Sebastian McKenzie and other contributors
 	Source: https://github.com/babel/babel
-- @com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-build-tool 6.2.0, licensed under EUPL v1.2
+- @com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-build-tool 7.0.0, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-core 6.2.0, licensed under EUPL v1.2
+- @com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-core 7.0.0, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @com.mgmtp.a12.base/base-model-api 29.2.0, licensed under EUPL v1.2
+- @com.mgmtp.a12.base/base-model-api 30.0.1, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @com.mgmtp.a12.devtools/devtools 10.1.0, licensed under EUPL v1.2
+- @com.mgmtp.a12.devtools/build-tools 1.1.2, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @com.mgmtp.a12.devtools/eslint-config 2.0.0, licensed under EUPL v1.2
+- @com.mgmtp.a12.devtools/eslint-config 3.1.2, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @com.mgmtp.a12.devtools/prettier-config 1.0.0, licensed under EUPL v1.2
+- @com.mgmtp.a12.devtools/prettier-config 1.1.1, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @com.mgmtp.a12.kernel/kernel-md-facade 30.7.0, licensed under EUPL v1.2
+- @com.mgmtp.a12.devtools/tsconfig 2.0.1, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @com.mgmtp.a12.utils/utils-collections 6.1.0, licensed under EUPL v1.2
+- @com.mgmtp.a12.kernel/kernel-md-facade 31.0.0-rc.1, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @com.mgmtp.a12.utils/utils-localization 7.1.0, licensed under EUPL v1.2
+- @com.mgmtp.a12.utils/utils-collections 7.0.1, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @com.mgmtp.a12.utils/utils-localization-react 7.1.0, licensed under EUPL v1.2
+- @com.mgmtp.a12.utils/utils-localization 8.0.1, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @com.mgmtp.a12.utils/utils-logging 6.1.0, licensed under EUPL v1.2
+- @com.mgmtp.a12.utils/utils-localization-react 8.0.1, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @com.mgmtp.a12.widgets/widgets-core 38.2.0, licensed under EUPL v1.2
+- @com.mgmtp.a12.utils/utils-logging 7.0.1, licensed under EUPL v1.2
+	Copyright (C) 2012-2026 mgm technology partners GmbH
+	Source: https://github.com/mgm-tp
+- @com.mgmtp.a12.widgets/widgets-core 39.0.0-rc.1, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
 - dompurify 3.2.6, licensed under Apache-2.0
@@ -81,7 +83,7 @@ The following third-party components are included in this distribution:
 - eslint-plugin-notice 1.0.0, licensed under MIT
 	Copyright (c) 2017 Nick Deis
 	Source: https://github.com/nickdeis/eslint-plugin-notice
-- eslint-plugin-perfectionist 4.15.1, licensed under MIT
+- eslint-plugin-perfectionist 5.8.0, licensed under MIT
 	Copyright 2023 Azat S. <to@azat.io>
 	Source: https://github.com/azat-io/eslint-plugin-perfectionist
 - eslint-plugin-unused-imports 4.3.0, licensed under MIT
@@ -91,7 +93,7 @@ The following third-party components are included in this distribution:
 	Copyright (c) 2006, Ivan Sagalaev.
 	Source: https://github.com/highlightjs/highlight.js
 - lodash 4.17.21, licensed under MIT
-	Copyright OpenJS Foundation and other contributors <https://openjsf.org/> and copyright Jeremy Ashkenas, DocumentCloud and Investigative Reporters & Editors <http://underscorejs.org/>
+	Copyright OpenJS Foundation and other contributors <https://openjsf.org/>
 	Source: https://github.com/lodash/lodash
 - lz-string 1.5.0, licensed under MIT
 	Copyright (c) 2013 Pieroxy pieroxy@pieroxy.net
@@ -147,41 +149,41 @@ The following third-party components are included in this distribution:
 - ts-morph 19.0.0, licensed under MIT
 	Copyright (c) 2017-2023 David Sherret
 	Source: https://github.com/dsherret/ts-morph
-- typedoc 0.28.2, licensed under Apache-2.0
+- typedoc 0.28.18, licensed under Apache-2.0
 	Copyright (c) 2020 Oliver Nightingale
 	Source: https://github.com/TypeStrong/TypeDoc
 - typemoq 2.1.0, licensed under MIT
 	Copyright (c) 2015 Florin Nitoi <florin.nitoi@gmail.com>
 	Source: https://github.com/florinn/typemoq
-- typescript 5.8.2, licensed under Apache-2.0
+- typescript 6.0.2, licensed under Apache-2.0
 	Copyright (c) Microsoft Corporation
 	Source: https://github.com/microsoft/TypeScript
 - @types/lodash 4.17.15, licensed under MIT
-	Copyright (c) Microsoft Corporation
+	Copyrights are respective of each contributor listed at the beginning of each definition file
 	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
 - @types/marked 4.3.2, licensed under MIT
-	Copyright (c) Microsoft Corporation
+	Copyrights are respective of each contributor listed at the beginning of each definition file
 	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
 - @types/node 22.19.10, licensed under MIT
-	Copyright Node.js contributors and (c) Microsoft Corporation
+	Copyright Node.js contributors
 	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
 - @types/object-hash 3.0.6, licensed under MIT
-	Copyright (c) Microsoft Corporation
+	Copyrights are respective of each contributor listed at the beginning of each definition file
 	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
 - @types/react 19.2.7, licensed under MIT
-	Copyright (c) Microsoft Corporation
+	Copyrights are respective of each contributor listed at the beginning of each definition file
 	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
 - @types/react-dom 19.2.3, licensed under MIT
-	Copyright (c) Microsoft Corporation
+	Copyrights are respective of each contributor listed at the beginning of each definition file
 	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
 - @types/react-router-dom 5.3.3, licensed under MIT
-	Copyright (c) Microsoft Corporation
+	Copyrights are respective of each contributor listed at the beginning of each definition file
 	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
 - @types/react-syntax-highlighter 15.5.13, licensed under MIT
-	Copyright (c) Microsoft Corporation
+	Copyrights are respective of each contributor listed at the beginning of each definition file
 	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
 - @types/sinon 17.0.3, licensed under MIT
-	Copyright (c) Microsoft Corporation
+	Copyrights are respective of each contributor listed at the beginning of each definition file
 	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
 - vitest 4.0.7, licensed under MIT
 	Copyright (c) 2021-Present VoidZero Inc. and Vitest contributors
@@ -206,7 +208,6 @@ The following third-party components are included in this distribution:
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
 
-
 Code snippets of the following projects have been used in this distribution:
 
 - wesleytodd/setprototypeof 1.2.0, licensed under ISC
@@ -227,8 +228,7 @@ General Notice
 The mgm A12 Platform is dual-licensed under the EUPL-1.2 or a
 commercial license. Third-party components remain under their
 respective licenses. For details, see the file LICENSE.
-
-“mgm A12” is a registered trademark of mgm technology partners GmbH
+"mgm A12" is a registered trademark of mgm technology partners GmbH
 (EU/DE). All other trademarks are the property of their respective
 owners.
 

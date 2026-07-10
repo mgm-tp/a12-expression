@@ -1,8 +1,10 @@
 {
-	"extends": "@com.mgmtp.a12.devtools/tsconfig",
+	"extends": "./node_modules/@com.mgmtp.a12.devtools/tsconfig/tsconfig.json",
 	"compilerOptions": {
 		"noEmitOnError": false,
 		"allowJs": true,
-		"preserveWatchOutput": true
+		"preserveWatchOutput": true,
+		"verbatimModuleSyntax": false,
+		"types": ["node"]
 	}
 }

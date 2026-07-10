@@ -1,6 +1,6 @@
 {
 	"name": "@com.mgmtp.a12.expression/expression-docs",
-	"version": "2.0.6",
+	"version": "3.0.0",
 	"type": "module",
 	"description": "Expression documentation",
 	"author": "mgm technology partners",
@@ -30,6 +30,7 @@
 		"nodemon": "^3.1.0",
 		"rimraf": "^5.0.5",
 		"ts-morph": "^19.0.0",
-		"typescript": "5.8.2"
-	}
+		"typescript": "catalog:devLibs"
+	},
+	"exports": null
 }

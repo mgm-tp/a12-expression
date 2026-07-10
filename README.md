@@ -40,7 +40,7 @@ The following tools are required in order to build this repository:
 
 | Tool                        | Version |
 | --------------------------- | ------: |
-| [JDK](https://openjdk.org/) |    `21` |
+| [JDK](https://openjdk.org/) | `21/25` |
 | [Node](https://nodejs.org/) |  `22.x` |
 | [pnpm](https://pnpm.io/)    |  `10.x` |
 

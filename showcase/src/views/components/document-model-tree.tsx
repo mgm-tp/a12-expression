@@ -8,7 +8,7 @@
  * This source file is part of the mgm A12 Platform and available under
  * a choice of two different licenses:
  *
- * 1. Open-Source License – EUPL v1.2
+ * 1. Open-Source License - EUPL v1.2
  *    You may redistribute and/or modify this file under the terms of the
  *    European Union Public License, version 1.2 - see https://eupl.eu/.
  *
@@ -23,7 +23,7 @@
  *
  * Warranty Disclaimer (applies to either option)
  * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED “AS IS” AND WITHOUT WARRANTY OF ANY KIND,
+ * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
  * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
  * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
  * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
@@ -56,16 +56,22 @@ interface DocumentModelTreeProps {
 }
 
 export const DocumentModelTree: React.FC<DocumentModelTreeProps> = (props) => {
-	const root = transformToTreeNode(props.model.content.modelRoot);
+	const root = useRoot(props.model);
 
 	return <BaseTreeTable<NodeData> root={root} columns={COLUMNS} />;
 };
 
-function transformToTreeNode(element: DocumentModel.Element): TreeNode {
-	const id = element.id;
-	const name = element.name + (element.type === "Group" ? ` [${element.repeatability}]` : "");
-	const dataType = element.type === "Group" ? "" : element.fieldType.type;
-	const children = element.type === "Group" ? element.elements.map(transformToTreeNode) : undefined;
+function useRoot(model: DocumentModel) {
+	return React.useMemo((): TreeNode => {
+		const transformToTreeNode = (element: DocumentModel.Element): TreeNode => {
+			const id = element.id;
+			const name = element.name + (element.type === "Group" ? ` [${element.repeatability}]` : "");
+			const dataType = element.type === "Group" ? "" : element.fieldType.type;
+			const children = element.type === "Group" ? element.elements.map(transformToTreeNode) : undefined;
 
-	return { id, data: { name, dataType }, children };
+			return { id, data: { name, dataType }, children };
+		};
+
+		return transformToTreeNode(model.content.modelRoot);
+	}, [model.content.modelRoot]);
 }

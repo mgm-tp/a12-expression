@@ -8,12 +8,18 @@ packages:
 
 catalogs:
   a12Libs:
-    "@com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-build-tool": "^6.2.2"
-    "@com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-core": "^6.2.2"
-    "@com.mgmtp.a12.base/base-model-api": "^29.3.0"
-    "@com.mgmtp.a12.utils/utils-collections": "^6.2.0"
-    "@com.mgmtp.a12.kernel/kernel-md-facade": "^30.8.1"
-    "@com.mgmtp.a12.utils/utils-localization": "^7.2.0"
-    "@com.mgmtp.a12.utils/utils-localization-react": "^7.2.0"
-    "@com.mgmtp.a12.utils/utils-logging": "^6.2.0"
-    "@com.mgmtp.a12.widgets/widgets-core": "^38.3.0"
+    "@com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-build-tool": "^7.0.0"
+    "@com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-core": "^7.0.0"
+    "@com.mgmtp.a12.base/base-model-api": "^30.0.1"
+    "@com.mgmtp.a12.utils/utils-collections": "^7.0.1"
+    "@com.mgmtp.a12.kernel/kernel-md-facade": "^31.1.0"
+    "@com.mgmtp.a12.utils/utils-localization": "^8.0.1"
+    "@com.mgmtp.a12.utils/utils-localization-react": "^8.0.1"
+    "@com.mgmtp.a12.utils/utils-logging": "^7.0.1"
+    "@com.mgmtp.a12.widgets/widgets-core": "^39.0.0"
+  devLibs:
+    "@com.mgmtp.a12.devtools/build-tools": "^1.1.2"
+    "@com.mgmtp.a12.devtools/eslint-config": "^3.1.2"
+    "@com.mgmtp.a12.devtools/prettier-config": "^1.1.1"
+    "@com.mgmtp.a12.devtools/tsconfig": "^2.0.1"
+    typescript: "6.0.2"

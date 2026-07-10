@@ -8,7 +8,7 @@
  * This source file is part of the mgm A12 Platform and available under
  * a choice of two different licenses:
  *
- * 1. Open-Source License – EUPL v1.2
+ * 1. Open-Source License - EUPL v1.2
  *    You may redistribute and/or modify this file under the terms of the
  *    European Union Public License, version 1.2 - see https://eupl.eu/.
  *
@@ -23,7 +23,7 @@
  *
  * Warranty Disclaimer (applies to either option)
  * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED “AS IS” AND WITHOUT WARRANTY OF ANY KIND,
+ * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
  * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
  * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
  * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
@@ -97,8 +97,12 @@ function useRoot(input: string) {
 		return undefined;
 	}, []);
 
-	const transformToTreeNode = React.useCallback(
-		(expressionNode: Expression.ChildNode | Expression.TextNode, nodeIndex: number, parentId: string): TreeNode => {
+	return React.useMemo((): TreeNode => {
+		const transformToTreeNode = (
+			expressionNode: Expression.ChildNode | Expression.TextNode,
+			nodeIndex: number,
+			parentId: string
+		): TreeNode => {
 			const id = hash({ expressionNode, nodeIndex, parentId }).slice(0, 6);
 			const data: NodeData = {
 				value: getValue(expressionNode),
@@ -111,16 +115,12 @@ function useRoot(input: string) {
 				Expression.MultilingualTextNode.isAssignableFrom(expressionNode) ||
 				Expression.GroupNode.isAssignableFrom(expressionNode) ||
 				Expression.CaseNode.isAssignableFrom(expressionNode)
-					? // eslint-disable-next-line react-hooks/immutability
-						expressionNode.children.map((child, childIndex) => transformToTreeNode(child, childIndex, id))
+					? expressionNode.children.map((child, childIndex) => transformToTreeNode(child, childIndex, id))
 					: undefined;
 
 			return { id, data, children };
-		},
-		[getName, getValue]
-	);
+		};
 
-	return React.useMemo((): TreeNode => {
 		const root: BaseTreeTableNode<NodeData> = { id: "ROOT", data: { type: "Root" } };
 		try {
 			const expressionResult = ExpressionBuilder.build(input);
@@ -132,5 +132,5 @@ function useRoot(input: string) {
 			console.error(error);
 			return root;
 		}
-	}, [transformToTreeNode, input]);
+	}, [getName, getValue, input]);
 }

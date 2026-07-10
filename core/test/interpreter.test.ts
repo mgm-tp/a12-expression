@@ -8,7 +8,7 @@
  * This source file is part of the mgm A12 Platform and available under
  * a choice of two different licenses:
  *
- * 1. Open-Source License – EUPL v1.2
+ * 1. Open-Source License - EUPL v1.2
  *    You may redistribute and/or modify this file under the terms of the
  *    European Union Public License, version 1.2 - see https://eupl.eu/.
  *
@@ -23,7 +23,7 @@
  *
  * Warranty Disclaimer (applies to either option)
  * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED “AS IS” AND WITHOUT WARRANTY OF ANY KIND,
+ * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
  * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
  * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
  * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
@@ -1053,6 +1053,68 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 						),
 						""
 					);
+				});
+			});
+
+			describe("null value is treated as empty string", () => {
+				it("will not match `not_equal` when valueGetter returns null and content is empty string", () => {
+					const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
+					parametersMock.setup((x) => x.valueGetter(TypeMoq.It.isAny())).returns(() => null);
+					parametersMock.setup((x) => x.rootPath).returns(() => []);
+					interpreterStub.formatNodes.returns("any");
+
+					expect(
+						Interpreter.formatCase(
+							{
+								type: Expression.NodeType.CASE,
+								name: "anyName",
+								operation: Expression.CaseOperation.NOT_EQUAL,
+								content: "",
+								children: [{ type: Expression.NodeType.STRING, content: "any" }]
+							},
+							parametersMock.object
+						)
+					).toEqual("");
+				});
+
+				it("will match `equal` when valueGetter returns null and content is empty string", () => {
+					const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
+					parametersMock.setup((x) => x.valueGetter(TypeMoq.It.isAny())).returns(() => null);
+					parametersMock.setup((x) => x.rootPath).returns(() => []);
+					interpreterStub.formatNodes.returns("matched");
+
+					expect(
+						Interpreter.formatCase(
+							{
+								type: Expression.NodeType.CASE,
+								name: "anyName",
+								operation: Expression.CaseOperation.EQUAL,
+								content: "",
+								children: [{ type: Expression.NodeType.STRING, content: "matched" }]
+							},
+							parametersMock.object
+						)
+					).toEqual("matched");
+				});
+
+				it("will match `not_equal` when valueGetter returns null and content is non-empty", () => {
+					const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
+					parametersMock.setup((x) => x.valueGetter(TypeMoq.It.isAny())).returns(() => null);
+					parametersMock.setup((x) => x.rootPath).returns(() => []);
+					interpreterStub.formatNodes.returns("matched");
+
+					expect(
+						Interpreter.formatCase(
+							{
+								type: Expression.NodeType.CASE,
+								name: "anyName",
+								operation: Expression.CaseOperation.NOT_EQUAL,
+								content: "someValue",
+								children: [{ type: Expression.NodeType.STRING, content: "matched" }]
+							},
+							parametersMock.object
+						)
+					).toEqual("matched");
 				});
 			});
 		});

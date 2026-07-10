@@ -8,7 +8,7 @@
  * This source file is part of the mgm A12 Platform and available under
  * a choice of two different licenses:
  *
- * 1. Open-Source License – EUPL v1.2
+ * 1. Open-Source License - EUPL v1.2
  *    You may redistribute and/or modify this file under the terms of the
  *    European Union Public License, version 1.2 - see https://eupl.eu/.
  *
@@ -23,7 +23,7 @@
  *
  * Warranty Disclaimer (applies to either option)
  * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED “AS IS” AND WITHOUT WARRANTY OF ANY KIND,
+ * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
  * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
  * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
  * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
@@ -37,7 +37,7 @@ import { StyleSheetManager, ThemeProvider } from "styled-components";
 import { ModelPath } from "@com.mgmtp.a12.base/base-model-api";
 import { type ExpressionOutput } from "@com.mgmtp.a12.expression/expression-core";
 import { DocumentServiceFactory, type GroupInstance } from "@com.mgmtp.a12.kernel/kernel-md-facade";
-import { noop, DefaultThemeType, Checkbox, shouldForwardProp } from "@com.mgmtp.a12.widgets/widgets-core";
+import { noop, type DefaultThemeType, Checkbox, shouldForwardProp } from "@com.mgmtp.a12.widgets/widgets-core";
 
 import { type PageConfig } from "../pages.js";
 import { defaultExpressionOutputPropsFactory } from "../../views/utils/output-props-factory.js";
