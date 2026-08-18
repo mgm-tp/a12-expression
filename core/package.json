@@ -1,11 +1,15 @@
 {
 	"name": "@com.mgmtp.a12.expression/expression-core",
-	"version": "2.0.6",
+	"version": "2.0.7",
 	"description": "Expression core",
 	"author": "mgm technology partners",
 	"license": "(EUPL-1.2 OR LicenseRef-commercial)",
 	"main": "lib/index.js",
 	"types": "lib/index.d.ts",
+	"exports": {
+		".": "./lib/index.js",
+		"./a12internal": "./lib/a12internal.js"
+	},
 	"type": "module",
 	"files": [
 		"dist",

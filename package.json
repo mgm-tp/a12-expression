@@ -2,8 +2,9 @@
 	"name": "root",
 	"type": "module",
 	"private": true,
+	"license": "(EUPL-1.2 OR LicenseRef-commercial)",
 	"author": "mgm technology partners",
-	"a12Version": "2025.06-ext5",
+	"a12Version": "2025.06-ext6",
 	"scripts": {
 		"clean": "pnpm --parallel clean",
 		"compile": "pnpm -r --sequential compile",

@@ -1,7 +1,8 @@
 {
 	"name": "@com.mgmtp.a12.expression/expression-showcase",
 	"private": true,
-	"version": "2.0.6",
+	"license": "(EUPL-1.2 OR LicenseRef-commercial)",
+	"version": "2.0.7",
 	"type": "module",
 	"description": "Expression showcase",
 	"scripts": {
