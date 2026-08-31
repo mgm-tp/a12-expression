@@ -1,7 +1,7 @@
 {
 	"name": "@com.mgmtp.a12.expression/expression-showcase",
 	"private": true,
-	"version": "3.0.0",
+	"version": "3.0.1",
 	"type": "module",
 	"description": "Expression showcase",
 	"scripts": {
@@ -15,15 +15,15 @@
 	},
 	"author": "mgm technology partners",
 	"dependencies": {
-		"@com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-core": "catalog:a12Libs",
-		"@com.mgmtp.a12.base/base-model-api": "catalog:a12Libs",
+		"@com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-core": "catalog:a12",
+		"@com.mgmtp.a12.base/base-model-api": "catalog:a12",
 		"@com.mgmtp.a12.expression/expression-core": "workspace:^",
-		"@com.mgmtp.a12.kernel/kernel-md-facade": "catalog:a12Libs",
-		"@com.mgmtp.a12.utils/utils-collections": "catalog:a12Libs",
-		"@com.mgmtp.a12.utils/utils-localization": "catalog:a12Libs",
-		"@com.mgmtp.a12.utils/utils-localization-react": "catalog:a12Libs",
-		"@com.mgmtp.a12.utils/utils-logging": "catalog:a12Libs",
-		"@com.mgmtp.a12.widgets/widgets-core": "catalog:a12Libs",
+		"@com.mgmtp.a12.kernel/kernel-md-facade": "catalog:a12",
+		"@com.mgmtp.a12.utils/utils-collections": "catalog:a12",
+		"@com.mgmtp.a12.utils/utils-localization": "catalog:a12",
+		"@com.mgmtp.a12.utils/utils-localization-react": "catalog:a12",
+		"@com.mgmtp.a12.utils/utils-logging": "catalog:a12",
+		"@com.mgmtp.a12.widgets/widgets-core": "catalog:a12",
 		"antlr4": "4.13.2",
 		"lodash": "^4.17.21",
 		"lz-string": "^1.5.0",
@@ -34,11 +34,11 @@
 		"react-dnd": "^16.0.1",
 		"react-dom": "^19.2.6",
 		"react-router-dom": "^5.3.0",
-		"react-syntax-highlighter": "^15.5.0",
+		"react-syntax-highlighter": "^16.1.1",
 		"styled-components": "^6.1.18"
 	},
 	"devDependencies": {
-		"@com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-build-tool": "catalog:a12Libs",
+		"@com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-build-tool": "catalog:a12",
 		"@rsbuild/core": "^1.6.1",
 		"@rsbuild/plugin-react": "^1.4.1",
 		"@types/lodash": "^4.17.1",
@@ -49,6 +49,6 @@
 		"@types/react-router-dom": "^5.3.3",
 		"@types/react-syntax-highlighter": "15.5.13",
 		"rimraf": "^5.0.5",
-		"typescript": "catalog:devLibs"
+		"typescript": "catalog:dev"
 	}
 }

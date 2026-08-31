@@ -34,7 +34,7 @@ The public API surface is tracked via API Extractor (`index.api.md`); an uninten
 
 === Expression Language
 
-The Expression language is itself a public contract: existing, valid expressions authored against a released version must keep evaluating with the same result.
+The Expression Language is itself a public contract: existing, valid expressions authored against a released version must keep evaluating with the same result.
 
 The following are *breaking changes*:
 

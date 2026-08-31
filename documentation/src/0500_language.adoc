@@ -71,7 +71,7 @@ The final value is resolved by converting the list into Localizables and then pa
 
 ==== GroupOperation
 
-`GroupOperation` is the way to access nested Document Model Element in Expression language.
+`GroupOperation` is the way to access nested Document Model Element in Expression Language.
 
 *Syntax:*
 [source,bash,options="nowrap"]
@@ -140,7 +140,7 @@ kontext (PersonalInfo) {
 
 ==== CaseOperation
 
-`CaseOperation` basically is branching statements in Expression language.
+`CaseOperation` basically is branching statements in Expression Language.
 
 *Syntax:*
 [source,bash,options="nowrap"]
@@ -244,7 +244,7 @@ WARNING: Only Markdown is interpreted inside of Expressions. HTML is and was nev
 
 === Grammar
 
-To sum up, the whole grammar of Expression language is written in link:https://www.antlr.org/[ANTLR] format as below
+To sum up, the whole grammar of Expression Language is written in link:https://www.antlr.org/[ANTLR] format as below
 (actually the Expression lexer and parser are created by the ANTLR library based on this declaration):
 
 [source,g4,title="Grammar.g4"]

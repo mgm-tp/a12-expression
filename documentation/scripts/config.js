@@ -40,7 +40,6 @@ const createConfig = () => {
 	const assetsDir = Path.resolve(srcDir, "assets");
 	const typedocDir = Path.resolve(assetsDir, "generated", "typedoc");
 	const buildDir = Path.resolve(documentationDir, "build");
-	const resourcesDir = Path.resolve(documentationDir, "resources");
 
 	const grammarFile = "Expression.g4";
 
@@ -52,15 +51,6 @@ const createConfig = () => {
 		buildDir,
 		assetsDir,
 		typedocDir,
-		resourcesDir,
-		srcHighlightStyleFile: Path.join(
-			import.meta.dirname,
-			"..",
-			"node_modules",
-			"highlight.js/styles/atom-one-light.css"
-		),
-		outHighlightStyleFile: Path.resolve(buildDir, "styles", "highlightjs-theme.css"),
-		additionalHeadFile: Path.resolve(import.meta.dirname, "..", "resources"),
 		srcGrammarFile: Path.resolve(coreDir, grammarFile),
 		outGrammarFile: Path.resolve(assetsDir, "generated", grammarFile)
 	};

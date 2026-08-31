@@ -3,7 +3,8 @@
 	"type": "module",
 	"private": true,
 	"author": "mgm technology partners",
-	"a12Version": "2026.06-ext0",
+	"version": "3.0.1",
+	"a12Version": "2026.06-ext1",
 	"scripts": {
 		"clean": "pnpm --parallel clean",
 		"compile": "pnpm -r --sequential compile",
@@ -17,43 +18,18 @@
 		"format:eslint": "eslint . --quiet --fix",
 		"format:prettier": "prettier . --write"
 	},
-	"pnpm": {
-		"overrides": {
-			"@asciidoctor/core": "2.2.8",
-			"@babel/helpers@<7.26.10": ">=7.26.10",
-			"@babel/runtime@<7.26.10": ">=7.26.10",
-			"brace-expansion@>=1.0.0 <=1.1.11": ">=1.1.12",
-			"brace-expansion@>=2.0.0 <=2.0.1": ">=2.0.2",
-			"esbuild@<=0.24.2": ">=0.25.0",
-			"framer-motion": "^12.11.0",
-			"http-proxy-middleware@>=1.3.0 <2.0.8": ">=2.0.8",
-			"http-proxy-middleware@>=1.3.0 <2.0.9": ">=2.0.9",
-			"prismjs@<1.30.0": ">=1.30.0",
-			"webpack-dev-server@<=5.2.0": ">=5.2.1"
-		},
-		"patchedDependencies": {
-			"@monaco-editor/react@4.7.0": "patches/@monaco-editor__react@4.7.0.patch",
-			"dompurify@3.2.6": "core/patches/pnpm/dompurify@3.2.6.patch",
-			"react-dnd@16.0.1": "patches/react-dnd@16.0.1.patch"
-		},
-		"allowUnusedPatches": true,
-		"onlyBuiltDependencies": [
-			"core-js",
-			"esbuild",
-			"typemoq"
-		]
-	},
 	"devDependencies": {
-		"@com.mgmtp.a12.devtools/build-tools": "catalog:devLibs",
-		"@com.mgmtp.a12.devtools/eslint-config": "catalog:devLibs",
-		"@com.mgmtp.a12.devtools/prettier-config": "catalog:devLibs",
-		"@com.mgmtp.a12.devtools/tsconfig": "catalog:devLibs",
-		"eslint": "^9.37.0",
+		"@com.mgmtp.a12.devtools/build-tools": "catalog:a12",
+		"@com.mgmtp.a12.devtools/eslint-config": "catalog:a12",
+		"@com.mgmtp.a12.devtools/prettier-config": "catalog:a12",
+		"@com.mgmtp.a12.devtools/tsconfig": "catalog:a12",
+		"@eslint/compat": "^2.1.0",
+		"eslint": "^10.4.1",
 		"eslint-plugin-notice": "^1.0.0",
-		"eslint-plugin-perfectionist": "^5.8.0",
-		"eslint-plugin-unused-imports": "^4.2.0",
+		"eslint-plugin-perfectionist": "^5.9.0",
+		"eslint-plugin-unused-imports": "^4.4.1",
 		"prettier": "^3.6.2",
-		"typescript": "catalog:devLibs"
+		"typescript": "catalog:dev"
 	},
-	"packageManager": "pnpm@10.20.0+sha512.cf9998222162dd85864d0a8102e7892e7ba4ceadebbf5a31f9c2fce48dfce317a9c53b9f6464d1ef9042cba2e02ae02a9f7c143a2b438cd93c91840f0192b9dd"
+	"packageManager": "pnpm@11.18.0+sha512.33d83c77da82f49fba836925c6f1b841181ec3132b670639bd012f7075f5c7cf634c5f870147c19aae7478fac01df09d8892e880454896edd23ee9b33757563c"
 }

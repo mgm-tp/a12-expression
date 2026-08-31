@@ -19,8 +19,8 @@ THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND, WHETHER EXPR
 
 There are three main public modules: `*ExpressionBuilder*`, `*ExpressionInterpreter*`, and `*ExpressionOutput*`.
 
-WARNING: Since the Expression package is still in development phase with version under 1.0.0, therefore the following APIs
-are not stable and can be changed anytime even in minor/patch versions.
+NOTE: These modules follow semantic versioning: breaking changes are introduced only in major versions.
+See <<Breaking Change Management>> for what counts as a breaking change.
 
 === ExpressionBuilder
 

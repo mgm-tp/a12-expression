@@ -34,6 +34,7 @@ import Path from "node:path";
 import Fs from "node:fs/promises";
 
 import notice from "eslint-plugin-notice";
+import { fixupPluginRules } from "@eslint/compat";
 import perfectionist from "eslint-plugin-perfectionist";
 import unusedImports from "eslint-plugin-unused-imports";
 
@@ -65,7 +66,7 @@ export default [
 			}
 		},
 		plugins: {
-			notice,
+			notice: fixupPluginRules(notice),
 			perfectionist,
 			"unused-imports": unusedImports
 		},

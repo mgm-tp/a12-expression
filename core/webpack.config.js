@@ -50,7 +50,9 @@ export default {
 				test: /\.(js|cjs)$/,
 				use: {
 					loader: "babel-loader",
-					options: { presets: ["@babel/preset-env"] }
+					// The bundle is evaluated by Nashorn (ES5.1), so the target must be
+					// explicit: preset-env defaults change between Babel majors.
+					options: { presets: [["@babel/preset-env", { targets: { ie: "11" } }]] }
 				}
 			}
 		]

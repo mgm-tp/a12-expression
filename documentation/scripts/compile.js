@@ -34,7 +34,6 @@ import Path from "node:path";
 import Fs from "node:fs/promises";
 
 import asciidoctor0 from "asciidoctor";
-import highlightJsExt from "asciidoctor-highlight.js";
 
 import Config from "./config.js";
 import { initialize } from "./initialize.js";
@@ -48,23 +47,16 @@ async function buildDocs() {
 	const memoryLogger = asciidoctor.MemoryLogger.create();
 	asciidoctor.LoggerManager.setLogger(memoryLogger);
 
-	const registry = asciidoctor.Extensions.create();
-	highlightJsExt.register(registry);
-
 	await initialize();
 
 	asciidoctor.convertFile(Path.resolve(Config.srcDir, "index.adoc"), {
 		to_dir: Config.buildDir,
 		mkdirs: true,
 		safe: 0,
-		extension_registry: registry,
 		attributes: {
 			icons: "font",
-			["source-highlighter"]: "highlightjs-ext",
 			toclevels: 5,
 			["toc-title"]: "Table of Contents",
-			docinfo: "shared",
-			docinfodir: Config.additionalHeadFile,
 			toc: "left",
 			doctype: "article",
 			["source-linenums-option"]: true,
@@ -85,7 +77,6 @@ async function buildDocs() {
 	});
 	handleAsciidoctorErrors(memoryLogger);
 
-	await Fs.cp(Config.srcHighlightStyleFile, Config.outHighlightStyleFile, { recursive: true });
 	await Fs.cp(Config.typedocDir, Path.join(Config.buildDir, "assets", "generated", "typedoc"), { recursive: true });
 }
 

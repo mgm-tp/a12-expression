@@ -1,6 +1,6 @@
 {
 	"name": "@com.mgmtp.a12.expression/expression-docs",
-	"version": "3.0.0",
+	"version": "3.0.1",
 	"type": "module",
 	"description": "Expression documentation",
 	"author": "mgm technology partners",
@@ -20,17 +20,15 @@
 		"licenses"
 	],
 	"devDependencies": {
-		"@com.mgmtp.a12.base/base-model-api": "catalog:a12Libs",
+		"@com.mgmtp.a12.base/base-model-api": "catalog:a12",
 		"@com.mgmtp.a12.expression/expression-core": "workspace:^",
-		"@com.mgmtp.a12.kernel/kernel-md-facade": "catalog:a12Libs",
-		"@com.mgmtp.a12.utils/utils-localization": "catalog:a12Libs",
+		"@com.mgmtp.a12.kernel/kernel-md-facade": "catalog:a12",
+		"@com.mgmtp.a12.utils/utils-localization": "catalog:a12",
 		"asciidoctor": "^3.0.4",
-		"asciidoctor-highlight.js": "0.4.0",
-		"highlight.js": "^11.11.1",
 		"nodemon": "^3.1.0",
 		"rimraf": "^5.0.5",
 		"ts-morph": "^19.0.0",
-		"typescript": "catalog:devLibs"
+		"typescript": "catalog:dev"
 	},
 	"exports": null
 }

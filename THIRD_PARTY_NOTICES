@@ -1,7 +1,6 @@
 THIRD_PARTY_NOTICES
 
-Component: A12 Expressions
-Generated: 2026-05-06 for mgm A12 Platform 2026.06
+Component: A12 Expression
 
 The mgm A12 Platform is developed by mgm technology partners GmbH.
 
@@ -16,38 +15,25 @@ Component Overview
 
 The following third-party components are included in this distribution:
 
-
-- antlr4 4.13.2, licensed under BSD-3-Clause
-	Copyright (c) 2012-2022 The ANTLR Project
-	Source: https://github.com/antlr/antlr4
-- asciidoctor 3.0.4, licensed under MIT
-	Copyright (c) 2019 Dan Allen, Guillaume Grossetie, Anthonny Querouil and the Asciidoctor Project
-	Source: https://github.com/asciidoctor/asciidoctor.js
-- asciidoctor-highlight.js 0.4.0, licensed under MIT
-	Copyright 2018-2020 Jakub Jirutka <jakub@jirutka.cz>
-	Source: https://github.com/jirutka/asciidoctor-highlight.js/
-- @babel/core 7.28.5, licensed under MIT
+- @babel/core 8.0.1, licensed under MIT
 	Copyright (c) 2014-present Sebastian McKenzie and other contributors
 	Source: https://github.com/babel/babel
-- babel-loader 9.2.1, licensed under MIT
-	Copyright (c) 2014-2019 Luis Couto <hello@luiscouto.pt>
-	Source: https://github.com/babel/babel-loader
-- @babel/preset-env 7.28.5, licensed under MIT
+- @babel/preset-env 8.0.2, licensed under MIT
 	Copyright (c) 2014-present Sebastian McKenzie and other contributors
 	Source: https://github.com/babel/babel
-- @com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-build-tool 7.0.0, licensed under EUPL v1.2
+- @com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-build-tool 7.0.1, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-core 7.0.0, licensed under EUPL v1.2
+- @com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-core 7.0.1, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @com.mgmtp.a12.base/base-model-api 30.0.1, licensed under EUPL v1.2
+- @com.mgmtp.a12.base/base-model-api 30.0.2, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
 - @com.mgmtp.a12.devtools/build-tools 1.1.2, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @com.mgmtp.a12.devtools/eslint-config 3.1.2, licensed under EUPL v1.2
+- @com.mgmtp.a12.devtools/eslint-config 4.0.0, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
 - @com.mgmtp.a12.devtools/prettier-config 1.1.1, licensed under EUPL v1.2
@@ -56,43 +42,90 @@ The following third-party components are included in this distribution:
 - @com.mgmtp.a12.devtools/tsconfig 2.0.1, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @com.mgmtp.a12.kernel/kernel-md-facade 31.0.0-rc.1, licensed under EUPL v1.2
+- @com.mgmtp.a12.kernel/kernel-md-facade 31.1.1, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
 - @com.mgmtp.a12.utils/utils-collections 7.0.1, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @com.mgmtp.a12.utils/utils-localization 8.0.1, licensed under EUPL v1.2
+- @com.mgmtp.a12.utils/utils-localization 8.0.2, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @com.mgmtp.a12.utils/utils-localization-react 8.0.1, licensed under EUPL v1.2
+- @com.mgmtp.a12.utils/utils-localization-react 8.0.2, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @com.mgmtp.a12.utils/utils-logging 7.0.1, licensed under EUPL v1.2
+- @com.mgmtp.a12.utils/utils-logging 7.0.2, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @com.mgmtp.a12.widgets/widgets-core 39.0.0-rc.1, licensed under EUPL v1.2
+- @com.mgmtp.a12.widgets/widgets-core 39.0.3, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- dompurify 3.2.6, licensed under Apache-2.0
+- @eslint/compat 2.1.0, licensed under Apache-2.0
+	Source: https://github.com/eslint/rewrite/tree/main/packages/compat
+- @rsbuild/core 1.6.2, licensed under MIT
+	Copyright (c) 2023-present Bytedance, Inc. and its affiliates.
+	Source: https://github.com/web-infra-dev/rsbuild
+- @rsbuild/plugin-react 1.4.2, licensed under MIT
+	Copyright (c) 2023-present Bytedance, Inc. and its affiliates
+	Source: https://github.com/web-infra-dev/rsbuild
+- @types/lodash 4.17.15, licensed under MIT
+	Copyrights are respective of each contributor listed at the beginning of each definition file (DefinitelyTyped)
+	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+- @types/marked 4.3.2, licensed under MIT
+	Copyrights are respective of each contributor listed at the beginning of each definition file
+	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+- @types/node 22.19.10, licensed under MIT
+	Copyright Node.js contributors
+	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+- @types/object-hash 3.0.6, licensed under MIT
+	Copyrights are respective of each contributor listed at the beginning of each definition file
+	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+- @types/react 19.2.7, licensed under MIT
+	Copyrights are respective of each contributor listed at the beginning of each definition file.
+	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+- @types/react-dom 19.2.3, licensed under MIT
+	Copyrights are respective of each contributor listed at the beginning of each definition file
+	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+- @types/react-router-dom 5.3.3, licensed under MIT
+	Copyrights are respective of each contributor listed at the beginning of each definition file
+	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+- @types/react-syntax-highlighter 15.5.13, licensed under MIT
+	Copyrights are respective of each contributor listed at the beginning of each definition file
+	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+- @types/sinon 17.0.3, licensed under MIT
+	Copyrights are respective of each contributor listed at the beginning of each definition file
+	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+- @vitest/coverage-v8 4.1.9, licensed under MIT
+	Copyright (c) 2021-Present VoidZero Inc. and Vitest contributors
+	Source: https://github.com/vitest-dev/vitest
+- @vitest/ui 4.1.9, licensed under MIT
+	Copyright (c) 2021-Present VoidZero Inc. and Vitest contributors
+	Source: https://github.com/vitest-dev/vitest
+- antlr4 4.13.2, licensed under BSD-3-Clause
+	Copyright (c) 2012-2022 The ANTLR Project
+	Source: https://github.com/antlr/antlr4
+- asciidoctor 3.0.4, licensed under MIT
+	Copyright (C) 2014-2020 Dan Allen, Guillaume Grossetie, Anthonny Quérouil and the Asciidoctor Project
+	Source: https://github.com/asciidoctor/asciidoctor.js
+- babel-loader 10.1.1, licensed under MIT
+	Copyright (c) 2014-2019 Luis Couto <hello@luiscouto.pt>
+	Source: https://github.com/babel/babel-loader
+- dompurify 3.4.11, licensed under Apache-2.0
 	Copyright 2025 Dr.-Ing. Mario Heiderich, Cure53
 	Source: https://github.com/cure53/DOMPurify
-- eslint 9.39.1, licensed under MIT
+- eslint 10.6.0, licensed under MIT
 	Copyright OpenJS Foundation and other contributors, <www.openjsf.org>
 	Source: https://github.com/eslint/eslint
 - eslint-plugin-notice 1.0.0, licensed under MIT
 	Copyright (c) 2017 Nick Deis
 	Source: https://github.com/nickdeis/eslint-plugin-notice
-- eslint-plugin-perfectionist 5.8.0, licensed under MIT
+- eslint-plugin-perfectionist 5.9.1, licensed under MIT
 	Copyright 2023 Azat S. <to@azat.io>
 	Source: https://github.com/azat-io/eslint-plugin-perfectionist
-- eslint-plugin-unused-imports 4.3.0, licensed under MIT
+- eslint-plugin-unused-imports 4.4.1, licensed under MIT
 	Copyright (c) 2022 Mikkel Holmer Pedersen
 	Source: https://github.com/sweepline/eslint-plugin-unused-imports
-- highlight.js 11.11.1, licensed under BSD-3-Clause
-	Copyright (c) 2006, Ivan Sagalaev.
-	Source: https://github.com/highlightjs/highlight.js
-- lodash 4.17.21, licensed under MIT
+- lodash 4.18.1, licensed under MIT
 	Copyright OpenJS Foundation and other contributors <https://openjsf.org/>
 	Source: https://github.com/lodash/lodash
 - lz-string 1.5.0, licensed under MIT
@@ -110,36 +143,30 @@ The following third-party components are included in this distribution:
 - object-hash 3.0.0, licensed under MIT
 	Copyright (c) 2014 object-hash contributors
 	Source: https://github.com/puleos/object-hash
-- prettier 3.4.2, licensed under MIT
-	Copyright © James Long and contributors
-	Source: https://github.com/prettier/prettier
 - prettier 3.6.2, licensed under MIT
 	Copyright © James Long and contributors
 	Source: https://github.com/prettier/prettier
-- react 19.2.3, licensed under MIT
+- prettier 3.4.2, licensed under MIT
+	Copyright © James Long and contributors
+	Source: https://github.com/prettier/prettier
+- react 19.2.6, licensed under MIT
 	Copyright (c) Meta Platforms, Inc. and affiliates
 	Source: https://github.com/facebook/react
 - react-dnd 16.0.1, licensed under MIT
 	Copyright (c) 2016 Dan Abramov
 	Source: https://github.com/facebook/react
-- react-dom 19.2.3, licensed under MIT
+- react-dom 19.2.6, licensed under MIT
 	Copyright (c) Meta Platforms, Inc. and affiliates
 	Source: https://github.com/facebook/react
 - react-router-dom 5.3.4, licensed under MIT
 	Copyright (c) React Training 2015-2019 and Copyright (c) Remix Software 2020-2022
 	Source: https://github.com/remix-run/react-router
-- react-syntax-highlighter 15.6.1, licensed under MIT
+- react-syntax-highlighter 16.1.1, licensed under MIT
 	Copyright (c) 2019 Conor Hastings
 	Source: https://github.com/react-syntax-highlighter/react-syntax-highlighter
 - rimraf 5.0.10, licensed under ISC
 	Copyright (c) 2011-2023 Isaac Z. Schlueter and Contributors
 	Source: https://github.com/isaacs/rimraf
-- @rsbuild/core 1.6.2, licensed under MIT
-	Copyright (c) 2023-present Bytedance, Inc. and its affiliates.
-	Source: https://github.com/web-infra-dev/rsbuild
-- @rsbuild/plugin-react 1.4.2, licensed under MIT
-	Copyright (c) 2023-present Bytedance, Inc. and its affiliates
-	Source: https://github.com/web-infra-dev/rsbuild
 - sinon 17.0.2, licensed under BSD-3-Clause
 	Copyright (c) 2010-2017, Christian Johansen, christian@cjohansen.no
 	Source: https://github.com/sinonjs/sinon
@@ -149,7 +176,7 @@ The following third-party components are included in this distribution:
 - ts-morph 19.0.0, licensed under MIT
 	Copyright (c) 2017-2023 David Sherret
 	Source: https://github.com/dsherret/ts-morph
-- typedoc 0.28.18, licensed under Apache-2.0
+- typedoc 0.28.19, licensed under Apache-2.0
 	Copyright (c) 2020 Oliver Nightingale
 	Source: https://github.com/TypeStrong/TypeDoc
 - typemoq 2.1.0, licensed under MIT
@@ -158,61 +185,27 @@ The following third-party components are included in this distribution:
 - typescript 6.0.2, licensed under Apache-2.0
 	Copyright (c) Microsoft Corporation
 	Source: https://github.com/microsoft/TypeScript
-- @types/lodash 4.17.15, licensed under MIT
-	Copyrights are respective of each contributor listed at the beginning of each definition file
-	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
-- @types/marked 4.3.2, licensed under MIT
-	Copyrights are respective of each contributor listed at the beginning of each definition file
-	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
-- @types/node 22.19.10, licensed under MIT
-	Copyright Node.js contributors
-	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
-- @types/object-hash 3.0.6, licensed under MIT
-	Copyrights are respective of each contributor listed at the beginning of each definition file
-	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
-- @types/react 19.2.7, licensed under MIT
-	Copyrights are respective of each contributor listed at the beginning of each definition file
-	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
-- @types/react-dom 19.2.3, licensed under MIT
-	Copyrights are respective of each contributor listed at the beginning of each definition file
-	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
-- @types/react-router-dom 5.3.3, licensed under MIT
-	Copyrights are respective of each contributor listed at the beginning of each definition file
-	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
-- @types/react-syntax-highlighter 15.5.13, licensed under MIT
-	Copyrights are respective of each contributor listed at the beginning of each definition file
-	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
-- @types/sinon 17.0.3, licensed under MIT
-	Copyrights are respective of each contributor listed at the beginning of each definition file
-	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
-- vitest 4.0.7, licensed under MIT
+- vite 8.1.0, licensed under MIT
+	Copyright (c) 2019-present, VoidZero Inc. and Vite contributors
+	Source: https://github.com/vitejs/vite
+- vitest 4.1.9, licensed under MIT
 	Copyright (c) 2021-Present VoidZero Inc. and Vitest contributors
 	Source: https://github.com/vitest-dev/vitest
-- @vitest/coverage-v8 4.0.7, licensed under MIT
-	Copyright (c) 2021-Present VoidZero Inc. and Vitest contributors
-	Source: https://github.com/vitest-dev/vitest
-- @vitest/ui 4.0.7, licensed under MIT
-	Copyright (c) 2021-Present VoidZero Inc. and Vitest contributors
-	Source: https://github.com/vitest-dev/vitest
-- webpack 5.103.0, licensed under MIT
+- webpack 5.108.1, licensed under MIT
 	Copyright JS Foundation and other contributors
 	Source: https://github.com/webpack/webpack
 - webpack-cli 5.1.4, licensed under MIT
 	Copyright JS Foundation and other contributors
 	Source: https://github.com/webpack/webpack-cli
-
-- gradle wrapper, licensed under Apache-2.0
+- org.gradle/gradle-wrapper 9.6.1, licensed under Apache-2.0
 	Copyright © 2015-2021 the original authors
 	Source: https://github.com/gradle/gradle/
-- com.mgmtp.a12.kernel/kernel-tool-model-migration catalog, licensed under EUPL v1.2
-	Copyright (C) 2012-2026 mgm technology partners GmbH
-	Source: https://github.com/mgm-tp
 
 Code snippets of the following projects have been used in this distribution:
 
 - wesleytodd/setprototypeof 1.2.0, licensed under ISC
-	Copyright (c) 2015, Wes Todd
-	Source: https://github.com/wesleytodd/setprototypeof
+    Copyright (c) 2015, Wes Todd
+    Source: https://github.com/wesleytodd/setprototypeof
 
 
 License Texts
@@ -233,3 +226,4 @@ respective licenses. For details, see the file LICENSE.
 owners.
 
 End of THIRD_PARTY_NOTICES
+
