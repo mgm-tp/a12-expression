@@ -15,19 +15,13 @@ Component Overview
 
 The following third-party components are included in this distribution:
 
-- @babel/core 8.0.1, licensed under MIT
-	Copyright (c) 2014-present Sebastian McKenzie and other contributors
-	Source: https://github.com/babel/babel
-- @babel/preset-env 8.0.2, licensed under MIT
-	Copyright (c) 2014-present Sebastian McKenzie and other contributors
-	Source: https://github.com/babel/babel
-- @com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-build-tool 7.0.1, licensed under EUPL v1.2
+- @com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-build-tool 7.1.0, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-core 7.0.1, licensed under EUPL v1.2
+- @com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-core 7.1.0, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @com.mgmtp.a12.base/base-model-api 30.0.2, licensed under EUPL v1.2
+- @com.mgmtp.a12.base/base-model-api 30.1.0, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
 - @com.mgmtp.a12.devtools/build-tools 1.1.2, licensed under EUPL v1.2
@@ -42,22 +36,22 @@ The following third-party components are included in this distribution:
 - @com.mgmtp.a12.devtools/tsconfig 2.0.1, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @com.mgmtp.a12.kernel/kernel-md-facade 31.1.1, licensed under EUPL v1.2
+- @com.mgmtp.a12.kernel/kernel-md-facade 31.3.0, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
 - @com.mgmtp.a12.utils/utils-collections 7.0.1, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @com.mgmtp.a12.utils/utils-localization 8.0.2, licensed under EUPL v1.2
+- @com.mgmtp.a12.utils/utils-localization 8.1.0, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @com.mgmtp.a12.utils/utils-localization-react 8.0.2, licensed under EUPL v1.2
+- @com.mgmtp.a12.utils/utils-localization-react 8.1.0, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @com.mgmtp.a12.utils/utils-logging 7.0.2, licensed under EUPL v1.2
+- @com.mgmtp.a12.utils/utils-logging 7.1.0, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @com.mgmtp.a12.widgets/widgets-core 39.0.3, licensed under EUPL v1.2
+- @com.mgmtp.a12.widgets/widgets-core 39.1.0, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
 - @eslint/compat 2.1.0, licensed under Apache-2.0
@@ -68,14 +62,20 @@ The following third-party components are included in this distribution:
 - @rsbuild/plugin-react 1.4.2, licensed under MIT
 	Copyright (c) 2023-present Bytedance, Inc. and its affiliates
 	Source: https://github.com/web-infra-dev/rsbuild
+- @types/big.js 7.0.0, licensed under MIT
+	Copyrights are respective of each contributor listed at the beginning of each definition file
+	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
 - @types/lodash 4.17.15, licensed under MIT
 	Copyrights are respective of each contributor listed at the beginning of each definition file (DefinitelyTyped)
+	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+- @types/luxon 3.7.5, licensed under MIT
+	Copyrights are respective of each contributor listed at the beginning of each definition file
 	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
 - @types/marked 4.3.2, licensed under MIT
 	Copyrights are respective of each contributor listed at the beginning of each definition file
 	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
 - @types/node 22.19.10, licensed under MIT
-	Copyright Node.js contributors
+	Copyrights are respective of each contributor listed at the beginning of each definition file.
 	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
 - @types/object-hash 3.0.6, licensed under MIT
 	Copyrights are respective of each contributor listed at the beginning of each definition file
@@ -107,10 +107,7 @@ The following third-party components are included in this distribution:
 - asciidoctor 3.0.4, licensed under MIT
 	Copyright (C) 2014-2020 Dan Allen, Guillaume Grossetie, Anthonny Quérouil and the Asciidoctor Project
 	Source: https://github.com/asciidoctor/asciidoctor.js
-- babel-loader 10.1.1, licensed under MIT
-	Copyright (c) 2014-2019 Luis Couto <hello@luiscouto.pt>
-	Source: https://github.com/babel/babel-loader
-- dompurify 3.4.11, licensed under Apache-2.0
+- dompurify 3.4.17, licensed under Apache-2.0
 	Copyright 2025 Dr.-Ing. Mario Heiderich, Cure53
 	Source: https://github.com/cure53/DOMPurify
 - eslint 10.6.0, licensed under MIT
@@ -191,21 +188,9 @@ The following third-party components are included in this distribution:
 - vitest 4.1.9, licensed under MIT
 	Copyright (c) 2021-Present VoidZero Inc. and Vitest contributors
 	Source: https://github.com/vitest-dev/vitest
-- webpack 5.108.1, licensed under MIT
-	Copyright JS Foundation and other contributors
-	Source: https://github.com/webpack/webpack
-- webpack-cli 5.1.4, licensed under MIT
-	Copyright JS Foundation and other contributors
-	Source: https://github.com/webpack/webpack-cli
-- org.gradle/gradle-wrapper 9.6.1, licensed under Apache-2.0
-	Copyright © 2015-2021 the original authors
-	Source: https://github.com/gradle/gradle/
-
-Code snippets of the following projects have been used in this distribution:
-
-- wesleytodd/setprototypeof 1.2.0, licensed under ISC
-    Copyright (c) 2015, Wes Todd
-    Source: https://github.com/wesleytodd/setprototypeof
+- org.antlr/antlr4-runtime 4.13.2, licensed under BSD-3-Clause
+	Copyright (c) 2012-2017 The ANTLR Project
+	Source: https://github.com/antlr/antlr4
 
 
 License Texts

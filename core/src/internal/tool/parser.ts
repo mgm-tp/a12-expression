@@ -30,8 +30,6 @@
  * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
  */
 
-import "./polyfill.js";
-
 import { ErrorListener } from "antlr4";
 
 import { noop } from "../utils/misc.js";
@@ -39,8 +37,10 @@ import { ExpressionParser } from "../parser.js";
 import { type ParsedExpression } from "../types.js";
 
 /**
- * An internal function that is used only by Form Engine consistency checker intentionally
- * @internal
+ * Parse an expression DSL string into a {@link ParsedExpression.RootNode}. Throws an
+ * Error carrying the first syntax error when the input does not parse.
+ *
+ * @public
  */
 export function parse(input: string): ParsedExpression.RootNode {
 	const syntaxErrorListener = new SyntaxErrorListener();

@@ -38,11 +38,15 @@ npm install @com.mgmtp.a12.expression/expression-core
 
 The following tools are required in order to build this repository:
 
-| Tool                        | Version |
-| --------------------------- | ------: |
-| [JDK](https://openjdk.org/) | `21/25` |
-| [Node](https://nodejs.org/) |  `22.x` |
-| [pnpm](https://pnpm.io/)    |  `10.x` |
+| Tool                          | Version |
+| ----------------------------- | ------: |
+| [JDK](https://openjdk.org/)   | `21/25` |
+| [Gradle](https://gradle.org/) |   `9.x` |
+| [Node](https://nodejs.org/)   |  `22.x` |
+| [pnpm](https://pnpm.io/)      |  `11.x` |
+
+This repository ships no Gradle wrapper, so a Gradle `9.x` installation on your `PATH` is
+required to build the Java artifacts.
 
 #### How to Build
 
@@ -52,7 +56,7 @@ Install all dependencies and link local packages:
 pnpm install
 ```
 
-Build all packages:
+Build all packages, TypeScript and Java:
 
 ```sh
 pnpm compile
@@ -60,7 +64,7 @@ pnpm compile
 
 #### How to Test
 
-Run unit tests in all packages:
+Run unit tests in all packages, TypeScript and Java:
 
 ```sh
 pnpm test

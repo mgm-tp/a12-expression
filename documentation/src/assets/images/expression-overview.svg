@@ -1,0 +1,108 @@
+<!--
+  Expression — introduction overview diagram (container level, hand-authored SVG).
+  Location: documentation/src/assets/images/expression-overview.svg
+  Embedded from documentation/src/0100_introduction.adoc as image::assets/images/expression-overview.svg[alt]
+
+  The one diagram in this set that shows internal flow, because the prose defines the three public
+  modules *by* their pipeline order. Everything else is composition and context only.
+
+  Owner-confirmed 2026-07-29 (Expression team, review round 1) with four corrections applied: the
+  Kernel facade supplies model types and navigation rather than documents; the field-value input no
+  longer implies the builder (both inputs now stop at the process boundary, and the prose says the
+  interpreter consumes the accessors); every library in the process is a peer dependency, not only
+  React; and the interpreter is where sanitized output is produced.
+  Description corrected 2026-09-11: ExpressionOutput renders through dangerouslySetInnerHTML; the
+  guarantee is that plainText is excluded from its properties (core/src/internal/output.tsx:42,79).
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 478" width="1180" height="478" role="img" aria-labelledby="t d" font-family="'Segoe UI', Inter, system-ui, sans-serif">
+  <title id="t">Expression overview</title>
+  <desc id="d">Expression is a small library inside an A12 client application — one browser process. It has three public modules along one pipeline: ExpressionBuilder parses an expression written in the Expression Language into a syntax tree; ExpressionInterpreter evaluates that tree using value and field accessors supplied by the calling code, formats the result with Markdown and sanitizes it with DOMPurify; and ExpressionOutput displays that HTML through dangerouslySetInnerHTML, with the interpreter's unsanitized plainText mode excluded from the component's properties, so the sink cannot be reached with unsanitized output. Expression never holds a document itself. The Kernel model facade, which runs in the same process, supplies Document Model types and model navigation, not document data. Further A12 libraries and the third-party libraries React and React DOM run in that process too; all of them are peer dependencies the consuming application provides. Project code may call the public modules directly. The output is sanitized read-only content, as React components for display.</desc>
+
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .zone  { font-size:11px; font-weight:600; letter-spacing:.09em; fill:#94a3b8 }
+      .card  { fill:#f8fafc; stroke:#cbd5e1; stroke-width:1 }
+      .block { fill:#ffffff; stroke:#cbd5e1; stroke-width:1 }
+      .lib   { fill:#eef4ff; stroke:#93b4e8; stroke-width:1 }
+      .tp    { fill:#f1f2f4; stroke:#a9b1bd; stroke-width:1 }
+      .own   { fill:#fffdf5; stroke:#d6b877; stroke-width:1; stroke-dasharray:5 3 }
+      .name  { font-size:14px; fill:#0f172a }
+      .libnm { font-size:14px; fill:#1e3a8a }
+      .tpnm  { font-size:14px; fill:#334155 }
+      .lead  { font-size:15px; font-weight:600; fill:#0f172a }
+      .sub   { font-size:12px; fill:#64748b }
+      .cap   { font-size:11px; fill:#64748b; font-style:italic }
+      .libcp { font-size:11px; fill:#3b6bb5; font-style:italic }
+      .band  { font-size:11px; font-weight:600; letter-spacing:.06em; fill:#94a3b8 }
+      .edge  { stroke:#64748b; stroke-width:1.4; fill:none; marker-end:url(#arw) }
+    </style>
+  </defs>
+
+  <!-- ── inputs ──────────────────────────────────────────────── -->
+  <text class="zone" x="24" y="84">WORKS ON</text>
+  <g class="card"><rect x="24" y="98" width="184" height="52" rx="8"/></g>
+  <text class="name" x="42" y="122">Expression</text>
+  <text class="cap"  x="42" y="140">written in the Expression Language</text>
+  <g class="card"><rect x="24" y="166" width="184" height="52" rx="8"/></g>
+  <text class="name" x="42" y="190">Field values</text>
+  <text class="cap"  x="42" y="208">via accessors the caller supplies</text>
+
+  <path class="edge" d="M208 124 C 238 124 236 152 264 152"/>
+  <path class="edge" d="M208 192 C 238 192 236 186 264 186"/>
+
+  <!-- ── the browser process ─────────────────────────────────── -->
+  <rect x="268" y="52" width="612" height="338" rx="14" fill="#fcfdfe" stroke="#94a3b8" stroke-width="1.5"/>
+  <text class="lead" x="292" y="86">A12 client application</text>
+  <text class="sub"  x="292" y="106">one browser process — Expression is a small library within it</text>
+
+  <text class="band" x="292" y="134">EXPRESSION — ONE PIPELINE</text>
+  <g class="block"><rect x="292" y="142" width="176" height="58" rx="8"/></g>
+  <text class="name" x="310" y="166">ExpressionBuilder</text>
+  <text class="cap"  x="310" y="184">parses to a syntax tree</text>
+  <g class="block"><rect x="484" y="142" width="176" height="58" rx="8"/></g>
+  <text class="name" x="502" y="166">ExpressionInterpreter</text>
+  <text class="cap"  x="502" y="184">emits sanitized HTML</text>
+  <g class="block"><rect x="676" y="142" width="176" height="58" rx="8"/></g>
+  <text class="name" x="694" y="166">ExpressionOutput</text>
+  <text class="cap"  x="694" y="184">displays the HTML safely</text>
+  <path class="edge" d="M468 171 H 482"/>
+  <path class="edge" d="M660 171 H 674"/>
+
+  <text class="band" x="292" y="230">IN THE SAME PROCESS</text>
+  <g class="lib"><rect x="292" y="238" width="176" height="52" rx="8"/></g>
+  <text class="libnm" x="310" y="262">Kernel</text>
+  <text class="libcp" x="310" y="279">model types and navigation</text>
+  <g class="lib"><rect x="484" y="238" width="176" height="52" rx="8"/></g>
+  <text class="libnm" x="502" y="262">Further A12 libraries</text>
+  <text class="libcp" x="502" y="279">listed under Artifacts</text>
+  <g class="tp"><rect x="676" y="238" width="176" height="52" rx="8"/></g>
+  <text class="tpnm" x="694" y="262">React, React DOM</text>
+  <text class="cap"  x="694" y="279">for displaying the output</text>
+
+  <text class="cap" x="292" y="304">All of these are peer dependencies, provided by the consuming application.</text>
+
+  <g class="own"><rect x="292" y="314" width="560" height="46" rx="8"/></g>
+  <text class="name" x="310" y="336">Your project code</text>
+  <text class="cap"  x="310" y="352">may call the public modules directly</text>
+
+  <!-- ── output ──────────────────────────────────────────────── -->
+  <text class="zone" x="952" y="84">PRODUCES</text>
+  <g class="card"><rect x="952" y="98" width="204" height="52" rx="8"/></g>
+  <text class="name" x="970" y="122">Sanitized output</text>
+  <text class="cap"  x="970" y="140">read-only React components</text>
+  <path class="edge" d="M880 171 C 916 171 916 124 950 124"/>
+
+  <!-- ── legend ──────────────────────────────────────────────── -->
+  <g class="block"><rect x="268" y="422" width="14" height="14" rx="3"/></g>
+  <text class="cap" x="290" y="433">Expression</text>
+  <g class="lib"><rect x="376" y="422" width="14" height="14" rx="3"/></g>
+  <text class="cap" x="398" y="433">A12 libraries it builds on</text>
+  <g class="tp"><rect x="546" y="422" width="14" height="14" rx="3"/></g>
+  <text class="cap" x="568" y="433">third-party libraries</text>
+  <g class="own"><rect x="700" y="422" width="14" height="14" rx="3"/></g>
+  <text class="cap" x="722" y="433">the project's own code</text>
+  <text class="cap" x="268" y="456">Composition and context only, with one exception: the pipeline order is shown because the three public modules are defined by it.</text>
+</svg>

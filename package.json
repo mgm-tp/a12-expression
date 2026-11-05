@@ -3,8 +3,8 @@
 	"type": "module",
 	"private": true,
 	"author": "mgm technology partners",
-	"version": "3.0.1",
-	"a12Version": "2026.06-ext1",
+	"version": "3.1.0",
+	"a12Version": "2026.06-ext2",
 	"scripts": {
 		"clean": "pnpm --parallel clean",
 		"compile": "pnpm -r --sequential compile",

@@ -1,14 +1,14 @@
 {
 	"name": "@com.mgmtp.a12.expression/expression-showcase",
 	"private": true,
-	"version": "3.0.1",
+	"version": "3.1.0",
 	"type": "module",
 	"description": "Expression showcase",
 	"scripts": {
 		"clean": "rimraf lib dist/** src/generated/**",
 		"compile": "pnpm --sequential \"/compile:/\"",
 		"compile:patch-antlr": "node ../core/scripts/patch-antlr-types.js ./node_modules",
-		"compile:language": "antlr4-buildtool runBuildToolWithSingleGrammarFileSupport --config=.antlrrc.json --gradle-wrapper-path=..",
+		"compile:language": "antlr4-buildtool runBuildToolWithSingleGrammarFileSupport --config=.antlrrc.json",
 		"compile:typescript": "tsc",
 		"compile:production": "rsbuild build",
 		"start": "rsbuild dev"
@@ -41,7 +41,9 @@
 		"@com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-build-tool": "catalog:a12",
 		"@rsbuild/core": "^1.6.1",
 		"@rsbuild/plugin-react": "^1.4.1",
+		"@types/big.js": "^7.0.0",
 		"@types/lodash": "^4.17.1",
+		"@types/luxon": "^3.7.4",
 		"@types/node": "^22.18.0",
 		"@types/object-hash": "^3.0.6",
 		"@types/react": "^19.2.6",

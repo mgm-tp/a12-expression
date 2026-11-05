@@ -51,6 +51,10 @@ export const ExpressionInterpreter = {
 				? ExpressionInterpreter.formatNodes(parameters.expressionTree.children, parameters)
 				: "";
 
+		if (parameters.plainText) {
+			return result;
+		}
+
 		const sanitizedResult = result !== null ? DOMPurify.sanitize(marked.parse(result)) : "";
 
 		/**
@@ -89,6 +93,8 @@ export const ExpressionInterpreter = {
 		if (!fieldText) {
 			return "";
 		} else if (parameters.ignoreFieldTextPatterns?.some((pattern) => pattern === fieldText)) {
+			return fieldText;
+		} else if (parameters.plainText) {
 			return fieldText;
 		} else {
 			// Escape all chars expect A-Za-z0-9
@@ -177,7 +183,7 @@ export const ExpressionInterpreter = {
 	formatNode(node: Expression.ChildNode, parameters: ExpressionInterpreter.Parameters): string {
 		switch (node.type) {
 			case "token":
-				return ExpressionInterpreter.formatToken(node);
+				return ExpressionInterpreter.formatToken(node, parameters.plainText);
 			case "group":
 				return ExpressionInterpreter.formatGroup(node, parameters);
 			case "case":
@@ -199,9 +205,12 @@ export const ExpressionInterpreter = {
 	},
 
 	/** @internal */
-	formatToken(node: Expression.TokenNode): string {
+	formatToken(node: Expression.TokenNode, plainText?: boolean): string {
 		switch (node.name) {
 			case "newline":
+				if (plainText) {
+					return "\n";
+				}
 				/**
 				 * A line ending (not in a code span or HTML tag) that is preceded by
 				 * two or more spaces and does not occur at the end of a block
@@ -270,5 +279,18 @@ export namespace ExpressionInterpreter {
 		 * @default false
 		 */
 		readonly noMarkup?: boolean;
+
+		/**
+		 * Returns the result as raw text: no HTML entity escaping, no markdown
+		 * parsing, no DOMPurify sanitization. Takes precedence over `noMarkup`.
+		 *
+		 * SECURITY: the output is unsanitized. It MUST only be rendered into a
+		 * text context that escapes on the consumer side (e.g. a React text node
+		 * or a controlled input `value`), never into an HTML sink such as
+		 * `dangerouslySetInnerHTML` — doing so would enable stored XSS via
+		 * untrusted field values.
+		 * @default false
+		 */
+		readonly plainText?: boolean;
 	}
 }

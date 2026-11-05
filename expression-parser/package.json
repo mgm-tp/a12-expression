@@ -1,0 +1,15 @@
+{
+	"name": "@com.mgmtp.a12.expression/expression-parser",
+	"private": true,
+	"version": "3.1.0",
+	"author": "mgm technology partners",
+	"license": "(EUPL-1.2 OR LicenseRef-commercial)",
+	"description": "Gradle entry points for the native Java expression parser",
+	"type": "module",
+	"scripts": {
+		"gradle": "node ../gradle.js",
+		"clean": "pnpm gradle :expression-parser:clean",
+		"compile": "pnpm gradle :expression-parser:assemble",
+		"test": "pnpm gradle :expression-parser:test"
+	}
+}

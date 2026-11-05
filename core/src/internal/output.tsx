@@ -35,7 +35,11 @@ import * as React from "react";
 import { ExpressionInterpreter } from "./interpreter.js";
 
 export namespace ExpressionOutput {
-	export interface Props extends ExpressionInterpreter.Parameters {
+	/**
+	 * `plainText` is structurally forbidden: this component renders via
+	 * `dangerouslySetInnerHTML` and must never receive unsanitized output.
+	 */
+	export interface Props extends Omit<ExpressionInterpreter.Parameters, "plainText"> {
 		readonly className?: string;
 		readonly asSpan?: boolean;
 	}

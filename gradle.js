@@ -30,37 +30,17 @@
  * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
  */
 
-import Path from "path";
+import Process from "node:process";
+import ChildProcess from "node:child_process";
 
-const __dirname = import.meta.dirname;
-
-export default {
-	target: "es5",
-	mode: "development",
-	entry: Path.join(__dirname, "lib", "internal", "tool", "parser.js"),
-	devtool: false,
-	resolve: {
-		alias: {
-			antlr4: Path.resolve(__dirname, "node_modules/antlr4/dist/antlr4.web.cjs")
-		}
-	},
-	module: {
-		rules: [
-			{
-				test: /\.(js|cjs)$/,
-				use: {
-					loader: "babel-loader",
-					// The bundle is evaluated by Nashorn (ES5.1), so the target must be
-					// explicit: preset-env defaults change between Babel majors.
-					options: { presets: [["@babel/preset-env", { targets: { ie: "11" } }]] }
-				}
-			}
-		]
-	},
-	output: {
-		path: Path.join(__dirname, "dist"),
-		filename: "parser.js",
-		library: { name: "Parser", type: "var" },
-		chunkFormat: "commonjs"
-	}
-};
+// This repo carries no Gradle wrapper -- CI and local builds both take gradle from PATH.
+const child = ChildProcess.spawn("gradle", Process.argv.slice(2), {
+	stdio: "inherit",
+	shell: Process.platform === "win32"
+});
+child.on("error", (error) => {
+	// eslint-disable-next-line no-console
+	console.error("Failed to start Gradle:", error);
+	Process.exit(1);
+});
+child.on("exit", (code) => Process.exit(code ?? 1));

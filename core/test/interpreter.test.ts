@@ -42,7 +42,7 @@ import {
 	defaultLocalizerFactory
 } from "@com.mgmtp.a12.utils/utils-localization";
 
-import { Expression } from "../src/index.js";
+import { Expression, type ExpressionOutput } from "../src/index.js";
 import { DocumentModelHelpers } from "./utils/document-model-utils.js";
 import { ExpressionInterpreter as Interpreter } from "../src/internal/interpreter.js";
 
@@ -125,12 +125,10 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 				expect(interpreterStub.formatString.notCalled).toBeTruthy();
 
 				expect(interpreterStub.formatToken.calledOnce).toBeTruthy();
-				expect(
-					interpreterStub.formatToken.calledWithExactly({
-						type: Expression.NodeType.TOKEN,
-						name: Expression.TokenNodeType.NEW_LINE
-					})
-				).toBeTruthy();
+				expect(interpreterStub.formatToken.args[0][0]).toStrictEqual({
+					type: Expression.NodeType.TOKEN,
+					name: Expression.TokenNodeType.NEW_LINE
+				});
 			});
 
 			it("will return the return value of `formatString` directly if a string node is passed", () => {
@@ -1231,6 +1229,118 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 				expect(interpreterStub.formatToken.notCalled).toBeTruthy();
 
 				expect(interpreterStub.formatNodes.notCalled).toBeTruthy();
+			});
+		});
+
+		describe("format with `plainText` option", () => {
+			function parameters(
+				children: Expression.ChildNode[],
+				overrides?: Partial<Interpreter.Parameters>
+			): Interpreter.Parameters {
+				return {
+					expressionTree: { type: Expression.NodeType.ROOT, children },
+					rootPath: [],
+					fieldFormatter: () => "",
+					valueGetter: () => undefined,
+					documentModel: {} as DocumentModel,
+					localizer: defaultLocalizerFactory({ locale: { language: "en", country: "US" } }),
+					plainText: true,
+					...overrides
+				};
+			}
+
+			it("returns field text verbatim without HTML entity escaping", () => {
+				const result = Interpreter.format(
+					parameters([{ type: Expression.NodeType.FIELD, name: "CompanyName" }], {
+						fieldFormatter: () => "Allianz Global Corporate & Specialty SE"
+					})
+				);
+
+				expect(result).toEqual("Allianz Global Corporate & Specialty SE");
+			});
+
+			it("returns string literals verbatim without markdown encoding", () => {
+				const result = Interpreter.format(parameters([{ type: Expression.NodeType.STRING, content: " & " }]));
+
+				expect(result).toEqual(" & ");
+			});
+
+			it("does not interpret markdown", () => {
+				const result = Interpreter.format(parameters([{ type: Expression.NodeType.STRING, content: "**ABC**" }]));
+
+				expect(result).toEqual("**ABC**");
+			});
+
+			it("keeps line breaks in field text as raw newlines instead of <br /> tags", () => {
+				const result = Interpreter.format(
+					parameters([{ type: Expression.NodeType.FIELD, name: "anyName" }], {
+						fieldFormatter: () => "line1\nline2"
+					})
+				);
+
+				expect(result).toEqual("line1\nline2");
+			});
+
+			it("renders `newline` tokens as raw line breaks without markdown hard-break spaces", () => {
+				const result = Interpreter.format(
+					parameters([
+						{ type: Expression.NodeType.STRING, content: "a" },
+						{ type: Expression.NodeType.TOKEN, name: Expression.TokenNodeType.NEW_LINE },
+						{ type: Expression.NodeType.STRING, content: "b" }
+					])
+				);
+
+				expect(result).toEqual("a\nb");
+			});
+
+			it("renders `newparagraph` tokens as raw double line breaks", () => {
+				const result = Interpreter.format(
+					parameters([
+						{ type: Expression.NodeType.STRING, content: "a" },
+						{ type: Expression.NodeType.TOKEN, name: Expression.TokenNodeType.NEW_PARAGRAPH },
+						{ type: Expression.NodeType.STRING, content: "b" }
+					])
+				);
+
+				expect(result).toEqual("a\n\nb");
+			});
+
+			it("returns HTML-special field content verbatim (unsanitized by contract, text-sink only)", () => {
+				const payload = '<img src=x onerror=alert(1)> & "quotes"';
+				const result = Interpreter.format(
+					parameters([{ type: Expression.NodeType.FIELD, name: "anyName" }], {
+						fieldFormatter: () => payload
+					})
+				);
+
+				expect(result).toEqual(payload);
+			});
+
+			it("does not affect the default mode: field content is still escaped and sanitized", () => {
+				const result = Interpreter.format(
+					parameters([{ type: Expression.NodeType.FIELD, name: "anyName" }], {
+						plainText: undefined,
+						fieldFormatter: () => "<img src=x onerror=alert(1)>"
+					})
+				);
+
+				expect(result).not.toContain("<img");
+				expect(result).toContain("&lt;img");
+			});
+
+			it("takes precedence over `noMarkup` without truncating the last character", () => {
+				const result = Interpreter.format(
+					parameters([{ type: Expression.NodeType.STRING, content: "abc" }], { noMarkup: true })
+				);
+
+				expect(result).toEqual("abc");
+			});
+
+			it("is structurally forbidden on `ExpressionOutput.Props` (dangerouslySetInnerHTML sink)", () => {
+				type PropsAcceptPlainText = "plainText" extends keyof ExpressionOutput.Props ? true : false;
+				const guard: PropsAcceptPlainText = false;
+
+				expect(guard).toBe(false);
 			});
 		});
 	});

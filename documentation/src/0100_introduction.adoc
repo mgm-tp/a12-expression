@@ -1,4 +1,4 @@
-//// 
+////
 SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
 Copyright (c) 2012-2026 mgm technology partners GmbH
 Dual License
@@ -9,16 +9,86 @@ You may redistribute and/or modify this file under the terms of the European Uni
 Alternatively, you may obtain a commercial license from mgm technology partners GmbH, that permits use of this software under different terms (including support and maintenance services).
 
 Please contact a12-license@mgm-tp.com for more information.
-    
+
 You must select and comply with exactly one of the above license options.
 
 Warranty Disclaimer (applies to either option)
-THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND, WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS. 
+THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND, WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
 ////
 [#introduction]
 == Introduction
 
-Expressions are a solution for displaying field values as read-only information.
-Besides single values, e.g. for read-only table cells in Form Repeats, they can also be used to create complex composites.
-For example, it is possible to merge multiple field values into a single cell or to add formatting instructions.
-For this purpose, an Expression can be defined using a specific syntax described below.
+[#functionality]
+=== Functionality
+
+Expression provides the A12 Expression Language and its interpretation engine for displaying field values as read-only information.
+An expression can render a single field value or a composite: it merges several field values into one output, formats them with Markdown, resolves multilingual text values, traverses groups, repeatable ones with a delimiter between the repetitions, and selects content by comparing a field value with a string literal for equality or inequality, which is a comparison of those two kinds rather than a general condition.
+Expressions are authored in models — Form Models and Overview Models — and can equally be built from application code; the usage chapters describe each surface.
+
+Expression does not edit field values — that is the Form Engine with its widgets — and it does not evaluate validation or computation rules:
+those are written in the Kernel Language, a different language authored in the Document Model and evaluated by the Kernel.
+The Expression Language and the Kernel Language are separate languages with separate purposes.
+
+[#architecture]
+=== Architecture
+
+Expression is a small client-side library with three public modules along its processing pipeline:
+`ExpressionBuilder` parses an expression string into an abstract syntax tree,
+`ExpressionInterpreter` evaluates that tree using value and field accessors supplied by the calling code,
+and `ExpressionOutput` displays the result.
+A fourth export, `Expression`, carries the syntax-tree node types and their guards.
+Document Model types and model navigation come from the Kernel model facade;
+Expression never holds a document itself — data reaches it only through those accessors.
+
+The interpreter produces sanitized output: it formats with Markdown and sanitizes the result with DOMPurify.
+`ExpressionOutput` renders that HTML through `dangerouslySetInnerHTML`, and the interpreter's unsanitized `plainText` mode is excluded from the component's properties, so the sink cannot be reached with unsanitized output.
+The public exports follow semantic versioning — breaking changes only in major releases, under the policy <<_breaking_change_management,Breaking Change Management>> states.
+Expression and everything it uses run inside the browser process of the client application, which also provides its platform context (see <<artifacts,Artifacts>>).
+The Expression Language grammar is single-sourced: the same grammar generates this library's parser and a JVM parser for server-side evaluation, published as an internal artifact that carries no stability guarantee.
+
+.Expression overview
+image::assets/images/expression-overview.svg[The three public modules of Expression along one pipeline, inside an A12 client application, with the Kernel model facade and React as peer dependencies]
+
+[#artifacts]
+=== Artifacts
+
+The package a project declares in its build:
+
+[cols="2,3"]
+|===
+| Artifact | Purpose
+
+| `expression-core` (npm, scope `@com.mgmtp.a12.expression`)
+| The Expression Language: builder, interpreter, and safe output display.
+|===
+
+`expression-core` declares its platform context as peer dependencies, provided by the consuming application:
+`kernel-md-facade`, `base-model-api`, `utils-localization`, React, and React DOM.
+
+[#technologies]
+=== Technologies
+
+* antlr4 — the generated parser of the Expression Language.
+* marked for the Markdown formatting, DOMPurify for sanitizing the result.
+* React for displaying the output — provided by the consuming application as a peer dependency.
+
+[#terminology]
+=== Terminology
+
+[cols="1,3"]
+|===
+| Term | Meaning
+
+| Expression
+| A definition, written in the Expression Language, that produces a read-only display value from one or more document fields.
+
+| Expression cell
+| A cell in a form repeat or an overview column whose content is produced by an expression.
+
+| Expression Language
+| The syntax for writing expressions.
+  Not to be confused with the Kernel Language, which defines validation and computation rules and is evaluated by the Kernel.
+
+| Expression output
+| The rendered result of an evaluated expression — React components ready for display.
+|===

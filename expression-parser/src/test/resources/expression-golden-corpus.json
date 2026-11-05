@@ -1,0 +1,128 @@
+[
+	{
+		"expression": "[firstName]",
+		"ast": { "type": "root", "children": [{ "type": "field", "name": "firstName" }] }
+	},
+	{
+		"expression": "\"plain\"",
+		"ast": { "type": "root", "children": [{ "type": "string", "content": "plain" }] }
+	},
+	{
+		"expression": "\n\n",
+		"ast": { "type": "root", "children": [{ "type": "token", "name": "newline" }] }
+	},
+	{
+		"expression": "\n\n\n",
+		"ast": { "type": "root", "children": [{ "type": "token", "name": "newparagraph" }] }
+	},
+	{
+		"expression": "kontext(address){[street] \", \" [city]}",
+		"ast": {
+			"type": "root",
+			"children": [
+				{
+					"type": "group",
+					"name": "address",
+					"delimiter": null,
+					"children": [
+						{ "type": "field", "name": "street" },
+						{ "type": "string", "content": ", " },
+						{ "type": "field", "name": "city" }
+					]
+				}
+			]
+		}
+	},
+	{
+		"expression": "kontext(items, delimiter = \"; \"){[name]}",
+		"ast": {
+			"type": "root",
+			"children": [
+				{
+					"type": "group",
+					"name": "items",
+					"delimiter": "; ",
+					"children": [{ "type": "field", "name": "name" }]
+				}
+			]
+		}
+	},
+	{
+		"expression": "case [gender] = \"m\" {\"Mr\"} case [gender] != \"f\" {\"Mrs\"}",
+		"ast": {
+			"type": "root",
+			"children": [
+				{
+					"type": "case",
+					"name": "gender",
+					"operation": "equal",
+					"content": "m",
+					"children": [{ "type": "string", "content": "Mr" }]
+				},
+				{
+					"type": "case",
+					"name": "gender",
+					"operation": "not_equal",
+					"content": "f",
+					"children": [{ "type": "string", "content": "Mrs" }]
+				}
+			]
+		}
+	},
+	{
+		"expression": "(en:\"Hello\",de:\"Hallo\")",
+		"ast": {
+			"type": "root",
+			"children": [
+				{
+					"type": "multilingualtext",
+					"children": [
+						{ "type": "text", "locale": "en", "text": "Hello" },
+						{ "type": "text", "locale": "de", "text": "Hallo" }
+					]
+				}
+			]
+		}
+	},
+	{
+		"expression": "kontext(outer){kontext(inner){[x]}}",
+		"ast": {
+			"type": "root",
+			"children": [
+				{
+					"type": "group",
+					"name": "outer",
+					"delimiter": null,
+					"children": [
+						{
+							"type": "group",
+							"name": "inner",
+							"delimiter": null,
+							"children": [{ "type": "field", "name": "x" }]
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"expression": "kontext(a){[x]}kontext(b){[y]}",
+		"ast": {
+			"type": "root",
+			"children": [
+				{
+					"type": "group",
+					"name": "a",
+					"delimiter": null,
+					"children": [{ "type": "field", "name": "x" }]
+				},
+				{
+					"type": "group",
+					"name": "b",
+					"delimiter": null,
+					"children": [{ "type": "field", "name": "y" }]
+				}
+			]
+		}
+	}
+]

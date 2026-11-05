@@ -107,7 +107,3 @@ Besides the `*ExpressionInterpreter.Parameters*`, `*ExpressionOutput*` component
 * `*className*`: the additional CSS class name.
 
 WARNING: Using formatted Expressions for any titles and/or labels will break link:/docs/PLASMA/accessibility/index.html[accessibility]!
-
-[NOTE]
-The Expression team also has the plan to use a better third-party library to render React components for this security reason
-even though the HTML is already sanitized by link:https://www.npmjs.com/package/dompurify[dompurify] library.

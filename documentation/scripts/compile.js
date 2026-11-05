@@ -78,6 +78,9 @@ async function buildDocs() {
 	handleAsciidoctorErrors(memoryLogger);
 
 	await Fs.cp(Config.typedocDir, Path.join(Config.buildDir, "assets", "generated", "typedoc"), { recursive: true });
+	await Fs.cp(Path.join(Config.assetsDir, "images"), Path.join(Config.buildDir, "assets", "images"), {
+		recursive: true
+	});
 }
 
 buildDocs()

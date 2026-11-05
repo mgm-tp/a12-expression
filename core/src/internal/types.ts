@@ -179,7 +179,7 @@ export namespace Expression {
 
 /**
  * Parsed expression node types.
- * @internal
+ * @public
  */
 export namespace ParsedExpression {
 	export interface RootNode extends Expression.RootNode {

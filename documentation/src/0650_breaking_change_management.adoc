@@ -32,6 +32,12 @@ Exports annotated `@experimental` may change in minor releases without being con
 Exports annotated `@internal` are not part of the public API and carry no stability guarantee.
 The public API surface is tracked via API Extractor (`index.api.md`); an unintended diff there signals an API change that must be classified.
 
+The `com.mgmtp.a12.expression:expression-parser` Java artifact is an internal artifact.
+It is not offered as a general-purpose parser for application code.
+It is not part of the public API surface and carries no stability guarantee, so changes to its
+types are never breaking changes in the sense of this document.
+Its published sources, Javadoc and SBOM do not make it a supported API.
+
 === Expression Language
 
 The Expression Language is itself a public contract: existing, valid expressions authored against a released version must keep evaluating with the same result.

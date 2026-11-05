@@ -1,13 +1,12 @@
 {
 	"name": "@com.mgmtp.a12.expression/expression-core",
-	"version": "3.0.1",
+	"version": "3.1.0",
 	"description": "Expression core",
 	"author": "mgm technology partners",
 	"license": "(EUPL-1.2 OR LicenseRef-commercial)",
 	"exports": "./lib/index.js",
 	"type": "module",
 	"files": [
-		"dist",
 		"patches",
 		"lib",
 		"src",
@@ -19,28 +18,27 @@
 		"licenses"
 	],
 	"scripts": {
-		"clean": "rimraf -g .antlr/** lib/** target/** dist/** src/**/generated/**",
+		"clean": "rimraf -g .antlr/** lib/** target/** src/**/generated/**",
 		"compile": "pnpm --sequential \"/compile:/\"",
 		"compile:patch-antlr": "node scripts/patch-antlr-types.js node_modules",
 		"compile:expression": "node scripts/compile-expression.js",
 		"compile:typescript": "tsc -b",
-		"compile:webpack": "webpack",
 		"start": "tsc -b --watch",
 		"test": "vitest run"
 	},
 	"dependencies": {
 		"antlr4": "4.13.2",
-		"dompurify": "^3.4.11",
+		"dompurify": "^3.4.17",
 		"marked": "^4.3.0"
 	},
 	"devDependencies": {
-		"@babel/core": "^8.0.1",
-		"@babel/preset-env": "^8.0.2",
 		"@com.mgmtp.a12.base/base-model-api": "catalog:a12",
 		"@com.mgmtp.a12.kernel/kernel-md-facade": "catalog:a12",
 		"@com.mgmtp.a12.utils/utils-collections": "catalog:a12",
 		"@com.mgmtp.a12.utils/utils-localization": "catalog:a12",
 		"@com.mgmtp.a12.utils/utils-logging": "catalog:a12",
+		"@types/big.js": "^7.0.0",
+		"@types/luxon": "^3.7.4",
 		"@types/marked": "^4.3.1",
 		"@types/node": "^22.18.0",
 		"@types/react": "^19.2.6",
@@ -48,7 +46,6 @@
 		"@types/sinon": "^17.0.3",
 		"@vitest/coverage-v8": "^4.1.9",
 		"@vitest/ui": "^4.1.9",
-		"babel-loader": "^10.1.1",
 		"react": "^19.2.6",
 		"react-dom": "^19.2.6",
 		"rimraf": "^5.0.5",
@@ -58,9 +55,7 @@
 		"typemoq": "^2.1.0",
 		"typescript": "catalog:dev",
 		"vite": "^8.1.0",
-		"vitest": "^4.1.9",
-		"webpack": "^5.108.1",
-		"webpack-cli": "^5.1.4"
+		"vitest": "^4.1.9"
 	},
 	"peerDependencies": {
 		"@com.mgmtp.a12.base/base-model-api": "catalog:a12ranges",

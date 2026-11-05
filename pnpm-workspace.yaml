@@ -17,15 +17,15 @@ patchedDependencies:
 
 catalogs:
   a12:
-    "@com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-build-tool": "^7.0.1"
-    "@com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-core": "^7.0.1"
-    "@com.mgmtp.a12.base/base-model-api": "^30.0.2"
+    "@com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-build-tool": "^7.1.0"
+    "@com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-core": "^7.1.0"
+    "@com.mgmtp.a12.base/base-model-api": "^30.1.0"
     "@com.mgmtp.a12.utils/utils-collections": "^7.0.1"
-    "@com.mgmtp.a12.kernel/kernel-md-facade": "^31.1.1"
-    "@com.mgmtp.a12.utils/utils-localization": "^8.0.2"
-    "@com.mgmtp.a12.utils/utils-localization-react": "^8.0.2"
-    "@com.mgmtp.a12.utils/utils-logging": "^7.0.2"
-    "@com.mgmtp.a12.widgets/widgets-core": "^39.0.3"
+    "@com.mgmtp.a12.kernel/kernel-md-facade": "^31.3.0"
+    "@com.mgmtp.a12.utils/utils-localization": "^8.1.0"
+    "@com.mgmtp.a12.utils/utils-localization-react": "^8.1.0"
+    "@com.mgmtp.a12.utils/utils-logging": "^7.1.0"
+    "@com.mgmtp.a12.widgets/widgets-core": "^39.1.0"
     "@com.mgmtp.a12.devtools/build-tools": "^1.1.2"
     "@com.mgmtp.a12.devtools/eslint-config": "^4.0.0"
     "@com.mgmtp.a12.devtools/prettier-config": "^1.1.1"
@@ -42,6 +42,7 @@ allowBuilds:
   esbuild: true
   typemoq: true
 
+minimumReleaseAge: 10080
 # Internal A12 packages are consumed immediately after publish; the age gate must not apply.
 minimumReleaseAgeExclude:
   - "@com.mgmtp.a12.*/*"

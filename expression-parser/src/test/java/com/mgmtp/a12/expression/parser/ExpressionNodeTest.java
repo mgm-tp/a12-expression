@@ -29,38 +29,35 @@
  * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
  * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
  */
+package com.mgmtp.a12.expression.parser;
 
-/**
- * To fill the gap between JS generated code by TS compiler and
- * the runtime inside {@link https://docs.oracle.com/javase/8/docs/api/javax/script/ScriptEngine.html}
- */
+import static org.assertj.core.api.Assertions.assertThat;
 
-/*
- * ===== BEGIN THIRD-PARTY SOURCE: setprototypeof
- * https://github.com/wesleytodd/setprototypeof/blob/v1.2.0/index.js
- * Copyright (c) Wes Todd
- * Licensed under the ISC License.
- * Modified by mgm technology partners on 2022-12-05.
- * - Wrapped the implementation in an IIFE that sets Object.setPrototypeOf.
- * - Changed behavior from exporting the function to globally polyfilling it.
- */
+import java.util.List;
+import java.util.Optional;
+import org.junit.jupiter.api.Test;
 
-Object.setPrototypeOf = (function () {
-	return { __proto__: [] } instanceof Array ? setProtoOf : mixinProperties;
+class ExpressionNodeTest {
 
-	function setProtoOf(obj, proto) {
-		obj.__proto__ = proto;
-		return obj;
-	}
+    @Test
+    void records_haveStructuralEquality() {
+        ExpressionNode a = new ExpressionNode.RootNode(List.of(new ExpressionNode.FieldNode("x")));
+        ExpressionNode b = new ExpressionNode.RootNode(List.of(new ExpressionNode.FieldNode("x")));
+        assertThat(a).isEqualTo(b);
+    }
 
-	function mixinProperties(obj, proto) {
-		for (const prop in proto) {
-			if (!Object.prototype.hasOwnProperty.call(obj, prop)) {
-				obj[prop] = proto[prop];
-			}
-		}
-		return obj;
-	}
-})();
+    @Test
+    void groupNode_carriesOptionalDelimiter() {
+        ExpressionNode.GroupNode g =
+                new ExpressionNode.GroupNode("addr", Optional.of("; "), List.of());
+        assertThat(g.delimiter()).contains("; ");
+    }
 
-// ===== END THIRD-PARTY SOURCE =====
+    @Test
+    void caseNode_carriesOperationAndContent() {
+        ExpressionNode.CaseNode c = new ExpressionNode.CaseNode(
+                "status", ExpressionNode.CaseOperation.NOT_EQUAL, "active", List.of());
+        assertThat(c.operation()).isEqualTo(ExpressionNode.CaseOperation.NOT_EQUAL);
+        assertThat(c.content()).isEqualTo("active");
+    }
+}
