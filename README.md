@@ -43,7 +43,7 @@ The following tools are required in order to build this repository:
 | [JDK](https://openjdk.org/)   | `21/25` |
 | [Gradle](https://gradle.org/) |   `9.x` |
 | [Node](https://nodejs.org/)   |  `22.x` |
-| [pnpm](https://pnpm.io/)      |  `11.x` |
+| [pnpm](https://pnpm.io/)      |  `12.x` |
 
 This repository ships no Gradle wrapper, so a Gradle `9.x` installation on your `PATH` is
 required to build the Java artifacts.

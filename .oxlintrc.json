@@ -1,0 +1,85 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"extends": ["./node_modules/@com.mgmtp.a12.devtools/oxlint-config/index.json"],
+	"jsPlugins": [
+		{
+			"name": "header",
+			"specifier": "@tony.ganchev/eslint-plugin-header"
+		}
+	],
+	"env": { "browser": true, "node": true, "es2024": true },
+	"rules": {
+		"no-namespace": "off",
+		"no-empty-object-type": "off",
+		"no-unused-vars": [
+			"warn",
+			{
+				"ignoreRestSiblings": true,
+				"fix": { "imports": "safe-fix" }
+			}
+		],
+		"eqeqeq": "error",
+
+		"header/header": ["error", { "header": { "file": "./license_header.txt" } }],
+
+		"no-restricted-imports": [
+			"error",
+			{
+				"patterns": [
+					{
+						"group": [
+							"../**/internal/*",
+							"!../**/internal/shared.js",
+							"@com.mgmtp.a12*/**/internal/**",
+							"@com.mgmtp.a12*/**/src/**"
+						],
+						"message": "Importing from internal/src modules is not allowed. Please use the public API instead."
+					}
+				]
+			}
+		]
+	},
+	"ignorePatterns": [
+		"**/lib/**",
+		"**/dist/**",
+		"**/build/**",
+		"**/target/**",
+		"**/typedoc/**",
+		"**/resources/**",
+		"**/node_modules/**",
+		".pnpmfile.cjs",
+		"showcase/src/generated/**"
+	],
+	"overrides": [
+		{
+			"files": ["showcase/**", "**/scripts/**"],
+			"rules": {
+				"no-console": "off"
+			}
+		},
+		{
+			"files": ["**/generated/**"],
+			"rules": {
+				"eqeqeq": "off",
+				"header/header": "off",
+				"ban-ts-comment": "off"
+			}
+		},
+		{
+			"files": ["**/test/**"],
+			"rules": {
+				"no-restricted-imports": [
+					"error",
+					{
+						"patterns": [
+							{
+								"group": ["@com.mgmtp.a12*/**/internal/**", "@com.mgmtp.a12*/**/src/**"],
+								"message": "Importing from internal/src modules is not allowed. Please use the public API instead."
+							}
+						]
+					}
+				]
+			}
+		}
+	]
+}

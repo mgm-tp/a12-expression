@@ -1,6 +1,6 @@
 {
 	"name": "@com.mgmtp.a12.expression/expression-core",
-	"version": "3.1.0",
+	"version": "3.1.1",
 	"description": "Expression core",
 	"author": "mgm technology partners",
 	"license": "(EUPL-1.2 OR LicenseRef-commercial)",
@@ -19,12 +19,15 @@
 	],
 	"scripts": {
 		"clean": "rimraf -g .antlr/** lib/** target/** src/**/generated/**",
-		"compile": "pnpm --sequential \"/compile:/\"",
+		"compile": "pnpm run --sequential \"/compile:/\"",
 		"compile:patch-antlr": "node scripts/patch-antlr-types.js node_modules",
 		"compile:expression": "node scripts/compile-expression.js",
 		"compile:typescript": "tsc -b",
 		"start": "tsc -b --watch",
-		"test": "vitest run"
+		"test": "pnpm run --sequential \"/^test:/\"",
+		"test:api": "api-extractor run",
+		"test:unit": "vitest run",
+		"update:api": "pnpm test:api --local"
 	},
 	"dependencies": {
 		"antlr4": "4.13.2",

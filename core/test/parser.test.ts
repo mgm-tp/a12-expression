@@ -1,34 +1,6 @@
-/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 
 import { describe, expect, it, vi } from "vitest";
 
@@ -89,8 +61,10 @@ describe("com.mgmtp.a12.expression.expression-core.parser", () => {
 		});
 
 		it("throw error when parsing multilingual text with incorrect locale string", () => {
-			["a", "abcdefghij", "en_x", "en_us", "en_12", "en_1234"].forEach((incorrectLocale) => {
-				expect(() => ExpressionParser.parse(`(${incorrectLocale}:"TEST")`)).to.throw("Cannot deserialize locale");
+			["a", "abcdefghij", "en_x", "en_us", "en_12", "en_1234"].forEach(incorrectLocale => {
+				expect(() => ExpressionParser.parse(`(${incorrectLocale}:"TEST")`)).to.throw(
+					"Cannot deserialize locale"
+				);
 			});
 		});
 	});
@@ -99,12 +73,16 @@ describe("com.mgmtp.a12.expression.expression-core.parser", () => {
 		it("parses single content correctly", () => {
 			expect(ExpressionParser.parse("kontext(Test) { [ Testfield ] }")).to.deep.equal({
 				type: "root",
-				children: [{ type: "group", name: "Test", children: [{ type: "field", name: "Testfield" }] }]
+				children: [
+					{ type: "group", name: "Test", children: [{ type: "field", name: "Testfield" }] }
+				]
 			});
 		});
 
 		it("parses nested content correctly", () => {
-			expect(ExpressionParser.parse("kontext(OuterGroup) { kontext(InnerGroup) { [ InnerField ] } }")).to.deep.equal({
+			expect(
+				ExpressionParser.parse("kontext(OuterGroup) { kontext(InnerGroup) { [ InnerField ] } }")
+			).to.deep.equal({
 				type: "root",
 				children: [
 					{
@@ -123,7 +101,9 @@ describe("com.mgmtp.a12.expression.expression-core.parser", () => {
 		});
 
 		it("parses multiple content correctly", () => {
-			expect(ExpressionParser.parse("kontext(Test) { [ Testfield1 ] [ Testfield2 ] }")).to.deep.equal({
+			expect(
+				ExpressionParser.parse("kontext(Test) { [ Testfield1 ] [ Testfield2 ] }")
+			).to.deep.equal({
 				type: "root",
 				children: [
 					{
@@ -140,8 +120,17 @@ describe("com.mgmtp.a12.expression.expression-core.parser", () => {
 
 		describe("with delimiter", () => {
 			it("parses single option correctly", () => {
-				expect(ExpressionParser.parse('kontext(product, delimiter = "b") { [name] } ')).to.deep.equal({
-					children: [{ children: [{ name: "name", type: "field" }], name: "product", delimiter: "b", type: "group" }],
+				expect(
+					ExpressionParser.parse('kontext(product, delimiter = "b") { [name] } ')
+				).to.deep.equal({
+					children: [
+						{
+							children: [{ name: "name", type: "field" }],
+							name: "product",
+							delimiter: "b",
+							type: "group"
+						}
+					],
 					type: "root"
 				});
 			});
@@ -165,7 +154,9 @@ describe("com.mgmtp.a12.expression.expression-core.parser", () => {
 		});
 
 		it("parses multiple content correctly", () => {
-			expect(ExpressionParser.parse('case [ Test ] = "TEST" { [ Testfield1 ] [ Testfield2 ] }')).to.deep.equal({
+			expect(
+				ExpressionParser.parse('case [ Test ] = "TEST" { [ Testfield1 ] [ Testfield2 ] }')
+			).to.deep.equal({
 				type: "root",
 				children: [
 					{
@@ -200,7 +191,9 @@ describe("com.mgmtp.a12.expression.expression-core.parser", () => {
 		});
 
 		it("parses multiple content correctly", () => {
-			expect(ExpressionParser.parse('case [ Test ] != "TEST" { [ Testfield1 ] [ Testfield2 ] }')).to.deep.equal({
+			expect(
+				ExpressionParser.parse('case [ Test ] != "TEST" { [ Testfield1 ] [ Testfield2 ] }')
+			).to.deep.equal({
 				type: "root",
 				children: [
 					{

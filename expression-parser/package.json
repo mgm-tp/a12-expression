@@ -1,7 +1,7 @@
 {
 	"name": "@com.mgmtp.a12.expression/expression-parser",
 	"private": true,
-	"version": "3.1.0",
+	"version": "3.1.1",
 	"author": "mgm technology partners",
 	"license": "(EUPL-1.2 OR LicenseRef-commercial)",
 	"description": "Gradle entry points for the native Java expression parser",

@@ -1,0 +1,29 @@
+pluginManagement {
+    def repoUser = providers.environmentVariable("repository_username").orNull
+    def repoPass = providers.environmentVariable("repository_password").orNull
+    def mavenReposUrl = providers.gradleProperty("mavenReposUrl").orNull
+
+    repositories {
+        gradlePluginPortal {
+            content { excludeGroupByRegex('com\\.mgmtp.*') }
+        }
+        if (mavenReposUrl && repoUser) {
+            maven {
+                name = "mgmart"
+                url = mavenReposUrl
+                credentials { username = repoUser; password = repoPass }
+            }
+        }
+    }
+}
+
+// The open-source copy has no root build.gradle and no internal init script; without this it
+// declares no repository. Project repositories (the internal init script) take precedence.
+dependencyResolutionManagement {
+    repositories { mavenCentral() }
+}
+
+rootProject.name = "expression"
+
+include "core"
+include "expression-parser"

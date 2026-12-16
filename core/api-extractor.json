@@ -1,0 +1,49 @@
+{
+	"$schema": "../node_modules/@microsoft/api-extractor/lib-esm/schemas/api-extractor.schema.json",
+	"mainEntryPointFilePath": "<projectFolder>/lib/index.d.ts",
+	"newlineKind": "lf",
+	"compiler": {
+		"tsconfigFilePath": "<projectFolder>/tsconfig.src.json",
+		"overrideTsconfig": {
+			"compilerOptions": {
+				"skipLibCheck": true
+			}
+		}
+	},
+	"apiReport": {
+		"enabled": true,
+		"reportFolder": "<projectFolder>",
+		"reportFileName": "index",
+		"reportTempFolder": "<projectFolder>/target/api",
+		"tagsToReport": {
+			"@experimental": true
+		}
+	},
+	"tsdocMetadata": {
+		"enabled": false
+	},
+	"dtsRollup": {
+		"enabled": false
+	},
+	"docModel": {
+		"enabled": false
+	},
+	"messages": {
+		"extractorMessageReporting": {
+			"default": {
+				"logLevel": "error"
+			},
+			"ae-missing-release-tag": {
+				"logLevel": "none"
+			},
+			"ae-unresolved-link": {
+				"logLevel": "none"
+			}
+		},
+		"tsdocMessageReporting": {
+			"default": {
+				"logLevel": "none"
+			}
+		}
+	}
+}

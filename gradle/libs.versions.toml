@@ -1,0 +1,35 @@
+[versions]
+kernel = "31.3.2"
+build-utilities = "0.5.0"
+integration = "0.1.12"
+thirdPartyNoticesPlugin = "0.2.30"
+node-gradle = "7.1.0"
+docker-remote-api = "10.0.0"
+devtools-deployment = "0.8.0"
+artifact-publish = "0.4.3"
+cyclonedx = "3.1.0"
+spotless = "8.6.0"
+antlr = "4.13.2"
+junit-jupiter = "5.10.2"
+assertj = "3.25.3"
+jackson = "2.17.1"
+
+[libraries]
+kernel-tool-model-migration = { module = "com.mgmtp.a12.kernel:kernel-tool-model-migration", version.ref = "kernel" }
+build-utilities = { module = "com.mgmtp.a12.devtools.plugins:build-utilities", version.ref = "build-utilities" }
+antlr4 = { module = "org.antlr:antlr4", version.ref = "antlr" }
+antlr4-runtime = { module = "org.antlr:antlr4-runtime", version.ref = "antlr" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit-jupiter" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+assertj-core = { module = "org.assertj:assertj-core", version.ref = "assertj" }
+jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind", version.ref = "jackson" }
+
+[plugins]
+integration = { id = "com.mgmtp.a12.devtools.plugins.integration", version.ref = "integration" }
+devtools-thirdPartyNotices = { id = "com.mgmtp.a12.devtools.plugins.third-party-notices", version.ref = "thirdPartyNoticesPlugin" }
+devtools-deployment = { id = "com.mgmtp.a12.devtools.plugins.deployment", version.ref = "devtools-deployment" }
+artifact-publish = { id = "com.mgmtp.a12.bd.artifact-publish", version.ref = "artifact-publish" }
+node-gradle = { id = "com.github.node-gradle.node", version.ref = "node-gradle" }
+cyclonedx = { id = "org.cyclonedx.bom", version.ref = "cyclonedx" }
+docker-remote-api = { id = "com.bmuschko.docker-remote-api", version.ref = "docker-remote-api" }
+spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }

@@ -3,11 +3,6 @@ loglevel: info
 strictPeerDependencies: true
 lockfileIncludeTarballUrl: false
 
-peerDependencyRules:
-  allowedVersions:
-    eslint-plugin-import>eslint: "10"
-    eslint-plugin-react>eslint: "10"
-
 packages:
   - ./*
 
@@ -17,32 +12,36 @@ patchedDependencies:
 
 catalogs:
   a12:
-    "@com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-build-tool": "^7.1.0"
-    "@com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-core": "^7.1.0"
-    "@com.mgmtp.a12.base/base-model-api": "^30.1.0"
+    "@com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-build-tool": "^7.1.1"
+    "@com.mgmtp.a12.antlrcodeeditor/antlrcodeeditor-core": "^7.1.1"
+    "@com.mgmtp.a12.base/base-model-api": "^30.1.2"
     "@com.mgmtp.a12.utils/utils-collections": "^7.0.1"
-    "@com.mgmtp.a12.kernel/kernel-md-facade": "^31.3.0"
-    "@com.mgmtp.a12.utils/utils-localization": "^8.1.0"
-    "@com.mgmtp.a12.utils/utils-localization-react": "^8.1.0"
-    "@com.mgmtp.a12.utils/utils-logging": "^7.1.0"
-    "@com.mgmtp.a12.widgets/widgets-core": "^39.1.0"
+    "@com.mgmtp.a12.kernel/kernel-md-facade": "^31.3.2"
+    "@com.mgmtp.a12.utils/utils-localization": "^8.1.1"
+    "@com.mgmtp.a12.utils/utils-localization-react": "^8.1.1"
+    "@com.mgmtp.a12.utils/utils-logging": "^7.1.1"
+    "@com.mgmtp.a12.widgets/widgets-core": "^39.2.1"
     "@com.mgmtp.a12.devtools/build-tools": "^1.1.2"
-    "@com.mgmtp.a12.devtools/eslint-config": "^4.0.0"
-    "@com.mgmtp.a12.devtools/prettier-config": "^1.1.1"
+    "@com.mgmtp.a12.devtools/oxfmt-config": "0.1.0"
+    "@com.mgmtp.a12.devtools/oxlint-config": "0.1.0"
     "@com.mgmtp.a12.devtools/tsconfig": "^2.0.1"
   a12ranges:
     "@com.mgmtp.a12.base/base-model-api": "^30.0.1"
     "@com.mgmtp.a12.kernel/kernel-md-facade": "^31.1.0"
     "@com.mgmtp.a12.utils/utils-localization": "^8.0.1"
   dev:
-    typescript: "6.0.2"
+    "@microsoft/api-extractor": "^7.58.12"
+    typescript: "npm:@typescript/typescript6@6.0.2"
+    "@typescript/native": "npm:typescript@7.0.2"
 
 allowBuilds:
   core-js: true
   esbuild: true
   typemoq: true
 
-minimumReleaseAge: 10080
+# Quarantine: only install versions published at least 7 days + 1 hour ago (minutes).
+minimumReleaseAge: 10140
+
 # Internal A12 packages are consumed immediately after publish; the age gate must not apply.
 minimumReleaseAgeExclude:
   - "@com.mgmtp.a12.*/*"

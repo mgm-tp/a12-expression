@@ -1,12 +1,12 @@
 {
 	"name": "@com.mgmtp.a12.expression/expression-showcase",
 	"private": true,
-	"version": "3.1.0",
+	"version": "3.1.1",
 	"type": "module",
 	"description": "Expression showcase",
 	"scripts": {
 		"clean": "rimraf lib dist/** src/generated/**",
-		"compile": "pnpm --sequential \"/compile:/\"",
+		"compile": "pnpm run --sequential \"/compile:/\"",
 		"compile:patch-antlr": "node ../core/scripts/patch-antlr-types.js ./node_modules",
 		"compile:language": "antlr4-buildtool runBuildToolWithSingleGrammarFileSupport --config=.antlrrc.json",
 		"compile:typescript": "tsc",

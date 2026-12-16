@@ -1,0 +1,131 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
+plugins {
+    id 'java-library'
+    id 'antlr'
+    alias(libs.plugins.cyclonedx)
+}
+
+base {
+    archivesName = "expression-parser"
+}
+
+java {
+    withSourcesJar()
+    withJavadocJar()
+}
+
+// Java 21 bytecode and API, compiled by whatever newer JDK the build runs on — the CI agents
+// carry JDK 25 only, and a toolchain pin would fail there rather than fall back.
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+}
+
+// The grammar is single-sourced in core/src — generate from it directly, no copy. The include
+// keeps the rest of that directory (the TypeScript sources) out of this project's source set.
+sourceSets.main.antlr.srcDirs = ['../core/src']
+sourceSets.main.antlr.include '*.g4'
+
+// The antlr configuration only carries the build-time code generator; the Gradle plugin lets it
+// extend api, which would publish the whole tool as a compile dependency of consumers.
+configurations.api.setExtendsFrom([])
+
+dependencies {
+    antlr libs.antlr4
+    api libs.antlr4.runtime
+
+    testImplementation libs.junit.jupiter
+    testImplementation libs.assertj.core
+    testImplementation libs.jackson.databind
+    testRuntimeOnly libs.junit.platform.launcher
+}
+
+tasks.generateGrammarSource {
+    packageName = 'com.mgmtp.a12.expression.parser.internal'
+    arguments += ['-long-messages']
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+tasks.withType(Javadoc).configureEach {
+    exclude 'com/mgmtp/a12/expression/parser/internal/**'
+}
+
+// The generated lexer/parser are an implementation detail hidden behind the facade — keep them
+// out of the sources jar as well, not just out of the Javadoc.
+tasks.named('sourcesJar') {
+    exclude 'com/mgmtp/a12/expression/parser/internal/**'
+}
+
+// Legal files travel inside every published archive, the same way the npm packages get them
+// via copyLegalFiles — a consumer resolving this artifact from Maven never sees the repo.
+// Archive-level, not processResources, so the sources jar carries them too.
+tasks.withType(AbstractArchiveTask).configureEach {
+    // Third-party legal files are accounted for in our THIRD_PARTY_NOTICES; drop any that a
+    // dependency contributes so they cannot shadow ours.
+    exclude "META-INF/*LICENSE*"
+    exclude "META-INF/*NOTICE*"
+    exclude "META-INF/*THIRD_PARTY_NOTICES*"
+
+    from(rootProject.files("LICENSE", "NOTICE", "THIRD_PARTY_NOTICES")) {
+        into "META-INF"
+    }
+    from(rootProject.file("licenses")) {
+        into "META-INF/licenses"
+    }
+}
+
+// SBOM: the published Maven artifact carries a CycloneDX BOM so a consumer resolving it — and
+// ATLAS — sees this project's Java dependencies. Build-host names are stripped before publish.
+// cyclonedxDirectBom writes into reports/cyclonedx-direct/; the filtered copy sits beside it.
+def sbomUnfiltered = layout.buildDirectory.dir('reports/cyclonedx-direct').get().file('bom.json')
+def sbomFiltered = layout.buildDirectory.dir('reports').get().file('bom.json')
+
+// cyclonedxDirectBom is the single-project task; cyclonedxBom aggregates a whole build.
+tasks.cyclonedxDirectBom {
+    // compile + runtime carry everything a consumer needs; the build system itself is not shipped.
+    includeConfigs = ['compileClasspath', 'runtimeClasspath']
+
+    // Keeps the CI host out of the BOM at the source, rather than relying on the scrub below.
+    includeBuildSystem = false
+
+    // A public source link is more use to a consumer than the scrubbed-away internal remote.
+    externalReferences = [
+            new org.cyclonedx.model.ExternalReference(
+                    type: org.cyclonedx.model.ExternalReference.Type.VCS,
+                    url: 'https://git.geta12.com')
+    ]
+}
+
+tasks.register('filterSbom') {
+    dependsOn tasks.cyclonedxDirectBom
+    inputs.file(sbomUnfiltered)
+    outputs.file(sbomFiltered)
+
+    // The pattern lists internal hosts, so it lives in gradle.properties, which the
+    // open-source export excludes -- this file is published. Absent there, nothing needs
+    // scrubbing either: an external build resolves from public registries.
+    def hostPattern = providers.gradleProperty('sbomInternalHostPattern').orElse('(?!)')
+
+    doLast {
+        def filtered = filterJsonLeaves(
+                new JsonSlurper().parse(sbomUnfiltered.asFile),
+                ~hostPattern.get())
+        sbomFiltered.asFile.text = JsonOutput.prettyPrint(JsonOutput.toJson(filtered))
+    }
+}
+
+// Drops any leaf String matching the pattern, at any depth — the plugin writes host names
+// into per-component purl qualifiers and externalReferences, not just into the BOM metadata.
+static Object filterJsonLeaves(Object node, java.util.regex.Pattern pattern) {
+    if (node instanceof Map) {
+        return node.collectEntries { key, value -> [key, filterJsonLeaves(value, pattern)] }
+    }
+    if (node instanceof List) {
+        return node.collect { filterJsonLeaves(it, pattern) }
+    }
+    return (node instanceof String && pattern.matcher(node).matches()) ? null : node
+}

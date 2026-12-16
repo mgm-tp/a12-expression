@@ -1,34 +1,6 @@
-/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 
 import * as Sinon from "sinon";
 import * as TypeMoq from "typemoq";
@@ -43,8 +15,9 @@ import {
 } from "@com.mgmtp.a12.utils/utils-localization";
 
 import { Expression, type ExpressionOutput } from "../src/index.js";
-import { DocumentModelHelpers } from "./utils/document-model-utils.js";
 import { ExpressionInterpreter as Interpreter } from "../src/internal/interpreter.js";
+
+import { DocumentModelHelpers } from "./utils/document-model-utils.js";
 
 const { Field, Group, DocumentModelContent } = DocumentModelHelpers;
 
@@ -53,7 +26,10 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 		describe(Interpreter.formatToken.name, () => {
 			it("will return a new line character if a node with name `newline` is passed", () => {
 				expect(
-					Interpreter.formatToken({ type: Expression.NodeType.TOKEN, name: Expression.TokenNodeType.NEW_LINE })
+					Interpreter.formatToken({
+						type: Expression.NodeType.TOKEN,
+						name: Expression.TokenNodeType.NEW_LINE
+					})
 				).toEqual(
 					/**
 					 * Extra two preceding spaces in comparison to Form Engine's implementation
@@ -64,7 +40,10 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 
 			it("will return two new line character if a node with name `newparagraph` is passed", () => {
 				expect(
-					Interpreter.formatToken({ type: Expression.NodeType.TOKEN, name: Expression.TokenNodeType.NEW_PARAGRAPH })
+					Interpreter.formatToken({
+						type: Expression.NodeType.TOKEN,
+						name: Expression.TokenNodeType.NEW_PARAGRAPH
+					})
 				).toEqual("\n\n");
 			});
 		});
@@ -136,7 +115,10 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 				interpreterStub.formatString.returns("RETURN");
 
 				expect(
-					Interpreter.formatNode({ type: Expression.NodeType.STRING, content: "any" }, parametersMock.object),
+					Interpreter.formatNode(
+						{ type: Expression.NodeType.STRING, content: "any" },
+						parametersMock.object
+					),
 					"RETURN"
 				);
 			});
@@ -144,7 +126,10 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 			it("will call `formatString` and no other method from `Interpreter` if a string node is passed", () => {
 				const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
 				expect(() =>
-					Interpreter.formatNode({ type: Expression.NodeType.STRING, content: "any" }, parametersMock.object)
+					Interpreter.formatNode(
+						{ type: Expression.NodeType.STRING, content: "any" },
+						parametersMock.object
+					)
 				).not.throw();
 
 				expect(interpreterStub.format.notCalled).toBeTruthy();
@@ -169,17 +154,23 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 				interpreterStub.formatMultiLingualText.returns("RETURN");
 
 				expect(
-					Interpreter.formatNode({ type: Expression.NodeType.MULTILINGUAL_TEXT, children: [] }, parametersMock.object)
+					Interpreter.formatNode(
+						{ type: Expression.NodeType.MULTILINGUAL_TEXT, children: [] },
+						parametersMock.object
+					)
 				).toEqual("RETURN");
 			});
 
 			it("will call `formatMultiLingualText` and no other method from `Interpreter` if a multilingualtext node is passed", () => {
 				const localizerMock = TypeMoq.Mock.ofType<Localizer>();
 				const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
-				parametersMock.setup((x) => x.localizer).returns(() => localizerMock.object);
+				parametersMock.setup(x => x.localizer).returns(() => localizerMock.object);
 
 				expect(() => {
-					Interpreter.formatNode({ type: Expression.NodeType.MULTILINGUAL_TEXT, children: [] }, parametersMock.object);
+					Interpreter.formatNode(
+						{ type: Expression.NodeType.MULTILINGUAL_TEXT, children: [] },
+						parametersMock.object
+					);
 				}).not.toThrow();
 
 				expect(interpreterStub.format.notCalled).toBeTruthy();
@@ -204,14 +195,20 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 				interpreterStub.formatGroup.returns("RETURN");
 
 				expect(
-					Interpreter.formatNode({ type: Expression.NodeType.GROUP, name: "any", children: [] }, parametersMock.object)
+					Interpreter.formatNode(
+						{ type: Expression.NodeType.GROUP, name: "any", children: [] },
+						parametersMock.object
+					)
 				).toEqual("RETURN");
 			});
 
 			it("will call `formatGroup` and no other method from `Interpreter` if a group node is passed", () => {
 				const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
 				expect(() => {
-					Interpreter.formatNode({ type: Expression.NodeType.GROUP, name: "any", children: [] }, parametersMock.object);
+					Interpreter.formatNode(
+						{ type: Expression.NodeType.GROUP, name: "any", children: [] },
+						parametersMock.object
+					);
 				}).not.toThrow();
 
 				expect(interpreterStub.format.notCalled).toBeTruthy();
@@ -236,7 +233,10 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 				interpreterStub.formatField.returns("RETURN");
 
 				expect(
-					Interpreter.formatNode({ type: Expression.NodeType.FIELD, name: "any" }, parametersMock.object),
+					Interpreter.formatNode(
+						{ type: Expression.NodeType.FIELD, name: "any" },
+						parametersMock.object
+					),
 					"RETURN"
 				);
 			});
@@ -244,7 +244,10 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 			it("will call `formatField` and no other method from `Interpreter` if a field node is passed", () => {
 				const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
 				expect(() => {
-					Interpreter.formatNode({ type: Expression.NodeType.FIELD, name: "any" }, parametersMock.object);
+					Interpreter.formatNode(
+						{ type: Expression.NodeType.FIELD, name: "any" },
+						parametersMock.object
+					);
 				}).not.toThrow();
 
 				expect(interpreterStub.format.notCalled).toBeTruthy();
@@ -417,7 +420,10 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 
 			it("will return an empty string if no text node with the same name as the provided language is passed", () => {
 				expect(
-					Interpreter.formatMultiLingualText({ type: Expression.NodeType.MULTILINGUAL_TEXT, children: [] }, localizer),
+					Interpreter.formatMultiLingualText(
+						{ type: Expression.NodeType.MULTILINGUAL_TEXT, children: [] },
+						localizer
+					),
 					""
 				);
 			});
@@ -428,8 +434,16 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 						{
 							type: Expression.NodeType.MULTILINGUAL_TEXT,
 							children: [
-								{ type: Expression.NodeType.TEXT, locale: Locale.toString(enLocale), text: "Some text en" },
-								{ type: Expression.NodeType.TEXT, locale: Locale.toString(enUSLocale), text: "Some text en_US" }
+								{
+									type: Expression.NodeType.TEXT,
+									locale: Locale.toString(enLocale),
+									text: "Some text en"
+								},
+								{
+									type: Expression.NodeType.TEXT,
+									locale: Locale.toString(enUSLocale),
+									text: "Some text en_US"
+								}
 							]
 						},
 						localizer
@@ -443,7 +457,13 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 					Interpreter.formatMultiLingualText(
 						{
 							type: Expression.NodeType.MULTILINGUAL_TEXT,
-							children: [{ type: Expression.NodeType.TEXT, locale: Locale.toString(enLocale), text: "Some text en" }]
+							children: [
+								{
+									type: Expression.NodeType.TEXT,
+									locale: Locale.toString(enLocale),
+									text: "Some text en"
+								}
+							]
 						},
 						localizer
 					),
@@ -470,7 +490,7 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 			it("will return an empty string if the resolved element of the document model is not a group", () => {
 				const documentModelMock = TypeMoq.Mock.ofType<DocumentModel>();
 				documentModelMock
-					.setup((x) => x.content)
+					.setup(x => x.content)
 					.returns(() =>
 						DocumentModelContent({
 							name: Expression.NodeType.ROOT,
@@ -479,8 +499,8 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 					);
 
 				const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
-				parametersMock.setup((x) => x.rootPath).returns(() => []);
-				parametersMock.setup((x) => x.documentModel).returns(() => documentModelMock.object);
+				parametersMock.setup(x => x.rootPath).returns(() => []);
+				parametersMock.setup(x => x.documentModel).returns(() => documentModelMock.object);
 
 				expect(
 					Interpreter.formatGroup(
@@ -501,7 +521,7 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 			it("will return an empty string if the `children` are empty", () => {
 				const documentModelMock = TypeMoq.Mock.ofType<DocumentModel>();
 				documentModelMock
-					.setup((x) => x.content)
+					.setup(x => x.content)
 					.returns(() =>
 						DocumentModelContent({
 							name: Expression.NodeType.ROOT,
@@ -510,8 +530,8 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 					);
 
 				const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
-				parametersMock.setup((x) => x.rootPath).returns(() => []);
-				parametersMock.setup((x) => x.documentModel).returns(() => documentModelMock.object);
+				parametersMock.setup(x => x.rootPath).returns(() => []);
+				parametersMock.setup(x => x.documentModel).returns(() => documentModelMock.object);
 
 				expect(
 					Interpreter.formatGroup(
@@ -532,7 +552,7 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 
 					const documentModelMock = TypeMoq.Mock.ofType<DocumentModel>();
 					documentModelMock
-						.setup((x) => x.content)
+						.setup(x => x.content)
 						.returns(() =>
 							DocumentModelContent({
 								name: Expression.NodeType.ROOT,
@@ -541,8 +561,8 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 						);
 
 					const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
-					parametersMock.setup((x) => x.rootPath).returns(() => []);
-					parametersMock.setup((x) => x.documentModel).returns(() => documentModelMock.object);
+					parametersMock.setup(x => x.rootPath).returns(() => []);
+					parametersMock.setup(x => x.documentModel).returns(() => documentModelMock.object);
 
 					expect(
 						Interpreter.formatGroup(
@@ -563,7 +583,7 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 				it("calls `formatNodes` with the `children`", () => {
 					const documentModelMock = TypeMoq.Mock.ofType<DocumentModel>();
 					documentModelMock
-						.setup((x) => x.content)
+						.setup(x => x.content)
 						.returns(() =>
 							DocumentModelContent({
 								name: Expression.NodeType.ROOT,
@@ -572,8 +592,8 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 						);
 
 					const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
-					parametersMock.setup((x) => x.rootPath).returns(() => []);
-					parametersMock.setup((x) => x.documentModel).returns(() => documentModelMock.object);
+					parametersMock.setup(x => x.rootPath).returns(() => []);
+					parametersMock.setup(x => x.documentModel).returns(() => documentModelMock.object);
 
 					expect(() => {
 						Interpreter.formatGroup(
@@ -612,7 +632,7 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 				it("will return an empty string if the `getValue` returns `undefined` or `null`", () => {
 					const documentModelMock = TypeMoq.Mock.ofType<DocumentModel>();
 					documentModelMock
-						.setup((x) => x.content)
+						.setup(x => x.content)
 						.returns(() =>
 							DocumentModelContent({
 								name: Expression.NodeType.ROOT,
@@ -621,9 +641,9 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 						);
 
 					const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
-					parametersMock.setup((x) => x.valueGetter(TypeMoq.It.isAny())).returns(() => null);
-					parametersMock.setup((x) => x.rootPath).returns(() => []);
-					parametersMock.setup((x) => x.documentModel).returns(() => documentModelMock.object);
+					parametersMock.setup(x => x.valueGetter(TypeMoq.It.isAny())).returns(() => null);
+					parametersMock.setup(x => x.rootPath).returns(() => []);
+					parametersMock.setup(x => x.documentModel).returns(() => documentModelMock.object);
 
 					expect(
 						Interpreter.formatGroup(
@@ -646,7 +666,7 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 
 					const documentModelMock = TypeMoq.Mock.ofType<DocumentModel>();
 					documentModelMock
-						.setup((x) => x.content)
+						.setup(x => x.content)
 						.returns(() =>
 							DocumentModelContent({
 								name: Expression.NodeType.ROOT,
@@ -655,9 +675,9 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 						);
 
 					const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
-					parametersMock.setup((x) => x.valueGetter(TypeMoq.It.isAny())).returns(() => [{}, {}, {}]);
-					parametersMock.setup((x) => x.rootPath).returns(() => []);
-					parametersMock.setup((x) => x.documentModel).returns(() => documentModelMock.object);
+					parametersMock.setup(x => x.valueGetter(TypeMoq.It.isAny())).returns(() => [{}, {}, {}]);
+					parametersMock.setup(x => x.rootPath).returns(() => []);
+					parametersMock.setup(x => x.documentModel).returns(() => documentModelMock.object);
 
 					expect(
 						Interpreter.formatGroup(
@@ -680,7 +700,7 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 
 					const documentModelMock = TypeMoq.Mock.ofType<DocumentModel>();
 					documentModelMock
-						.setup((x) => x.content)
+						.setup(x => x.content)
 						.returns(() =>
 							DocumentModelContent({
 								name: Expression.NodeType.ROOT,
@@ -689,9 +709,9 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 						);
 
 					const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
-					parametersMock.setup((x) => x.valueGetter(TypeMoq.It.isAny())).returns(() => [{}, {}, {}]);
-					parametersMock.setup((x) => x.rootPath).returns(() => []);
-					parametersMock.setup((x) => x.documentModel).returns(() => documentModelMock.object);
+					parametersMock.setup(x => x.valueGetter(TypeMoq.It.isAny())).returns(() => [{}, {}, {}]);
+					parametersMock.setup(x => x.rootPath).returns(() => []);
+					parametersMock.setup(x => x.documentModel).returns(() => documentModelMock.object);
 
 					expect(
 						Interpreter.formatGroup(
@@ -715,7 +735,7 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 
 					const documentModelMock = TypeMoq.Mock.ofType<DocumentModel>();
 					documentModelMock
-						.setup((x) => x.content)
+						.setup(x => x.content)
 						.returns(() =>
 							DocumentModelContent({
 								name: Expression.NodeType.ROOT,
@@ -724,9 +744,9 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 						);
 
 					const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
-					parametersMock.setup((x) => x.valueGetter(TypeMoq.It.isAny())).returns(() => [{}, {}, {}]);
-					parametersMock.setup((x) => x.rootPath).returns(() => []);
-					parametersMock.setup((x) => x.documentModel).returns(() => documentModelMock.object);
+					parametersMock.setup(x => x.valueGetter(TypeMoq.It.isAny())).returns(() => [{}, {}, {}]);
+					parametersMock.setup(x => x.rootPath).returns(() => []);
+					parametersMock.setup(x => x.documentModel).returns(() => documentModelMock.object);
 
 					expect(
 						Interpreter.formatGroup(
@@ -748,7 +768,7 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 				it("calls `formatNodes` once for every group instance with the `children`", () => {
 					const documentModelMock = TypeMoq.Mock.ofType<DocumentModel>();
 					documentModelMock
-						.setup((x) => x.content)
+						.setup(x => x.content)
 						.returns(() =>
 							DocumentModelContent({
 								name: Expression.NodeType.ROOT,
@@ -758,10 +778,10 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 
 					const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
 					parametersMock
-						.setup((x) => x.valueGetter(TypeMoq.It.isAny()))
+						.setup(x => x.valueGetter(TypeMoq.It.isAny()))
 						.returns(() => [{ value: 1 }, { value: 2 }, { value: 3 }]);
-					parametersMock.setup((x) => x.rootPath).returns(() => []);
-					parametersMock.setup((x) => x.documentModel).returns(() => documentModelMock.object);
+					parametersMock.setup(x => x.rootPath).returns(() => []);
+					parametersMock.setup(x => x.documentModel).returns(() => documentModelMock.object);
 
 					expect(() => {
 						Interpreter.formatGroup(
@@ -829,11 +849,14 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 
 			it("will return an empty string if `fieldFormatter` returns a falsy value", () => {
 				const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
-				parametersMock.setup((x) => x.fieldFormatter(TypeMoq.It.isAny())).returns(() => "");
-				parametersMock.setup((x) => x.rootPath).returns(() => []);
+				parametersMock.setup(x => x.fieldFormatter(TypeMoq.It.isAny())).returns(() => "");
+				parametersMock.setup(x => x.rootPath).returns(() => []);
 
 				expect(
-					Interpreter.formatField({ type: Expression.NodeType.FIELD, name: "anyName" }, parametersMock.object),
+					Interpreter.formatField(
+						{ type: Expression.NodeType.FIELD, name: "anyName" },
+						parametersMock.object
+					),
 					""
 				);
 			});
@@ -841,12 +864,17 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 			describe("given a `fieldFormatter` whose return value is part of the `ignoreFieldTextPatters` list", () => {
 				it("returns this return value", () => {
 					const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
-					parametersMock.setup((x) => x.fieldFormatter(TypeMoq.It.isAny())).returns(() => "%%PATTERN%%");
-					parametersMock.setup((x) => x.ignoreFieldTextPatterns).returns(() => ["%%PATTERN%%"]);
-					parametersMock.setup((x) => x.rootPath).returns(() => []);
+					parametersMock
+						.setup(x => x.fieldFormatter(TypeMoq.It.isAny()))
+						.returns(() => "%%PATTERN%%");
+					parametersMock.setup(x => x.ignoreFieldTextPatterns).returns(() => ["%%PATTERN%%"]);
+					parametersMock.setup(x => x.rootPath).returns(() => []);
 
 					expect(
-						Interpreter.formatField({ type: Expression.NodeType.FIELD, name: "anyName" }, parametersMock.object),
+						Interpreter.formatField(
+							{ type: Expression.NodeType.FIELD, name: "anyName" },
+							parametersMock.object
+						),
 						"%%PATTERN%%"
 					);
 				});
@@ -855,24 +883,34 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 			describe("given a `fieldFormatter` whose return value is not part of the `ignoreFieldTextPatters` list", () => {
 				it("returns the encoded return value", () => {
 					const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
-					parametersMock.setup((x) => x.fieldFormatter(TypeMoq.It.isAny())).returns(() => "%%PATTERN%%");
-					parametersMock.setup((x) => x.ignoreFieldTextPatterns).returns(() => []);
-					parametersMock.setup((x) => x.rootPath).returns(() => []);
+					parametersMock
+						.setup(x => x.fieldFormatter(TypeMoq.It.isAny()))
+						.returns(() => "%%PATTERN%%");
+					parametersMock.setup(x => x.ignoreFieldTextPatterns).returns(() => []);
+					parametersMock.setup(x => x.rootPath).returns(() => []);
 
 					expect(
-						Interpreter.formatField({ type: Expression.NodeType.FIELD, name: "anyName" }, parametersMock.object),
+						Interpreter.formatField(
+							{ type: Expression.NodeType.FIELD, name: "anyName" },
+							parametersMock.object
+						),
 						"&#37;&#37;PATTERN&#37;&#37;"
 					);
 				});
 
 				it("returns a <br /> tag for each line break", () => {
 					const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
-					parametersMock.setup((x) => x.fieldFormatter(TypeMoq.It.isAny())).returns(() => "\ntest\n%%PATTERN%%\n");
-					parametersMock.setup((x) => x.ignoreFieldTextPatterns).returns(() => []);
-					parametersMock.setup((x) => x.rootPath).returns(() => []);
+					parametersMock
+						.setup(x => x.fieldFormatter(TypeMoq.It.isAny()))
+						.returns(() => "\ntest\n%%PATTERN%%\n");
+					parametersMock.setup(x => x.ignoreFieldTextPatterns).returns(() => []);
+					parametersMock.setup(x => x.rootPath).returns(() => []);
 
 					expect(
-						Interpreter.formatField({ type: Expression.NodeType.FIELD, name: "anyName" }, parametersMock.object),
+						Interpreter.formatField(
+							{ type: Expression.NodeType.FIELD, name: "anyName" },
+							parametersMock.object
+						),
 						"<br />test<br />&#37;&#37;PATTERN&#37;&#37;<br />"
 					);
 				});
@@ -896,7 +934,7 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 
 			it("will throw if getValue returns something else than `FieldInstanceValue`", () => {
 				const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
-				parametersMock.setup((x) => x.valueGetter(TypeMoq.It.isAny())).returns(() => undefined);
+				parametersMock.setup(x => x.valueGetter(TypeMoq.It.isAny())).returns(() => undefined);
 
 				expect(() => {
 					Interpreter.formatCase(
@@ -915,9 +953,9 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 			it("will return an empty string if the condition `equal` does not match", () => {
 				const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
 				parametersMock
-					.setup((x) => x.valueGetter(TypeMoq.It.isAny()))
+					.setup(x => x.valueGetter(TypeMoq.It.isAny()))
 					.returns(() => new Date("1999-12-31T12:34:56.000Z"));
-				parametersMock.setup((x) => x.rootPath).returns(() => []);
+				parametersMock.setup(x => x.rootPath).returns(() => []);
 				interpreterStub.formatNodes.returns("any");
 
 				expect(
@@ -939,9 +977,9 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 				it("will return the return value of `formatNodes` if the `children` are not empty", () => {
 					const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
 					parametersMock
-						.setup((x) => x.valueGetter(TypeMoq.It.isAny()))
+						.setup(x => x.valueGetter(TypeMoq.It.isAny()))
 						.returns(() => new Date("1999-12-31T12:34:56.000Z"));
-					parametersMock.setup((x) => x.rootPath).returns(() => []);
+					parametersMock.setup(x => x.rootPath).returns(() => []);
 					interpreterStub.formatNodes.returns("any");
 
 					expect(
@@ -962,9 +1000,9 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 				it("will return an empty string if the `children` are empty", () => {
 					const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
 					parametersMock
-						.setup((x) => x.valueGetter(TypeMoq.It.isAny()))
+						.setup(x => x.valueGetter(TypeMoq.It.isAny()))
 						.returns(() => new Date("1999-12-31T12:34:56.000Z"));
-					parametersMock.setup((x) => x.rootPath).returns(() => []);
+					parametersMock.setup(x => x.rootPath).returns(() => []);
 					interpreterStub.formatNodes.returns("any");
 
 					expect(
@@ -986,9 +1024,9 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 			it("will return an empty string if the condition `not_equal` does not match", () => {
 				const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
 				parametersMock
-					.setup((x) => x.valueGetter(TypeMoq.It.isAny()))
+					.setup(x => x.valueGetter(TypeMoq.It.isAny()))
 					.returns(() => new Date("1999-12-31T12:34:56.000Z"));
-				parametersMock.setup((x) => x.rootPath).returns(() => []);
+				parametersMock.setup(x => x.rootPath).returns(() => []);
 				interpreterStub.formatNodes.returns("any");
 
 				expect(
@@ -1010,9 +1048,9 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 				it("will return the return value of `formatNodes` if the `children` are not empty", () => {
 					const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
 					parametersMock
-						.setup((x) => x.valueGetter(TypeMoq.It.isAny()))
+						.setup(x => x.valueGetter(TypeMoq.It.isAny()))
 						.returns(() => new Date("1999-12-31T12:34:56.000Z"));
-					parametersMock.setup((x) => x.rootPath).returns(() => []);
+					parametersMock.setup(x => x.rootPath).returns(() => []);
 					interpreterStub.formatNodes.returns("any");
 
 					expect(
@@ -1033,9 +1071,9 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 				it("will return an empty string if the `children` are empty", () => {
 					const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
 					parametersMock
-						.setup((x) => x.valueGetter(TypeMoq.It.isAny()))
+						.setup(x => x.valueGetter(TypeMoq.It.isAny()))
 						.returns(() => new Date("1999-12-31T12:34:56.000Z"));
-					parametersMock.setup((x) => x.rootPath).returns(() => []);
+					parametersMock.setup(x => x.rootPath).returns(() => []);
 					interpreterStub.formatNodes.returns("any");
 
 					expect(
@@ -1057,8 +1095,8 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 			describe("null value is treated as empty string", () => {
 				it("will not match `not_equal` when valueGetter returns null and content is empty string", () => {
 					const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
-					parametersMock.setup((x) => x.valueGetter(TypeMoq.It.isAny())).returns(() => null);
-					parametersMock.setup((x) => x.rootPath).returns(() => []);
+					parametersMock.setup(x => x.valueGetter(TypeMoq.It.isAny())).returns(() => null);
+					parametersMock.setup(x => x.rootPath).returns(() => []);
 					interpreterStub.formatNodes.returns("any");
 
 					expect(
@@ -1077,8 +1115,8 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 
 				it("will match `equal` when valueGetter returns null and content is empty string", () => {
 					const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
-					parametersMock.setup((x) => x.valueGetter(TypeMoq.It.isAny())).returns(() => null);
-					parametersMock.setup((x) => x.rootPath).returns(() => []);
+					parametersMock.setup(x => x.valueGetter(TypeMoq.It.isAny())).returns(() => null);
+					parametersMock.setup(x => x.rootPath).returns(() => []);
 					interpreterStub.formatNodes.returns("matched");
 
 					expect(
@@ -1097,8 +1135,8 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 
 				it("will match `not_equal` when valueGetter returns null and content is non-empty", () => {
 					const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
-					parametersMock.setup((x) => x.valueGetter(TypeMoq.It.isAny())).returns(() => null);
-					parametersMock.setup((x) => x.rootPath).returns(() => []);
+					parametersMock.setup(x => x.valueGetter(TypeMoq.It.isAny())).returns(() => null);
+					parametersMock.setup(x => x.rootPath).returns(() => []);
 					interpreterStub.formatNodes.returns("matched");
 
 					expect(
@@ -1135,12 +1173,12 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 			it("returns a string containing the markdown returned by `formatNodes` interpreted as HTML", () => {
 				const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
 				parametersMock
-					.setup((x) => x.expressionTree)
+					.setup(x => x.expressionTree)
 					.returns(() => ({
 						type: Expression.NodeType.ROOT,
 						children: [{ type: Expression.NodeType.STRING, content: "**ABC**" }]
 					}));
-				parametersMock.setup((x) => x.noMarkup).returns(() => false);
+				parametersMock.setup(x => x.noMarkup).returns(() => false);
 
 				interpreterStub.formatNodes.returns("**ABC**");
 
@@ -1150,7 +1188,7 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 			it("returns a sanitized string containing the markdown returned by `formatNodes` interpreted as HTML", () => {
 				const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
 				parametersMock
-					.setup((x) => x.expressionTree)
+					.setup(x => x.expressionTree)
 					.returns(() => ({
 						type: Expression.NodeType.ROOT,
 						children: [
@@ -1160,7 +1198,7 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 							}
 						]
 					}));
-				parametersMock.setup((x) => x.noMarkup).returns(() => false);
+				parametersMock.setup(x => x.noMarkup).returns(() => false);
 
 				interpreterStub.formatNodes.returns("[javascript:alert(0)](javascript:alert(0))");
 
@@ -1170,7 +1208,7 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 			it("will call `formatNodes` if children are provided in the expression tree", () => {
 				const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
 				parametersMock
-					.setup((x) => x.expressionTree)
+					.setup(x => x.expressionTree)
 					.returns(() => ({
 						type: Expression.NodeType.ROOT,
 						children: [
@@ -1208,7 +1246,7 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 			it("will not call `formatNodes` if no children are provided in the expression tree", () => {
 				const parametersMock = TypeMoq.Mock.ofType<Interpreter.Parameters>();
 				parametersMock
-					.setup((x) => x.expressionTree)
+					.setup(x => x.expressionTree)
 					.returns(() => ({
 						type: Expression.NodeType.ROOT,
 						children: []
@@ -1260,13 +1298,17 @@ describe("com.mgmtp.a12.expression.expression-core.interpreter", () => {
 			});
 
 			it("returns string literals verbatim without markdown encoding", () => {
-				const result = Interpreter.format(parameters([{ type: Expression.NodeType.STRING, content: " & " }]));
+				const result = Interpreter.format(
+					parameters([{ type: Expression.NodeType.STRING, content: " & " }])
+				);
 
 				expect(result).toEqual(" & ");
 			});
 
 			it("does not interpret markdown", () => {
-				const result = Interpreter.format(parameters([{ type: Expression.NodeType.STRING, content: "**ABC**" }]));
+				const result = Interpreter.format(
+					parameters([{ type: Expression.NodeType.STRING, content: "**ABC**" }])
+				);
 
 				expect(result).toEqual("**ABC**");
 			});

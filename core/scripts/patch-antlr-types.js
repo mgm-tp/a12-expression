@@ -1,42 +1,14 @@
-/*
- * SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
- *
- * Copyright (c) 2012-2026 mgm technology partners GmbH
- *
- * Dual License
- * ------------
- * This source file is part of the mgm A12 Platform and available under
- * a choice of two different licenses:
- *
- * 1. Open-Source License - EUPL v1.2
- *    You may redistribute and/or modify this file under the terms of the
- *    European Union Public License, version 1.2 - see https://eupl.eu/.
- *
- * 2. Commercial License
- *    Alternatively, you may obtain a commercial license from
- *    mgm technology partners GmbH, that permits use of this software
- *    under different terms (including support and maintenance services).
- *
- *    Please contact a12-license@mgm-tp.com for more information.
- *
- * You must select and comply with exactly one of the above license options.
- *
- * Warranty Disclaimer (applies to either option)
- * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
- * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
- * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
- */
+// SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+// Copyright (c) 2012-2026 mgm technology partners GmbH
+// See LICENSE file for details. For commercial licensing: a12-license@mgm-tp.com
 
 /**
  * This script is used to correct the import paths of the antlr4 library.
  * It should be fixed from the antlr4 library itself.
  */
 
-import Path from "node:path";
 import Fs from "node:fs/promises";
+import Path from "node:path";
 
 import { Project } from "ts-morph";
 
@@ -47,7 +19,7 @@ if (!nodeModulesDir) {
 	throw new Error("Please provide the path to the node_modules directory");
 }
 
-if (!(await checkDirectory(nodeModulesDir))) {
+if (!(await isType(nodeModulesDir, "isDirectory"))) {
 	throw new Error("The provided path is not a directory");
 }
 
@@ -61,41 +33,35 @@ console.log(`Patching antlr package under node_modules directory: ${nodeModulesD
 
 const project = new Project();
 
-for await (const entry of Fs.glob(`${Path.join(nodeModulesDir, "antlr4", "src", "antlr4")}/**/*.d.ts`)) {
+for await (const entry of Fs.glob(
+	`${Path.join(nodeModulesDir, "antlr4", "src", "antlr4")}/**/*.d.ts`
+)) {
 	project.addSourceFileAtPath(entry);
 }
 
 for (const sourceFile of project.getSourceFiles()) {
 	const filePath = sourceFile.getFilePath();
-	log();
 
 	log(`=== Migrating file ${filePath} ===`);
 
-	for (const importDecl of sourceFile.getImportDeclarations()) {
-		const specifier = importDecl.getModuleSpecifierValue();
-		log();
+	const declarations = [
+		...sourceFile.getImportDeclarations(),
+		...sourceFile.getExportDeclarations()
+	];
 
-		log(`Migrating import: ${specifier}`);
-
-		const migratedSpecifier = await migrateImport({ specifier, filePath });
-
-		if (migratedSpecifier !== specifier) {
-			log(`Migrated import:  ${migratedSpecifier}`);
-			importDecl.setModuleSpecifier(migratedSpecifier);
-		}
-	}
-
-	for (const exportDecl of sourceFile.getExportDeclarations()) {
-		const specifier = exportDecl.getModuleSpecifierValue();
+	for (const declaration of declarations) {
+		const specifier = declaration.getModuleSpecifierValue();
 
 		if (!specifier) {
 			continue;
 		}
 
-		log(`Migrating ${specifier}`);
 		const migratedSpecifier = await migrateImport({ specifier, filePath });
-		log(`\nCurrent: ${specifier}\nMigrate: ${migratedSpecifier}\n\n`);
-		exportDecl.setModuleSpecifier(migratedSpecifier);
+
+		if (migratedSpecifier !== specifier) {
+			log(`Migrated ${specifier} to ${migratedSpecifier}`);
+			declaration.setModuleSpecifier(migratedSpecifier);
+		}
 	}
 }
 
@@ -105,48 +71,28 @@ console.log("✓ Patch completed successfully!");
 
 async function migrateImport(context) {
 	const { specifier, filePath } = context;
-	const baseFilePath = Path.resolve(Path.dirname(filePath), specifier);
 
 	if (specifier.endsWith(".js")) {
 		return specifier;
 	}
 
-	const checkingFilePath = Path.join(baseFilePath + ".d.ts");
-	log("Checking file: " + checkingFilePath);
+	const baseFilePath = Path.resolve(Path.dirname(filePath), specifier);
 
-	if (await checkFile(checkingFilePath)) {
-		log("Found file: " + checkingFilePath);
-
-		return specifier + ".js";
+	if (await isType(`${baseFilePath}.d.ts`, "isFile")) {
+		return `${specifier}.js`;
 	}
 
-	const indexFilePath = Path.join(baseFilePath, "index.d.ts");
-	log("Checking file: " + indexFilePath);
-
-	if (await checkFile(indexFilePath)) {
-		log("Found file: " + indexFilePath);
-
-		return specifier + "/index.js";
+	if (await isType(Path.join(baseFilePath, "index.d.ts"), "isFile")) {
+		return `${specifier}/index.js`;
 	}
 
 	throw new Error(`Cannot migrate ${specifier} in ${filePath}`);
 }
 
-async function checkFile(path) {
+/** Whether `path` exists and is of the given kind; a missing path is simply not of that kind. */
+async function isType(path, kind) {
 	try {
-		const stats = await Fs.stat(path);
-
-		return stats.isFile();
-	} catch (e) {
-		return false;
-	}
-}
-
-export async function checkDirectory(path) {
-	try {
-		const stats = await Fs.stat(path);
-
-		return stats.isDirectory();
+		return (await Fs.stat(path))[kind]();
 	} catch {
 		return false;
 	}
